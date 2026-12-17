@@ -59,7 +59,8 @@ class BloccoVpnService : VpnService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!attivo) {
-            if (!esistonoBlocchiWeb() || !avvia()) {
+            // Dopo un errore il filtro resta fermo finché l'utente non ha letto il messaggio.
+            if (Errori.leggi(this) != null || !esistonoBlocchiWeb() || !avvia()) {
                 stopSelf()
                 return START_NOT_STICKY
             }
@@ -90,6 +91,8 @@ class BloccoVpnService : VpnService() {
         Thread({
             try {
                 ricostruisci(dominiUtente())
+            } catch (e: Throwable) {
+                StatoVpn.errore = "${e.javaClass.simpleName}: ${e.message}"
             } finally {
                 inRicostruzione = false
             }
@@ -182,7 +185,7 @@ class BloccoVpnService : VpnService() {
                 // I pacchetti che non sono richieste DNS (traffico verso i siti bloccati) vengono scartati.
                 gestisci(buffer.copyOf(n), uscita, dnsVero)
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             // tunnel chiuso: normale quando il servizio si ferma o il tunnel viene ricreato
         }
     }

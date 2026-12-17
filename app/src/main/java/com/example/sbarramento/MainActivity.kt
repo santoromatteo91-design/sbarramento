@@ -20,7 +20,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -56,9 +58,47 @@ class MainActivity : ComponentActivity() {
         Allarmi.creaCanale(this)
         setContent {
             TemaSbarramento {
-                SbarramentoApp()
+                var errore by remember { mutableStateOf(Errori.leggi(this)) }
+                val testo = errore
+                if (testo != null) {
+                    SchermataErrore(testo) {
+                        Errori.cancella(this)
+                        errore = null
+                    }
+                } else {
+                    SbarramentoApp()
+                }
             }
         }
+    }
+}
+
+/** Mostrata alla riapertura se l'app si era chiusa per un errore: il testo serve per la correzione. */
+@Composable
+fun SchermataErrore(testo: String, onContinua: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Colori.Sfondo)
+            .padding(start = 16.dp, end = 16.dp, top = 48.dp, bottom = 32.dp)
+    ) {
+        Text("L'app si era chiusa per un errore", color = Colori.Testo, fontSize = 20.sp)
+        Text(
+            "Fai uno screenshot di questa pagina e invialo, poi tocca Continua.",
+            color = Colori.TestoSecondario,
+            fontSize = 14.sp,
+            modifier = Modifier.padding(top = 6.dp, bottom = 10.dp)
+        )
+        Text(
+            testo,
+            color = Colori.Ambra,
+            fontSize = 11.sp,
+            lineHeight = 14.sp,
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+        )
+        TextButton(onClick = onContinua) { Text("CONTINUA", color = Colori.Turchese) }
     }
 }
 
