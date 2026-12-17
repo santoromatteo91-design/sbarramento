@@ -67,10 +67,17 @@ object Allarmi {
             Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE
         )
-        manager.setAlarmClock(
-            AlarmManager.AlarmClockInfo(quandoMs, apriApp),
-            intentAllarme(context, id, tipo)
-        )
+        val pending = intentAllarme(context, id, tipo)
+        try {
+            manager.setAlarmClock(AlarmManager.AlarmClockInfo(quandoMs, apriApp), pending)
+        } catch (e: SecurityException) {
+            // Permesso per gli allarmi precisi non concesso: si usa un allarme normale
+            // (può suonare con qualche minuto di ritardo) invece di far chiudere l'app.
+            try {
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quandoMs, pending)
+            } catch (e2: Exception) {
+            }
+        }
     }
 
     fun annulla(context: Context, id: Int, tipo: String) {
