@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -38,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,6 +73,8 @@ fun SbarramentoApp() {
     var consentiAnnulla by remember { mutableStateOf(Impostazioni.consentiAnnulla(context)) }
     var inAttesaVpn by remember { mutableStateOf<ModuloSito?>(null) }
     var mostraPermessiApp by remember { mutableStateOf(false) }
+    var filtroMancante by remember { mutableStateOf(false) }
+    var erroreFiltro by remember { mutableStateOf<String?>(null) }
 
     fun salvaTutto(nuovi: List<ModuloSito>) {
         moduli = nuovi
@@ -100,7 +104,15 @@ fun SbarramentoApp() {
                     Toast.LENGTH_LONG
                 ).show()
             }
+        } else if (risultato.resultCode == Activity.RESULT_OK) {
+            Blocchi.sincronizza(context)
         }
+    }
+
+    fun riattivaFiltro() {
+        StatoVpn.errore = null
+        val richiesta = VpnService.prepare(context)
+        if (richiesta != null) lanciaVpn.launch(richiesta) else Blocchi.sincronizza(context)
     }
 
     val lanciaNotifiche = rememberLauncherForActivityResult(
@@ -180,6 +192,7 @@ fun SbarramentoApp() {
     // Ogni mezzo secondo: aggiorna i conti alla rovescia, chiude i blocchi finiti e rilegge i dati,
     // che possono essere cambiati anche dal ricevitore delle sveglie quando l'app è in secondo piano.
     LaunchedEffect(Unit) {
+        var giriSenzaFiltro = 0
         while (true) {
             delay(500L)
             adesso = System.currentTimeMillis()
@@ -193,6 +206,22 @@ fun SbarramentoApp() {
                 Blocchi.sincronizza(context)
             }
             if (attuali != moduli) moduli = attuali
+
+            // Se un blocco di siti è in corso ma il filtro non è acceso, si riprova e si avvisa.
+            val serveFiltro = attuali.any { it.bloccoInCorso(adesso) && it.domini.isNotEmpty() }
+            if (serveFiltro && !StatoVpn.attiva) {
+                giriSenzaFiltro++
+                if (giriSenzaFiltro % 10 == 4 && VpnService.prepare(context) == null) {
+                    Blocchi.sincronizza(context)
+                }
+                if (giriSenzaFiltro >= 8) {
+                    filtroMancante = true
+                    erroreFiltro = StatoVpn.errore
+                }
+            } else {
+                giriSenzaFiltro = 0
+                filtroMancante = false
+            }
         }
     }
 
@@ -254,6 +283,28 @@ fun SbarramentoApp() {
                         Impostazioni.impostaConsentiAnnulla(context, valore)
                     }
                 )
+            }
+            if (filtroMancante) {
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(12.dp)
+                        .background(Colori.Rosso, RoundedCornerShape(14.dp))
+                        .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Filtro siti NON attivo", color = Color.White, fontSize = 15.sp)
+                        Text(
+                            erroreFiltro ?: "I siti bloccati si aprono ancora",
+                            color = Color.White,
+                            fontSize = 12.sp
+                        )
+                    }
+                    TextButton(onClick = { riattivaFiltro() }) {
+                        Text("ATTIVA", color = Color.White)
+                    }
+                }
             }
         }
     }

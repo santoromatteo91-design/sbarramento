@@ -22,6 +22,13 @@ import java.util.concurrent.Executors
  * risponde "non esiste" e scarta i pacchetti; le altre richieste DNS le gira al DNS vero.
  * Tutto il resto del traffico non passa dalla VPN.
  */
+object StatoVpn {
+    /** Vero quando il tunnel è davvero aperto. Serve all'interfaccia per avvisare se il filtro non c'è. */
+    @Volatile var attiva = false
+    @Volatile var errore: String? = null
+    @Volatile var indirizzi = 0
+}
+
 class BloccoVpnService : VpnService() {
 
     @Volatile private var tunnel: ParcelFileDescriptor? = null
@@ -139,10 +146,12 @@ class BloccoVpnService : VpnService() {
         val fd: ParcelFileDescriptor? = try {
             builder.establish()
         } catch (e: Exception) {
+            StatoVpn.errore = "${e.javaClass.simpleName}: ${e.message}"
             null
         }
         if (fd == null) {
             // Senza il permesso VPN non parte.
+            if (StatoVpn.errore == null) StatoVpn.errore = "permesso VPN non concesso"
             if (tunnel == null) handler.post { stopSelf() }
             return
         }
@@ -154,6 +163,9 @@ class BloccoVpnService : VpnService() {
         tunnel = fd
         dominiTunnel = domini
         ricostruitoMs = System.currentTimeMillis()
+        StatoVpn.attiva = true
+        StatoVpn.errore = null
+        StatoVpn.indirizzi = v4.size + v6.size
         thread = Thread({ ciclo(fd, dnsVero) }, "sbarramento-dns").also { it.start() }
         try { vecchio?.close() } catch (e: Exception) { }
     }
@@ -255,6 +267,7 @@ class BloccoVpnService : VpnService() {
 
     private fun chiudi() {
         attivo = false
+        StatoVpn.attiva = false
         handler.removeCallbacks(controllo)
         pool?.shutdownNow()
         pool = null

@@ -25,6 +25,7 @@ object Blocchi {
             if (serveVpn) context.startService(vpn) else context.stopService(vpn)
         } catch (e: Exception) {
             // Avvio non consentito in background (per esempio subito dopo il riavvio): si riprova all'apertura dell'app.
+            StatoVpn.errore = "avvio servizio: ${e.javaClass.simpleName}"
         }
         try {
             if (serveApp) ContextCompat.startForegroundService(context, app) else context.stopService(app)

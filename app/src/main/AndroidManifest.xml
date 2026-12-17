@@ -52,7 +52,7 @@
         <!-- Blocco dei siti web (VPN locale che filtra solo le richieste DNS) -->
         <service
             android:name=".BloccoVpnService"
-            android:exported="false"
+            android:exported="true"
             android:permission="android.permission.BIND_VPN_SERVICE">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
