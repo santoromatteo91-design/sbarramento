@@ -100,9 +100,6 @@ fun SchermataImpostazioni(
         }
 
         Sezione("Diagnostica filtro siti") {
-            val riga = { testo: String ->
-                Text(testo, color = Colori.TestoSecondario, fontSize = 12.sp)
-            }
             riga("Filtro: " + if (StatoVpn.attiva) "acceso" else "spento")
             riga(
                 "Richieste DNS: ${StatoVpn.richieste.get()} · bloccate: ${StatoVpn.bloccate.get()} · " +
@@ -156,6 +153,11 @@ private fun Sezione(titolo: String, contenuto: @Composable ColumnScope.() -> Uni
             contenuto()
         }
     }
+}
+
+@Composable
+private fun riga(testo: String) {
+    Text(testo, color = Colori.TestoSecondario, fontSize = 12.sp)
 }
 
 @Composable
