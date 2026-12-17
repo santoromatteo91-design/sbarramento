@@ -11,18 +11,20 @@ import java.io.FileOutputStream
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.Inet4Address
+import java.net.Inet6Address
 import java.net.InetAddress
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /**
- * VPN locale che non porta fuori nessun dato: instrada verso se stessa solo le richieste DNS
- * (il "elenco telefonico" di Internet). Per i siti bloccati risponde "non esiste"; tutte le altre
- * richieste le gira al DNS vero. Tutto il resto del traffico non passa dalla VPN.
+ * VPN locale che non porta fuori nessun dato: instrada verso se stessa le richieste DNS
+ * (il "elenco telefonico" di Internet) e gli indirizzi dei siti bloccati. Per i siti bloccati
+ * risponde "non esiste" e scarta i pacchetti; le altre richieste DNS le gira al DNS vero.
+ * Tutto il resto del traffico non passa dalla VPN.
  */
 class BloccoVpnService : VpnService() {
 
-    private var tunnel: ParcelFileDescriptor? = null
+    @Volatile private var tunnel: ParcelFileDescriptor? = null
     private var thread: Thread? = null
     private var pool: ExecutorService? = null
     private val handler = Handler(Looper.getMainLooper())
@@ -30,6 +32,9 @@ class BloccoVpnService : VpnService() {
     @Volatile private var attivo = false
     @Volatile private var cacheDomini: Set<String> = emptySet()
     @Volatile private var cacheAggiornataMs = 0L
+    @Volatile private var dominiTunnel: Set<String> = emptySet()
+    @Volatile private var ricostruitoMs = 0L
+    @Volatile private var inRicostruzione = false
 
     private val controllo = object : Runnable {
         override fun run() {
@@ -38,6 +43,9 @@ class BloccoVpnService : VpnService() {
                 stopSelf()
                 return
             }
+            // Blocchi cambiati, oppure indirizzi da rinfrescare: si ricrea il tunnel.
+            val vecchi = System.currentTimeMillis() - ricostruitoMs > RINFRESCO_MS
+            if (ricostruitoMs > 0L && (dominiUtente() != dominiTunnel || vecchi)) ricostruisciInBackground()
             handler.postDelayed(this, 5000L)
         }
     }
@@ -53,28 +61,101 @@ class BloccoVpnService : VpnService() {
     }
 
     private fun avvia(): Boolean {
+        attivo = true
+        pool = Executors.newFixedThreadPool(4)
+        ricostruisciInBackground()
+        handler.postDelayed(controllo, 5000L)
+        return true
+    }
+
+    /** Domini dei blocchi in corso (senza i servizi di DNS cifrato). */
+    private fun dominiUtente(): Set<String> {
+        val adesso = System.currentTimeMillis()
+        return Storage.carica(this)
+            .filter { it.bloccoInCorso(adesso) }
+            .flatMap { it.domini }
+            .toSet()
+    }
+
+    private fun ricostruisciInBackground() {
+        if (inRicostruzione) return
+        inRicostruzione = true
+        Thread({
+            try {
+                ricostruisci(dominiUtente())
+            } finally {
+                inRicostruzione = false
+            }
+        }, "sbarramento-vpn").start()
+    }
+
+    /**
+     * Crea (o ricrea) il tunnel. Oltre alle richieste DNS, instrada nel tunnel anche gli indirizzi IP
+     * dei siti bloccati: quei pacchetti vengono semplicemente scartati. Così il blocco regge anche se
+     * il browser ha l'indirizzo già in memoria o usa un "DNS sicuro" che salta il nostro filtro.
+     */
+    private fun ricostruisci(domini: Set<String>) {
         val dnsVero = trovaDnsVero()
+        val indirizzi = LinkedHashSet<InetAddress>()
+        for (d in domini) {
+            for (nome in listOf(d, "www.$d")) {
+                try {
+                    // La nostra app è esclusa dalla VPN: questa ricerca usa il DNS vero.
+                    indirizzi.addAll(InetAddress.getAllByName(nome))
+                } catch (e: Exception) {
+                }
+            }
+        }
+        if (!attivo) return
+
         val builder = Builder()
             .setSession("Sbarramento")
             .setMtu(1500)
             .setBlocking(true)
             .addAddress(IP_VPN, 32)
             .addDnsServer(IP_DNS)
-            .addRoute(IP_DNS, 32)    // solo le richieste DNS entrano nel tunnel
+            .addRoute(IP_DNS, 32)
+        try {
+            builder.addDisallowedApplication(packageName)
+        } catch (e: Exception) {
+        }
+        val v4 = indirizzi.filterIsInstance<Inet4Address>().take(MAX_INDIRIZZI)
+        val v6 = indirizzi.filterIsInstance<Inet6Address>().take(MAX_INDIRIZZI)
+        for (ip in v4) {
+            if (ip.isLoopbackAddress || ip.isAnyLocalAddress || ip.isSiteLocalAddress) continue
+            try { builder.addRoute(ip, 32) } catch (e: Exception) { }
+        }
+        if (v6.isNotEmpty()) {
+            try {
+                builder.addAddress(IP6_VPN, 128)
+                for (ip in v6) {
+                    if (ip.isLoopbackAddress || ip.isAnyLocalAddress || ip.isLinkLocalAddress) continue
+                    try { builder.addRoute(ip, 128) } catch (e: Exception) { }
+                }
+            } catch (e: Exception) {
+            }
+        }
 
         val fd: ParcelFileDescriptor? = try {
             builder.establish()
         } catch (e: Exception) {
             null
         }
-        if (fd == null) return false   // senza il permesso VPN non parte
-
+        if (fd == null) {
+            // Senza il permesso VPN non parte.
+            if (tunnel == null) handler.post { stopSelf() }
+            return
+        }
+        if (!attivo) {
+            try { fd.close() } catch (e: Exception) { }
+            return
+        }
+        val vecchio = tunnel
         tunnel = fd
-        attivo = true
-        pool = Executors.newFixedThreadPool(4)
+        dominiTunnel = domini
+        ricostruitoMs = System.currentTimeMillis()
         thread = Thread({ ciclo(fd, dnsVero) }, "sbarramento-dns").also { it.start() }
-        handler.postDelayed(controllo, 5000L)
-        return true
+        try { vecchio?.close() } catch (e: Exception) { }
     }
 
     private fun ciclo(fd: ParcelFileDescriptor, dnsVero: String) {
@@ -82,14 +163,15 @@ class BloccoVpnService : VpnService() {
         val uscita = FileOutputStream(fd.fileDescriptor)
         val buffer = ByteArray(32767)
         try {
-            while (attivo) {
+            while (attivo && tunnel === fd) {
                 val n = ingresso.read(buffer)
                 if (n < 0) break
                 if (n == 0) continue
+                // I pacchetti che non sono richieste DNS (traffico verso i siti bloccati) vengono scartati.
                 gestisci(buffer.copyOf(n), uscita, dnsVero)
             }
         } catch (e: Exception) {
-            // tunnel chiuso: normale quando il servizio si ferma
+            // tunnel chiuso: normale quando il servizio si ferma o il tunnel viene ricreato
         }
     }
 
@@ -187,6 +269,9 @@ class BloccoVpnService : VpnService() {
         private const val IP_VPN = "10.77.0.2"
         private const val IP_DNS = "10.77.0.1"
         private const val DNS_DI_RISERVA = "1.1.1.1"
+        private const val IP6_VPN = "fd77::2"
+        private const val MAX_INDIRIZZI = 64
+        private const val RINFRESCO_MS = 10 * 60 * 1000L
 
         private val DNS_CIFRATO = listOf(
             "dns.google",
