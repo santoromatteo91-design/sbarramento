@@ -99,6 +99,22 @@ fun SchermataImpostazioni(
             )
         }
 
+        Sezione("Diagnostica filtro siti") {
+            val riga = { testo: String ->
+                Text(testo, color = Colori.TestoSecondario, fontSize = 12.sp)
+            }
+            riga("Filtro: " + if (StatoVpn.attiva) "acceso" else "spento")
+            riga(
+                "Richieste DNS: ${StatoVpn.richieste.get()} · bloccate: ${StatoVpn.bloccate.get()} · " +
+                    "inoltrate: ${StatoVpn.inoltrate.get()} · fallite: ${StatoVpn.fallite.get()}"
+            )
+            riga("Connessioni rifiutate: ${StatoVpn.rifiutate.get()} · indirizzi bloccati: ${StatoVpn.indirizzi}")
+            riga("Ultimo sito richiesto: " + StatoVpn.ultimoDominio.ifEmpty { "nessuno" })
+            riga("DNS di riserva usati: " + StatoVpn.dnsUsati.ifEmpty { "-" })
+            val errore = StatoVpn.errore ?: StatoVpn.ultimoErrore.ifEmpty { null }
+            if (errore != null) riga("Ultimo errore: $errore")
+        }
+
         Sezione("Aiuto") {
             Text(
                 text = "Telefono Verde Nazionale per il gioco d'azzardo (Istituto Superiore di Sanità): 800 55 88 22, gratuito, nei giorni feriali dalle 10 alle 16.",

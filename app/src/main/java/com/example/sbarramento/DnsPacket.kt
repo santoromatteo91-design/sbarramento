@@ -108,6 +108,72 @@ object DnsPacket {
         return r
     }
 
+    private fun u32(b: ByteArray, i: Int): Long = (u16(b, i).toLong() shl 16) or u16(b, i + 2).toLong()
+
+    /**
+     * Se il pacchetto è TCP su IPv4, costruisce la risposta "connessione rifiutata" (RST), così
+     * il browser fallisce subito invece di restare in attesa. Per tutto il resto restituisce null.
+     */
+    fun rispostaRst(p: ByteArray): ByteArray? {
+        if (p.size < 40) return null
+        if ((u8(p, 0) shr 4) != 4) return null
+        val ihl = (u8(p, 0) and 0x0F) * 4
+        if (ihl < 20 || p.size < ihl + 20) return null
+        if (u8(p, 9) != 6) return null                    // solo TCP
+        val t = ihl
+        val flags = u8(p, t + 13)
+        if ((flags and 0x04) != 0) return null            // a un RST non si risponde
+        val offset = (u8(p, t + 12) shr 4) * 4
+        val totale = minOf(u16(p, 2), p.size)
+        val dati = maxOf(0, totale - ihl - offset)
+        val seqIn = u32(p, t + 4)
+        val ackIn = u32(p, t + 8)
+
+        val r = ByteArray(40)
+        r[0] = 0x45.toByte()
+        r[3] = 40
+        r[6] = 0x40.toByte()
+        r[8] = 64
+        r[9] = 6
+        p.copyInto(r, 12, 16, 20)                         // da: la destinazione originale
+        p.copyInto(r, 16, 12, 16)                         // a: chi ha scritto
+        val sommaIp = checksum(r, 0, 20)
+        r[10] = (sommaIp shr 8).toByte()
+        r[11] = sommaIp.toByte()
+
+        p.copyInto(r, 20, t + 2, t + 4)                   // porta origine = porta destinazione originale
+        p.copyInto(r, 22, t, t + 2)
+        val seq: Long
+        val ack: Long
+        val bandiere: Int
+        if ((flags and 0x10) != 0) {                      // il pacchetto aveva ACK
+            seq = ackIn
+            ack = 0L
+            bandiere = 0x04                               // RST
+        } else {
+            seq = 0L
+            val extra = (if ((flags and 0x02) != 0) 1 else 0) + (if ((flags and 0x01) != 0) 1 else 0)
+            ack = (seqIn + dati + extra) and 0xFFFFFFFFL
+            bandiere = 0x14                               // RST + ACK
+        }
+        for (k in 0..3) {
+            r[24 + k] = (seq shr (24 - 8 * k)).toByte()
+            r[28 + k] = (ack shr (24 - 8 * k)).toByte()
+        }
+        r[32] = 0x50.toByte()                             // intestazione TCP di 20 byte
+        r[33] = bandiere.toByte()
+
+        val finto = ByteArray(12 + 20)                    // pseudo-intestazione + TCP
+        r.copyInto(finto, 0, 12, 20)
+        finto[9] = 6
+        finto[11] = 20
+        r.copyInto(finto, 12, 20, 40)
+        val sommaTcp = checksum(finto, 0, finto.size)
+        r[36] = (sommaTcp shr 8).toByte()
+        r[37] = sommaTcp.toByte()
+        return r
+    }
+
     fun checksum(b: ByteArray, inizio: Int, lunghezza: Int): Int {
         var somma = 0
         var i = inizio

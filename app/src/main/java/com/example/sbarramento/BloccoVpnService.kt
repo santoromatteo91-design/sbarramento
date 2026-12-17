@@ -15,6 +15,7 @@ import java.net.Inet6Address
 import java.net.InetAddress
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * VPN locale che non porta fuori nessun dato: instrada verso se stessa le richieste DNS
@@ -27,6 +28,21 @@ object StatoVpn {
     @Volatile var attiva = false
     @Volatile var errore: String? = null
     @Volatile var indirizzi = 0
+
+    // Contatori mostrati in Impostazioni → "Diagnostica": dicono cosa fa davvero il filtro.
+    val richieste = AtomicInteger()
+    val bloccate = AtomicInteger()
+    val inoltrate = AtomicInteger()
+    val fallite = AtomicInteger()
+    val rifiutate = AtomicInteger()
+    @Volatile var ultimoDominio = ""
+    @Volatile var ultimoErrore = ""
+    @Volatile var dnsUsati = ""
+
+    fun azzera() {
+        richieste.set(0); bloccate.set(0); inoltrate.set(0); fallite.set(0); rifiutate.set(0)
+        ultimoDominio = ""; ultimoErrore = ""
+    }
 }
 
 class BloccoVpnService : VpnService() {
@@ -70,7 +86,8 @@ class BloccoVpnService : VpnService() {
 
     private fun avvia(): Boolean {
         attivo = true
-        pool = Executors.newFixedThreadPool(4)
+        StatoVpn.azzera()
+        pool = Executors.newFixedThreadPool(8)
         ricostruisciInBackground()
         handler.postDelayed(controllo, 5000L)
         return true
@@ -105,7 +122,8 @@ class BloccoVpnService : VpnService() {
      * il browser ha l'indirizzo già in memoria o usa un "DNS sicuro" che salta il nostro filtro.
      */
     private fun ricostruisci(domini: Set<String>) {
-        val dnsVero = trovaDnsVero()
+        val dnsVero = trovaDnsVeri()
+        StatoVpn.dnsUsati = dnsVero.joinToString(" ")
         val indirizzi = LinkedHashSet<InetAddress>()
         for (d in domini) {
             for (nome in listOf(d, "www.$d")) {
@@ -173,7 +191,7 @@ class BloccoVpnService : VpnService() {
         try { vecchio?.close() } catch (e: Exception) { }
     }
 
-    private fun ciclo(fd: ParcelFileDescriptor, dnsVero: String) {
+    private fun ciclo(fd: ParcelFileDescriptor, dnsVero: List<String>) {
         val ingresso = FileInputStream(fd.fileDescriptor)
         val uscita = FileOutputStream(fd.fileDescriptor)
         val buffer = ByteArray(32767)
@@ -190,34 +208,58 @@ class BloccoVpnService : VpnService() {
         }
     }
 
-    private fun gestisci(pacchetto: ByteArray, uscita: FileOutputStream, dnsVero: String) {
-        val richiesta = DnsPacket.leggi(pacchetto) ?: return
+    private fun gestisci(pacchetto: ByteArray, uscita: FileOutputStream, dnsVero: List<String>) {
+        val richiesta = DnsPacket.leggi(pacchetto)
+        if (richiesta == null) {
+            // Non è una richiesta DNS: traffico verso un sito bloccato (o DNS cifrato). Si rifiuta subito.
+            val rst = DnsPacket.rispostaRst(pacchetto)
+            if (rst != null) {
+                StatoVpn.rifiutate.incrementAndGet()
+                scrivi(uscita, rst)
+            }
+            return
+        }
+        StatoVpn.richieste.incrementAndGet()
         val nome = DnsPacket.nomeDomanda(richiesta.payload)
+        if (nome != null) StatoVpn.ultimoDominio = nome
 
         if (nome != null && Domini.inElenco(nome, dominiBloccati())) {
             val risposta = DnsPacket.rispostaNonEsiste(richiesta.payload) ?: return
+            StatoVpn.bloccate.incrementAndGet()
             scrivi(uscita, DnsPacket.impacchetta(richiesta, risposta))
             return
         }
 
-        pool?.execute {
+        try {
+            pool?.execute { inoltra(richiesta, uscita, dnsVero) }
+        } catch (e: Exception) {
+            // servizio in chiusura
+        }
+    }
+
+    /** Gira la richiesta al DNS vero; se un server non risponde prova il successivo. */
+    private fun inoltra(richiesta: PacchettoDns, uscita: FileOutputStream, dnsVero: List<String>) {
+        for (indirizzo in dnsVero) {
             var socket: DatagramSocket? = null
             try {
                 socket = DatagramSocket()
                 protect(socket)   // questa richiesta esce dalla rete vera, non rientra nella VPN
-                socket.soTimeout = 4000
-                val server = InetAddress.getByName(dnsVero)
+                socket.soTimeout = 2000
+                val server = InetAddress.getByName(indirizzo)
                 socket.send(DatagramPacket(richiesta.payload, richiesta.payload.size, server, 53))
                 val buffer = ByteArray(4096)
                 val ricevuto = DatagramPacket(buffer, buffer.size)
                 socket.receive(ricevuto)
                 scrivi(uscita, DnsPacket.impacchetta(richiesta, buffer.copyOf(ricevuto.length)))
+                StatoVpn.inoltrate.incrementAndGet()
+                return
             } catch (e: Exception) {
-                // nessuna risposta: l'app che ha chiesto riproverà
+                StatoVpn.ultimoErrore = "$indirizzo: ${e.javaClass.simpleName}"
             } finally {
                 socket?.close()
             }
         }
+        StatoVpn.fallite.incrementAndGet()
     }
 
     private fun scrivi(uscita: FileOutputStream, pacchetto: ByteArray) {
@@ -242,19 +284,20 @@ class BloccoVpnService : VpnService() {
         return Storage.carica(this).any { it.bloccoInCorso(adesso) && it.domini.isNotEmpty() }
     }
 
-    /** DNS usato dal telefono prima di accendere la VPN; se non si trova, 1.1.1.1. */
-    private fun trovaDnsVero(): String {
-        return try {
+    /** DNS usati dal telefono prima della VPN, seguiti da due DNS pubblici di riserva. */
+    private fun trovaDnsVeri(): List<String> {
+        val trovati: List<String> = try {
             val cm = getSystemService(ConnectivityManager::class.java)
             val rete = cm.activeNetwork
             val proprieta = if (rete != null) cm.getLinkProperties(rete) else null
             proprieta?.dnsServers
-                ?.firstOrNull { it is Inet4Address }
-                ?.hostAddress
-                ?: DNS_DI_RISERVA
+                ?.filterIsInstance<Inet4Address>()
+                ?.mapNotNull { it.hostAddress }
+                ?: emptyList()
         } catch (e: Exception) {
-            DNS_DI_RISERVA
+            emptyList()
         }
+        return (trovati.filter { it != IP_DNS } + DNS_DI_RISERVA + DNS_DI_RISERVA_2).distinct()
     }
 
     override fun onRevoke() {
@@ -285,6 +328,7 @@ class BloccoVpnService : VpnService() {
         private const val IP_VPN = "10.77.0.2"
         private const val IP_DNS = "10.77.0.1"
         private const val DNS_DI_RISERVA = "1.1.1.1"
+        private const val DNS_DI_RISERVA_2 = "8.8.8.8"
         private const val IP6_VPN = "fd77::2"
         private const val MAX_INDIRIZZI = 64
         private const val RINFRESCO_MS = 10 * 60 * 1000L
