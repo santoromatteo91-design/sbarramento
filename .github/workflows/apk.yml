@@ -1,0 +1,52 @@
+name: Costruisci APK
+
+# Ogni volta che il codice cambia su "main" parte una build.
+# L'APK finito compare nella pagina "Releases" del repository: si scarica dal telefono e si installa.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compila l'APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug -PversionCode=${{ github.run_number }} --stacktrace
+
+      - name: Prepara il file
+        run: cp app/build/outputs/apk/debug/app-debug.apk Sbarramento.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sbarramento-apk
+          path: Sbarramento.apk
+
+      - name: Pubblica nelle Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Sbarramento build ${{ github.run_number }}
+          files: Sbarramento.apk
+          make_latest: true
