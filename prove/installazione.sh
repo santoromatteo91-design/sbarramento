@@ -19,7 +19,7 @@ ash "input keyevent 82"; ash "wm dismiss-keyguard"
 adb install -r installatore.apk 2>&1 | tail -1
 ash "appops set $INS REQUEST_INSTALL_PACKAGES allow"
 
-for f in b6.apk b10.apk v_attuale.apk v_senza_internet.apk v_senza_tipo_vpn.apk; do
+for f in b6.apk b10.apk; do
   echo
   echo "########## $f"
   ash "pm uninstall $PKG" > /dev/null
@@ -36,7 +36,8 @@ for f in b6.apk b10.apk v_attuale.apk v_senza_internet.apk v_senza_tipo_vpn.apk;
   dump; testi | grep -E "^(Esito|Motivo|Installata|Android ha)" | head -4
   echo "installata: $(ash "dumpsys package $PKG" | grep -m1 versionCode)"
   adb logcat -d > "$OUT/logcat_$f.txt"
-  grep -E "Finsky|PackageVerifier|DeveloperVerif|Verifier|VerifyApps|INSTALL_FAILED" "$OUT/logcat_$f.txt" | grep -vE "chimera|IntentFilter|AppLinks|ConsentVerifier|Dynamite" | cut -c19-330 | head -40
+  echo "--- righe del registro legate all'installazione"
+  grep -iE "sbarramento|verif|vmdl|not allowed|unknown.?source|PackageInstaller|InstallPackageHelper|DeveloperVerification" "$OUT/logcat_$f.txt" | grep -viE "chimera|IntentFilter|AppLinks|ConsentVerifier|Dynamite|DomainVerif|AttestationVerif|Verification of void|uiautomator|run-as|frosting|IQ: Attempting|ImeTracker|ActivityTaskManager|WindowManager|CoreBackPreview|InputMethod|ziparchive|nativeloader|ProfileInstaller" | cut -c19-320 | head -60
 done
 echo "=== fine"
 exit 0

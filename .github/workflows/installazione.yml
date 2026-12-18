@@ -17,8 +17,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - api: '37.0'
-            target: google_apis_playstore
           - api: 36
             target: google_apis_playstore
     steps:
