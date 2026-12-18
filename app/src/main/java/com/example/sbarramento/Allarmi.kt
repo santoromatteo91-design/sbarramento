@@ -71,6 +71,7 @@ object Allarmi {
         try {
             manager.setAlarmClock(AlarmManager.AlarmClockInfo(quandoMs, apriApp), pending)
         } catch (e: SecurityException) {
+            Registro.i("allarme preciso negato: $e")
             // Permesso per gli allarmi precisi non concesso: si usa un allarme normale
             // (può suonare con qualche minuto di ritardo) invece di far chiudere l'app.
             try {
@@ -134,6 +135,7 @@ object Allarmi {
 class AllarmeReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        Registro.i("ricevitore: azione=${intent.action} id=${intent.getIntExtra(Allarmi.EXTRA_ID, -1)} tipo=${intent.getStringExtra(Allarmi.EXTRA_TIPO)}")
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             ripristinaDopoRiavvio(context)
             return

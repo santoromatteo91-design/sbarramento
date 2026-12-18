@@ -1,0 +1,361 @@
+#!/usr/bin/env bash
+# Prova completa di Sbarramento su un emulatore Android.
+# Non si ferma al primo errore: annota tutto in risultati/prova.log e risultati/esiti.txt.
+set -u
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PKG=com.example.sbarramento
+APK="${APK:-app/build/outputs/apk/debug/app-debug.apk}"
+OUT="${OUT:-$PWD/risultati}"
+mkdir -p "$OUT"
+LOG="$OUT/prova.log"
+ESITI="$OUT/esiti.txt"
+: > "$LOG"
+: > "$ESITI"
+
+log()   { echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
+esito() { echo "$1 | $2" >> "$ESITI"; log ">>> $1 | $2"; }
+ash()   { adb shell "$@" 2>&1 | tr -d '\r'; }
+foto()  { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; log "foto: $1"; }
+secondi() { python3 -c "print(round($2 - $1, 1))"; }
+
+diventa_root() {
+  adb root > /dev/null 2>&1
+  sleep 3
+  adb wait-for-device
+}
+
+# ---------- rete ----------
+
+# risolvi CHI NOME -> indirizzo IP, oppure "NO(...)" se il nome non si risolve
+risolvi() {
+  local out ip
+  out=$(ash "su $1 ping -c 1 -W 1 $2")
+  ip=$(echo "$out" | sed -n 's/^PING [^ ]* (\([0-9a-fA-F.:]*\)).*/\1/p' | head -1)
+  if [ -n "$ip" ]; then echo "$ip"; else echo "NO($(echo "$out" | head -1 | cut -c1-70))"; fi
+}
+
+NC_Z=1
+# tcp CHI HOST PORTA -> "rc=0 in 0.3s" (0 = connessione riuscita)
+tcp() {
+  local t0 t1 out
+  t0=$(date +%s.%N)
+  if [ "$NC_Z" = 1 ]; then
+    out=$(ash "su $1 sh -c 'nc -z -w 6 $2 $3 >/dev/null 2>&1; echo rc=\$?'")
+  else
+    out=$(ash "su $1 sh -c 'echo | nc -w 6 -q 1 $2 $3 >/dev/null 2>&1; echo rc=\$?'")
+  fi
+  t1=$(date +%s.%N)
+  echo "$(echo "$out" | tr '\n' ' ')in $(secondi "$t0" "$t1")s"
+}
+
+stato_rete() {
+  log "--- interfacce"
+  ash "ip -o addr show" | grep -vE " lo |dummy|sit0|ip6tnl" | tee -a "$LOG" > /dev/null
+  log "--- regole di instradamento"
+  ash "ip rule" | tee -a "$LOG" > /dev/null
+  log "--- rotte verso tun"
+  ash "ip route show table all" | grep -E "tun|unreachable" | head -40 | tee -a "$LOG" > /dev/null
+  ash "ip -6 route show table all" | grep -E "tun|unreachable" | head -20 | tee -a "$LOG" > /dev/null
+  log "--- reti (dumpsys connectivity)"
+  ash "dumpsys connectivity" | grep -E "NetworkAgentInfo|VPN|DnsAddresses|PrivateDns" | cut -c1-600 | head -30 | tee -a "$LOG" > /dev/null
+}
+
+tun_presente() { ash "ip -o link show" | grep -c "tun[0-9]"; }
+
+# ---------- schermo ----------
+
+dump() {
+  local i
+  for i in 1 2 3 4 5 6; do
+    if adb shell uiautomator dump /sdcard/ui.xml 2>&1 | grep -q "dumped"; then
+      adb exec-out cat /sdcard/ui.xml > "$OUT/ui.xml" 2>/dev/null && return 0
+    fi
+    sleep 0.4
+  done
+  return 1
+}
+coord() { python3 "$DIR/trova.py" "$OUT/ui.xml" "$1" "${2:-0}"; }
+tocca() {
+  local xy
+  dump || { log "lettura dello schermo fallita cercando '$1'"; return 1; }
+  xy=$(coord "$1" "${2:-0}") || { log "'$1' non trovato sullo schermo"; python3 "$DIR/trova.py" "$OUT/ui.xml" x elenco | head -40 >> "$LOG"; return 1; }
+  log "tocco '$1' in $xy"
+  adb shell input tap $xy
+}
+
+app_viva() { ash "pidof $PKG"; }
+errore_app() { ash "run-as $PKG cat files/ultimo_errore.txt" | grep -v "No such file" | head -30; }
+controlla_errore() {
+  local e
+  e=$(errore_app)
+  if [ -n "$e" ]; then
+    esito FAIL "$1: l'app ha registrato un errore"
+    echo "$e" >> "$LOG"
+    ash "run-as $PKG rm -f files/ultimo_errore.txt" > /dev/null
+  else
+    esito OK "$1: nessun errore registrato"
+  fi
+}
+
+scrivi_prefs() {
+  python3 - "$1" > /tmp/prefs.xml <<'EOF'
+import sys
+from xml.sax.saxutils import escape
+print("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>")
+print("<map>")
+print('    <string name="moduli_v3">' + escape(sys.argv[1]) + "</string>")
+print("</map>")
+EOF
+  adb shell am force-stop $PKG
+  adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs; cat > shared_prefs/sbarramento.xml'" < /tmp/prefs.xml
+  log "preferenze scritte: $(ash "run-as $PKG cat shared_prefs/sbarramento.xml" | tr -d '\n' | cut -c1-260)"
+}
+
+notifiche() { ash "dumpsys notification --noredact" | grep -E "android\.(title|text)=" | sed 's/^ *//' | sort -u; }
+salva_logcat() {
+  adb logcat -d -v threadtime > "$OUT/logcat_completo_$1.txt" 2>/dev/null
+  grep -E "Sbarramento|AndroidRuntime|FATAL|$PKG" "$OUT/logcat_completo_$1.txt" | tail -n 1500 > "$OUT/logcat_app_$1.txt"
+  grep -iE " Vpn|VpnService|vpndialogs|DnsManager|PrivateDns|resolv|netd " "$OUT/logcat_completo_$1.txt" | tail -n 600 > "$OUT/logcat_rete_$1.txt"
+  gzip -9 -c "$OUT/logcat_completo_$1.txt" > "$OUT/logcat_$1.txt.gz"
+}
+
+# =====================================================================
+log "=== 0. Preparazione"
+adb wait-for-device
+diventa_root
+adb logcat -G 16M > /dev/null 2>&1
+log "Android $(ash getprop ro.build.version.release) (API $(ash getprop ro.build.version.sdk)), $(ash getprop ro.product.model)"
+log "strumenti: $(ash 'which ping nc curl wget su' | tr '\n' ' ')"
+adb install -r -g "$APK" 2>&1 | tail -1 | tee -a "$LOG"
+ash "settings put global private_dns_mode opportunistic" > /dev/null
+ash "input keyevent 82" > /dev/null
+ash "wm dismiss-keyguard" > /dev/null
+
+U=""
+for p in com.android.chrome com.google.android.youtube com.google.android.apps.maps com.google.android.googlequicksearchbox com.android.vending; do
+  u=$(ash "pm list packages -U $p" | sed -n "s/^package:$p uid:\([0-9]*\).*/\1/p" | head -1)
+  if [ -n "$u" ]; then U=$u; log "le prove di rete girano come $p (uid $u)"; break; fi
+done
+[ -n "$U" ] || { U=shell; log "nessuna app trovata: prove di rete come shell"; }
+UID_APP=$(ash "stat -c %u /data/data/$PKG")
+log "uid di Sbarramento: $UID_APP"
+
+# =====================================================================
+log "=== 1. Rete senza blocco"
+for n in google.com planetwin365.it www.planetwin365.it lottomatica.it sisal.it betflag.it wikipedia.org; do
+  log "DNS $n -> $(risolvi $U $n)"
+done
+IP_G=$(risolvi $U google.com)
+IP_PW=$(risolvi $U planetwin365.it)
+IP_PWW=$(risolvi $U www.planetwin365.it)
+r=$(tcp $U google.com 443); log "TCP google.com:443 -> $r"
+case "$r" in rc=0*) ;; *) NC_Z=0; r=$(tcp $U google.com 443); log "TCP (secondo metodo) google.com:443 -> $r";; esac
+case "$r" in rc=0*) esito OK "rete di base funzionante" ;; *) esito FAIL "rete di base: google.com:443 non raggiungibile ($r)" ;; esac
+log "TCP $IP_PW:443 (planetwin) -> $(tcp $U $IP_PW 443)"
+
+# =====================================================================
+log "=== 2. Avvio dell'app e blocco dal pulsante"
+adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+sleep 6
+foto 01_avvio
+if dump; then
+  cp "$OUT/ui.xml" "$OUT/ui_01_avvio.xml"
+  n=$(coord "AVVIA BLOCCO" conta)
+  [ "${n:-0}" -ge 2 ] && esito OK "schermata iniziale: $n pulsanti AVVIA BLOCCO" || esito FAIL "schermata iniziale: pulsanti AVVIA BLOCCO trovati: ${n:-0}"
+else
+  esito FAIL "schermata iniziale non leggibile"
+fi
+XY_BLOCCO=$(coord "AVVIA BLOCCO" 1)
+XY_SVEGLIA=$(coord "ATTIVA SVEGLIA" 0)
+XY_IMP=$(coord "Impostazioni" 0)
+XY_SITI=$(coord "Siti e sveglie" 0)
+log "coordinate: blocco=[$XY_BLOCCO] sveglia=[$XY_SVEGLIA] impostazioni=[$XY_IMP] siti=[$XY_SITI]"
+
+adb shell input tap $XY_BLOCCO
+sleep 3
+foto 02_richiesta_vpn
+if tocca "OK"; then esito OK "richiesta VPN di Android comparsa e accettata"; else esito INFO "richiesta VPN non trovata (vedi foto 02)"; fi
+sleep 8
+foto 03_blocco_avviato
+[ -n "$(app_viva)" ] && esito OK "app ancora aperta dopo AVVIA BLOCCO" || esito FAIL "app chiusa dopo AVVIA BLOCCO"
+controlla_errore "avvio blocco"
+[ "$(tun_presente)" -ge 1 ] && esito OK "tunnel VPN presente" || esito FAIL "tunnel VPN assente dopo AVVIA BLOCCO"
+stato_rete
+
+log "--- nomi con il blocco attivo"
+for chi in $U shell; do
+  a=$(risolvi $chi planetwin365.it); b=$(risolvi $chi www.planetwin365.it)
+  c=$(risolvi $chi github.com); d=$(risolvi $chi www.google.com)
+  log "[$chi] planetwin365.it -> $a | www.planetwin365.it -> $b | github.com -> $c | www.google.com -> $d"
+  case "$a$b" in NO*NO*) esito OK "[$chi] il sito bloccato non si risolve" ;; *) esito FAIL "[$chi] il sito bloccato si risolve ancora ($a, $b)" ;; esac
+  case "$c" in NO*) esito FAIL "[$chi] github.com NON si risolve con il blocco attivo: $c" ;; *) esito OK "[$chi] i siti non bloccati si risolvono (github.com -> $c)" ;; esac
+  case "$d" in NO*) esito FAIL "[$chi] www.google.com NON si risolve con il blocco attivo: $d" ;; *) esito OK "[$chi] www.google.com si risolve ($d)" ;; esac
+done
+r=$(tcp $U github.com 443); log "TCP github.com:443 -> $r"
+case "$r" in rc=0*) esito OK "un sito non bloccato si apre (github.com:443, $r)" ;; *) esito FAIL "un sito non bloccato NON si apre (github.com:443, $r)" ;; esac
+case "$IP_PW" in NO*) ;; *)
+  r=$(tcp $U $IP_PW 443); log "TCP $IP_PW:443 (indirizzo di planetwin) -> $r"
+  case "$r" in rc=0*) esito FAIL "l'indirizzo del sito bloccato è ancora raggiungibile ($r)" ;; *) esito OK "l'indirizzo del sito bloccato è rifiutato ($r)" ;; esac ;;
+esac
+
+log "--- schermata Impostazioni / diagnostica"
+adb shell input tap $XY_IMP; sleep 2
+adb shell input swipe 540 1900 540 500 300; sleep 1
+adb shell input swipe 540 1900 540 500 300; sleep 1
+foto 04_diagnostica
+adb shell input tap $XY_SITI; sleep 2
+
+# =====================================================================
+log "=== 3. DNS privato di Android in modalità rigida"
+ash "settings put global private_dns_specifier dns.google"; ash "settings put global private_dns_mode hostname"
+sleep 15
+a=$(risolvi $U mozilla.org); b=$(risolvi $U debian.org); c=$(risolvi $U m.planetwin365.it)
+log "[dns.google] mozilla.org -> $a | debian.org -> $b | m.planetwin365.it -> $c"
+case "$a$b" in NO*NO*) esito FAIL "con DNS privato dns.google + blocco attivo NESSUN sito si risolve" ;; *) esito OK "con DNS privato dns.google i siti non bloccati si risolvono" ;; esac
+ash "dumpsys connectivity" | grep -iE "PrivateDns|private dns" | cut -c1-300 | head -8 >> "$LOG"
+ash "settings put global private_dns_specifier one.one.one.one"
+sleep 15
+a=$(risolvi $U python.org); b=$(risolvi $U kernel.org); c=$(risolvi $U planetwin365.it)
+log "[one.one.one.one] python.org -> $a | kernel.org -> $b | planetwin365.it -> $c"
+case "$a$b" in NO*NO*) esito FAIL "con DNS privato one.one.one.one + blocco attivo NESSUN sito si risolve" ;; *) esito OK "con DNS privato one.one.one.one i siti non bloccati si risolvono" ;; esac
+case "$c" in NO*) esito OK "con DNS privato one.one.one.one il sito bloccato non si risolve" ;; *)
+  r=$(tcp $U $c 443)
+  esito INFO "con DNS privato one.one.one.one il sito bloccato si risolve ($c); connessione: $r" ;;
+esac
+ash "settings put global private_dns_mode opportunistic"
+sleep 8
+log "[automatico] ubuntu.com -> $(risolvi $U ubuntu.com)"
+
+# =====================================================================
+log "=== 4. Sveglia dal pulsante"
+adb shell input tap $XY_SVEGLIA
+sleep 3
+foto 05_sveglia_attiva
+[ -n "$(app_viva)" ] && esito OK "app ancora aperta dopo ATTIVA SVEGLIA" || esito FAIL "app chiusa dopo ATTIVA SVEGLIA"
+controlla_errore "attiva sveglia"
+ash "dumpsys alarm" | grep -B2 -A7 "$PKG" | head -60 >> "$LOG"
+n=$(ash "dumpsys alarm" | grep -c "$PKG")
+[ "$n" -ge 1 ] && esito OK "allarmi programmati presso Android (righe: $n)" || esito FAIL "nessun allarme programmato"
+adb shell input tap $XY_SVEGLIA
+sleep 2
+
+# =====================================================================
+log "=== 5. Annullamento del blocco"
+adb shell input tap $XY_BLOCCO
+sleep 2
+foto 06_conferma_annulla
+if tocca "Annulla blocco"; then
+  sleep 9
+  foto 07_blocco_annullato
+  [ "$(tun_presente)" -eq 0 ] && esito OK "annullato il blocco, il tunnel VPN si chiude" || esito FAIL "il tunnel VPN resta dopo l'annullamento"
+  a=$(risolvi $U planetwin365.it)
+  case "$a" in NO*) esito FAIL "dopo l'annullamento il sito resta irraggiungibile ($a)" ;; *) esito OK "dopo l'annullamento il sito torna raggiungibile ($a)" ;; esac
+else
+  esito INFO "dialogo di annullamento non trovato (vedi foto 06)"
+fi
+salva_logcat A
+
+# =====================================================================
+log "=== 6. Riavvio del telefono con blocco e sveglia attivi"
+ADESSO=$(ash "date +%s")
+FINE=$(( (ADESSO + 480) * 1000 ))
+scrivi_prefs '[{"id":1,"nomeSito":"Planetwin365","nota":"Nota di prova","domini":["planetwin365.it"],"app":[],"durataMinuti":8,"bloccoAttivo":true,"fineBloccoMs":'"$FINE"',"svegliaAttiva":true,"intervalloSvegliaMin":1,"prossimaSvegliaMs":0},{"id":2,"nomeSito":"Sisal","nota":"","domini":["sisal.it"],"app":[],"durataMinuti":60,"bloccoAttivo":false,"fineBloccoMs":0,"svegliaAttiva":false,"intervalloSvegliaMin":15,"prossimaSvegliaMs":0}]'
+adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+sleep 8
+foto 08_prima_del_riavvio
+[ "$(tun_presente)" -ge 1 ] && esito OK "aprendo l'app con un blocco in corso il filtro si accende" || esito FAIL "aprendo l'app con un blocco in corso il filtro NON si accende"
+controlla_errore "apertura con blocco in corso"
+log "riavvio..."
+adb reboot
+sleep 10
+adb wait-for-device
+for i in $(seq 1 150); do
+  [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+  sleep 2
+done
+diventa_root
+adb logcat -G 16M > /dev/null 2>&1
+ash "input keyevent 82" > /dev/null
+ash "wm dismiss-keyguard" > /dev/null
+log "telefono riavviato; attendo che Android consegni all'app l'avviso di avvio (fino a 150 s)"
+for i in $(seq 1 30); do
+  [ "$(ash "dumpsys alarm" | grep -c "$PKG")" -ge 1 ] && break
+  sleep 5
+done
+log "attesa terminata dopo $(( i * 5 )) s"
+sleep 12
+foto 09_dopo_riavvio
+ash "dumpsys alarm" | grep -B2 -A7 "$PKG" | head -60 >> "$LOG"
+n=$(ash "dumpsys alarm" | grep -c "$PKG")
+[ "$n" -ge 1 ] && esito OK "dopo il riavvio gli allarmi sono riprogrammati (righe: $n)" || esito FAIL "dopo il riavvio nessun allarme riprogrammato"
+[ -n "$(app_viva)" ] && log "processo dell'app attivo dopo il riavvio" || log "processo dell'app NON attivo dopo il riavvio"
+if [ "$(tun_presente)" -ge 1 ]; then
+  esito OK "dopo il riavvio il filtro riparte da solo"
+else
+  esito FAIL "dopo il riavvio il filtro NON riparte da solo (i siti restano aperti finché non si apre l'app)"
+fi
+a=$(risolvi $U planetwin365.it); c=$(risolvi $U github.com)
+log "dopo il riavvio: planetwin365.it -> $a | github.com -> $c"
+stato_rete
+
+log "attendo la sveglia (intervallo 1 minuto)..."
+ok=0
+for i in $(seq 1 30); do
+  if notifiche | grep -q "Sveglia"; then ok=1; break; fi
+  sleep 5
+done
+notifiche >> "$LOG"
+[ "$ok" = 1 ] && esito OK "la sveglia suona dopo il riavvio (notifica con la nota)" || esito FAIL "la sveglia non ha suonato entro 150 s dal riavvio"
+notifiche | grep -q "Nota di prova" && esito OK "la notifica della sveglia riporta la nota" || esito INFO "nota non trovata nella notifica"
+foto 10_sveglia
+
+log "attendo la fine del blocco..."
+for i in $(seq 1 120); do
+  [ "$(ash "date +%s")" -ge $(( FINE / 1000 + 20 )) ] && break
+  sleep 5
+done
+sleep 10
+notifiche >> "$LOG"
+notifiche | grep -q "Blocco terminato" && esito OK "a fine blocco arriva la notifica 'Blocco terminato'" || esito FAIL "nessuna notifica di fine blocco"
+[ "$(tun_presente)" -eq 0 ] && esito OK "a fine blocco il tunnel VPN si chiude" || esito FAIL "a fine blocco il tunnel VPN resta acceso"
+a=$(risolvi $U planetwin365.it)
+case "$a" in NO*) esito FAIL "a fine blocco il sito resta irraggiungibile ($a)" ;; *) esito OK "a fine blocco il sito torna raggiungibile ($a)" ;; esac
+foto 11_fine_blocco
+controlla_errore "riavvio, sveglia e fine blocco"
+salva_logcat B
+
+# =====================================================================
+log "=== 7. Blocco di un'app"
+ADESSO=$(ash "date +%s")
+FINE=$(( (ADESSO + 900) * 1000 ))
+scrivi_prefs '[{"id":1,"nomeSito":"Impostazioni","nota":"","domini":[],"app":["com.android.settings"],"durataMinuti":15,"bloccoAttivo":true,"fineBloccoMs":'"$FINE"',"svegliaAttiva":false,"intervalloSvegliaMin":15,"prossimaSvegliaMs":0}]'
+ash "appops set $PKG GET_USAGE_STATS allow"
+ash "appops set $PKG SYSTEM_ALERT_WINDOW allow"
+adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+sleep 6
+foto 12_blocco_app_avviato
+adb shell input keyevent 3
+sleep 2
+adb shell am start -a android.settings.SETTINGS > /dev/null 2>&1
+sleep 5
+foto 13_app_bloccata
+if ash "dumpsys window windows" | grep -q "$PKG"; then
+  ash "dumpsys window windows" | grep -E "Window #.*$PKG" | head -5 >> "$LOG"
+fi
+if dump && coord "App bloccata" 0 > /dev/null; then
+  esito OK "aprendo un'app bloccata compare la schermata 'App bloccata'"
+  tocca "Torna alla Home"
+  sleep 3
+  foto 14_dopo_torna_home
+  if dump && coord "App bloccata" 0 > /dev/null; then esito FAIL "'Torna alla Home' non toglie la schermata di blocco"; else esito OK "'Torna alla Home' riporta alla Home"; fi
+else
+  esito FAIL "aprendo un'app bloccata NON compare la schermata 'App bloccata'"
+fi
+controlla_errore "blocco app"
+salva_logcat C
+adb shell am force-stop $PKG
+
+log "=== Fine"
+cat "$ESITI"
+exit 0

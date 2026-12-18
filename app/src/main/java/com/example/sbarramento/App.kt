@@ -2,6 +2,7 @@ package com.example.sbarramento
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -19,6 +20,16 @@ class App : Application() {
             } catch (e: Throwable) {
             }
             precedente?.uncaughtException(thread, errore)
+        }
+    }
+}
+
+/** Righe di registro (logcat, etichetta "Sbarramento"): servono a capire cosa succede durante le prove. */
+object Registro {
+    fun i(testo: String) {
+        try {
+            Log.i("Sbarramento", testo)
+        } catch (e: Throwable) {
         }
     }
 }

@@ -74,6 +74,7 @@ class BloccoVpnService : VpnService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Registro.i("vpn onStartCommand attivo=$attivo erroreSalvato=${Errori.leggi(this) != null} blocchiWeb=${esistonoBlocchiWeb()}")
         if (!attivo) {
             // Dopo un errore il filtro resta fermo finché l'utente non ha letto il messaggio.
             if (Errori.leggi(this) != null || !esistonoBlocchiWeb() || !avvia()) {
@@ -134,6 +135,7 @@ class BloccoVpnService : VpnService() {
                 }
             }
         }
+        Registro.i("vpn ricostruisci domini=$domini dns=$dnsVero indirizzi=${indirizzi.map { it.hostAddress }}")
         if (!attivo) return
 
         val builder = Builder()
@@ -170,6 +172,7 @@ class BloccoVpnService : VpnService() {
             StatoVpn.errore = "${e.javaClass.simpleName}: ${e.message}"
             null
         }
+        Registro.i("vpn establish -> ${if (fd == null) "null" else "ok"} errore=${StatoVpn.errore}")
         if (fd == null) {
             // Senza il permesso VPN non parte.
             if (StatoVpn.errore == null) StatoVpn.errore = "permesso VPN non concesso"
@@ -205,6 +208,7 @@ class BloccoVpnService : VpnService() {
             }
         } catch (e: Throwable) {
             // tunnel chiuso: normale quando il servizio si ferma o il tunnel viene ricreato
+            Registro.i("vpn ciclo terminato: $e")
         }
     }
 
@@ -254,6 +258,7 @@ class BloccoVpnService : VpnService() {
                 StatoVpn.inoltrate.incrementAndGet()
                 return
             } catch (e: Exception) {
+                Registro.i("vpn inoltro a $indirizzo fallito: $e")
                 StatoVpn.ultimoErrore = "$indirizzo: ${e.javaClass.simpleName}"
             } finally {
                 socket?.close()
@@ -312,6 +317,7 @@ class BloccoVpnService : VpnService() {
     }
 
     private fun chiudi() {
+        Registro.i("vpn chiudi richieste=${StatoVpn.richieste.get()} bloccate=${StatoVpn.bloccate.get()} inoltrate=${StatoVpn.inoltrate.get()} fallite=${StatoVpn.fallite.get()} rifiutate=${StatoVpn.rifiutate.get()}")
         attivo = false
         StatoVpn.attiva = false
         handler.removeCallbacks(controllo)
