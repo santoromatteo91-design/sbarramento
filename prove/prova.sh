@@ -136,12 +136,9 @@ ash "settings put global private_dns_mode opportunistic" > /dev/null
 ash "input keyevent 82" > /dev/null
 ash "wm dismiss-keyguard" > /dev/null
 
-U=""
-for p in com.android.chrome com.google.android.youtube com.google.android.apps.maps com.google.android.googlequicksearchbox com.android.vending; do
-  u=$(ash "pm list packages -U $p" | sed -n "s/^package:$p uid:\([0-9]*\).*/\1/p" | head -1)
-  if [ -n "$u" ]; then U=$u; log "le prove di rete girano come $p (uid $u)"; break; fi
-done
-[ -n "$U" ] || { U=shell; log "nessuna app trovata: prove di rete come shell"; }
+# Le prove di rete girano come utente "shell": passa dalla VPN come le app, ma Android 15
+# non gli toglie la rete quando è "in secondo piano" (cosa che fa con le app non aperte).
+U=shell
 UID_APP=$(ash "stat -c %u /data/data/$PKG")
 log "uid di Sbarramento: $UID_APP"
 
@@ -164,6 +161,12 @@ case "$IP_PW" in NO*) esito FAIL "planetwin365.it non si risolve nemmeno senza b
   r=$(tcp $U $IP_PW 443); log "TCP $IP_PW:443 (planetwin, senza blocco) -> $r"
   case "$r" in rc=0*) esito OK "senza blocco il sito è raggiungibile" ;; *) esito INFO "senza blocco il sito non risponde su 443 ($r)" ;; esac ;;
 esac
+ash "settings put global private_dns_specifier dns.google"; ash "settings put global private_dns_mode hostname"
+sleep 15
+a=$(risolvi $U example.org)
+case "$a" in NO*) DOT_OK=0; log "controllo: su questo emulatore il DNS privato fisso NON funziona nemmeno senza l'app ($a)" ;; *) DOT_OK=1; log "controllo: DNS privato fisso funzionante senza l'app (example.org -> $a)" ;; esac
+ash "settings put global private_dns_mode opportunistic"
+sleep 10
 log "sottodomini: m -> $(risolvi $U m.planetwin365.it) | mobile -> $(risolvi $U mobile.planetwin365.it) | www.lottomatica.it -> $(risolvi $U www.lottomatica.it) | www.sisal.it -> $(risolvi $U www.sisal.it) | www.betflag.it -> $(risolvi $U www.betflag.it)"
 
 # =====================================================================
@@ -196,7 +199,7 @@ controlla_errore "avvio blocco"
 stato_rete
 
 log "--- nomi con il blocco attivo"
-for chi in $U shell; do
+for chi in $U; do
   a=$(risolvi $chi planetwin365.it); b=$(risolvi $chi www.planetwin365.it)
   c=$(risolvi $chi github.com); d=$(risolvi $chi www.google.com)
   log "[$chi] planetwin365.it -> $a | www.planetwin365.it -> $b | github.com -> $c | www.google.com -> $d"
@@ -219,7 +222,19 @@ foto 04_diagnostica
 adb shell input tap $XY_SITI; sleep 2
 
 # =====================================================================
-log "=== 3. DNS privato di Android impostato su un provider"
+log "=== 2b. App in secondo piano per 45 secondi"
+adb shell input keyevent 3
+sleep 45
+a=$(risolvi $U stackoverflow.com); b=$(risolvi $U www.repubblica.it); c=$(risolvi $U planetwin365.it)
+log "in secondo piano: stackoverflow.com -> $a | www.repubblica.it -> $b | planetwin365.it -> $c | tunnel: $(tun_presente)"
+case "$a$b" in NO*NO*) esito FAIL "con l'app in secondo piano i siti non bloccati NON si risolvono" ;; *) esito OK "con l'app in secondo piano i siti non bloccati si risolvono" ;; esac
+case "$c" in NO*) esito OK "con l'app in secondo piano il sito bloccato resta bloccato" ;; *) esito FAIL "con l'app in secondo piano il sito bloccato si risolve ($c)" ;; esac
+r=$(tcp $U stackoverflow.com 443); log "in secondo piano: TCP stackoverflow.com:443 -> $r"
+case "$r" in rc=0*) esito OK "con l'app in secondo piano un sito non bloccato si apre" ;; *) esito FAIL "con l'app in secondo piano un sito non bloccato NON si apre ($r)" ;; esac
+adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+sleep 3
+
+log "=== 3. DNS privato di Android impostato su un provider (controllo senza app: DOT_OK=$DOT_OK)"
 prova_dns_privato() { # provider nome1 nome2
   ash "settings put global private_dns_specifier $1"; ash "settings put global private_dns_mode hostname"
   sleep 20
@@ -319,6 +334,8 @@ else
 fi
 a=$(risolvi $U planetwin365.it); c=$(risolvi $U github.com)
 log "dopo il riavvio: planetwin365.it -> $a | github.com -> $c"
+case "$a" in NO*) esito OK "dopo il riavvio il sito bloccato non si risolve" ;; *) esito FAIL "dopo il riavvio il sito bloccato si risolve ($a)" ;; esac
+case "$c" in NO*) esito FAIL "dopo il riavvio i siti non bloccati NON si risolvono" ;; *) esito OK "dopo il riavvio i siti non bloccati si risolvono" ;; esac
 stato_rete
 
 log "attendo la sveglia (intervallo 1 minuto)..."
@@ -350,13 +367,14 @@ salva_logcat B
 # =====================================================================
 log "=== 7. Blocco di un'app"
 BERSAGLIO=""
-for p in com.google.android.youtube com.android.chrome com.google.android.apps.maps com.google.android.apps.photos; do
+for p in com.google.android.deskclock com.google.android.calculator com.google.android.contacts com.google.android.apps.photos com.android.chrome; do
   if ash "pm list packages $p" | grep -q "^package:$p$"; then BERSAGLIO=$p; break; fi
 done
 log "app da bloccare nella prova: $BERSAGLIO"
 ADESSO=$(ash "date +%s")
 FINE=$(( (ADESSO + 900) * 1000 ))
 scrivi_prefs '[{"id":1,"nomeSito":"App di prova","nota":"","domini":[],"app":["'"$BERSAGLIO"'"],"durataMinuti":15,"bloccoAttivo":true,"fineBloccoMs":'"$FINE"',"svegliaAttiva":false,"intervalloSvegliaMin":15,"prossimaSvegliaMs":0}]'
+ash "pm grant $BERSAGLIO android.permission.POST_NOTIFICATIONS" > /dev/null
 ash "appops set $PKG GET_USAGE_STATS allow"
 ash "appops set $PKG SYSTEM_ALERT_WINDOW allow"
 adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1

@@ -15,10 +15,20 @@ App Android (Kotlin, Jetpack Compose) che blocca per un tempo fisso siti web e a
   - `MainActivity.kt` stato, barra in basso e logica dei blocchi
   - `SchermataSiti.kt`, `SchermataImpostazioni.kt` schermate
   - `Aspetto.kt`, `Icone.kt` colori e icone
-  - `BloccoVpnService.kt` blocco dei siti (VPN locale che filtra solo le richieste DNS)
+  - `BloccoVpnService.kt` blocco dei siti: VPN locale che filtra i nomi dei siti (DNS) e rifiuta gli indirizzi dei siti bloccati
+  - `DnsPacket.kt`, `Domini.kt` lettura e costruzione dei pacchetti di rete
   - `BloccoAppService.kt` blocco delle app
   - `Allarmi.kt` fine blocco e sveglie ogni N minuti
   - `Storage.kt` dati salvati sul telefono
-- `.github/workflows/apk.yml` build automatica
+  - `App.kt` registro dell'ultimo errore
+- `.github/workflows/apk.yml` build automatica dell'APK (ramo `main`)
+- `.github/workflows/prova.yml` + `prove/` prova automatica su un telefono Android virtuale
 
 `debug.keystore` è la chiave di firma di prova, usata solo per installare l'app a mano.
+
+## Prova automatica
+
+Un push sul ramo `prova` avvia un emulatore Android, installa l'app e controlla davvero:
+avvio di un blocco dal pulsante, sito bloccato irraggiungibile e altri siti raggiungibili,
+DNS privato di Android, sveglie, annullamento, riavvio del telefono, fine del blocco e blocco di un'app.
+I risultati (esiti, registro e schermate) finiscono nel ramo `prova-risultati`.
