@@ -1,0 +1,51 @@
+FAIL | rete di base: google.com:443 non raggiungibile (rc=1 in 0.0s)
+FAIL | planetwin365.it non si risolve nemmeno senza blocco: prove sugli indirizzi saltate
+OK | Chrome: senza blocco la pagina del sito si carica (Pixel Launcher isn't responding|Close app|Wait|)
+FAIL | schermata iniziale: pulsanti AVVIA BLOCCO trovati: 0
+INFO | richiesta VPN non trovata (vedi foto 02)
+OK | app ancora aperta dopo AVVIA BLOCCO
+OK | avvio blocco: nessun errore registrato
+FAIL | tunnel VPN assente dopo AVVIA BLOCCO
+OK | [shell] il sito bloccato non si risolve
+FAIL | [shell] github.com NON si risolve con il blocco attivo: NO(ping: unknown host github.com)
+FAIL | [shell] www.google.com NON si risolve con il blocco attivo: NO(ping: unknown host www.google.com)
+FAIL | un sito non bloccato NON si apre (github.com:443, rc=1 in 0.0s)
+FAIL | l'app non ha trovato nessun indirizzo per il sito bloccato
+FAIL | Chrome: il sito bloccato si apre ancora (Pixel Launcher isn't responding|Close app|Wait|)
+FAIL | Chrome: un sito non bloccato NON si apre (Pixel Launcher isn't responding|Close app|Wait|)
+FAIL | con l'app in secondo piano i siti non bloccati NON si risolvono
+OK | con l'app in secondo piano il sito bloccato resta bloccato
+FAIL | con l'app in secondo piano un sito non bloccato NON si apre (rc=1 in 0.0s)
+FAIL | Chrome: dopo il primo minuto e mezzo il sito si apre (www.planetwin365.it|No internet|No internet|Try:|•|)
+FAIL | con DNS privato dns.google + blocco attivo NESSUN sito si risolve
+FAIL | con DNS privato dns.google un sito non bloccato NON si apre (rc=1 in 4.2s)
+OK | con DNS privato dns.google il sito bloccato non si risolve
+FAIL | con DNS privato one.one.one.one + blocco attivo NESSUN sito si risolve
+FAIL | con DNS privato one.one.one.one un sito non bloccato NON si apre (rc=1 in 4.2s)
+OK | con DNS privato one.one.one.one il sito bloccato non si risolve
+FAIL | tornando a DNS privato automatico i siti non si risolvono
+OK | tornando a DNS privato automatico il sito bloccato non si risolve
+OK | app ancora aperta dopo ATTIVA SVEGLIA
+OK | attiva sveglia: nessun errore registrato
+FAIL | nessun allarme programmato
+OK | toccando BLOCCO ATTIVO non compare nessuna richiesta di annullamento
+FAIL | dopo il tocco il tunnel VPN non c'è più
+OK | dopo il tocco il sito resta bloccato
+OK | nelle Impostazioni non c'è più l'interruttore per annullare
+FAIL | aprendo l'app con un blocco in corso il filtro NON si accende
+OK | apertura con blocco in corso: nessun errore registrato
+OK | dopo il riavvio gli allarmi sono riprogrammati (righe: 12)
+FAIL | dopo il riavvio il filtro NON riparte da solo (i siti restano aperti finché non si apre l'app)
+FAIL | dopo il riavvio il sito bloccato si risolve (184.30.150.74)
+OK | dopo il riavvio i siti non bloccati si risolvono
+OK | la sveglia suona dopo il riavvio (notifica con la nota)
+OK | la notifica della sveglia riporta la nota
+OK | a fine blocco arriva la notifica 'Blocco terminato'
+OK | a fine blocco il tunnel VPN si chiude
+OK | a fine blocco il sito torna raggiungibile (23.223.240.76)
+OK | riavvio, sveglia e fine blocco: nessun errore registrato
+OK | aprendo un'app bloccata compare l'avviso 'App bloccata'
+OK | l'app bloccata viene chiusa e si torna alla Home
+OK | 'Ho capito' toglie l'avviso
+OK | riaprendo l'app bloccata l'avviso ricompare
+OK | blocco app: nessun errore registrato

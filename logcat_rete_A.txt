@@ -1,0 +1,600 @@
+12-18 12:21:53.705   367  4683 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:21:53.708   367  4684 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:53.708   367  4684 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:53.708   367  4684 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:53.709   367  4684 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:53.709   367  4684 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:21:54.031   367  4707 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:21:54.031   367  4708 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:54.031   367  4708 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:54.031   367  4708 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:54.031   367  4708 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:54.031   367  4708 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:21:54.038   367  4709 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:21:54.038   367  4710 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:54.038   367  4710 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:54.038   367  4710 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:54.038   367  4710 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:54.038   367  4710 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:21:55.419   367  4715 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:21:55.419   367  4716 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:55.419   367  4716 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:55.419   367  4716 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:55.419   367  4716 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:55.419   367  4716 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:21:55.420  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:21:57.610   367  4717 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:21:57.611   367  4718 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:57.611   367  4718 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:57.611   367  4718 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:57.611   367  4718 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:57.611   367  4718 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:21:57.612  1391  3059 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:21:58.667   367  4719 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:21:58.667   367  4720 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:58.667   367  4720 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:58.668   367  4720 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:58.668   367  4720 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:58.668   367  4720 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:21:58.669  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:21:58.864   367   367 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-18 12:21:58.922   367  4730 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:21:58.922   367  4731 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:58.922   367  4731 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:58.922   367  4731 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:58.922   367  4731 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:58.922   367  4731 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:21:58.935   367  4733 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:21:58.935   367  4734 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:21:58.935   367  4734 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:21:58.935   367  4734 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:58.935   367  4734 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:21:58.935   367  4734 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:02.359   367  4742 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:02.360   367  4743 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:02.360   367  4743 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:02.360   367  4743 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:02.360   367  4743 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:02.360   367  4743 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:02.360  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:22:02.427   367  4744 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:02.428   367  4745 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:02.428   367  4745 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:02.428   367  4745 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:02.428   367  4745 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:02.428   367  4745 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:02.428  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:22:04.039   367  4746 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1000 1}
+12-18 12:22:04.039   367  4747 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:04.039   367  4747 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:04.040   367  4747 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.040   367  4747 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.040   367  4747 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:04.089   367  4751 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:04.089   367  4752 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:04.089   367  4752 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:04.089   367  4752 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.090   367  4752 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.090   367  4752 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:04.090   367  4753 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:04.091   367  4754 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:04.091   367  4754 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:04.091   367  4754 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.091   367  4754 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.091   367  4754 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:04.114   367   367 I netd    : tetherGetStats() -> {[]} <0.23ms>
+12-18 12:22:04.158   367  4764 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:04.158   367  4765 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:04.158   367  4765 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:04.158   367  4765 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.158   367  4765 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.158   367  4765 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:04.159   367  4766 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:04.159   367  4767 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:04.159   367  4767 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:04.160   367  4767 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.160   367  4767 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:04.160   367  4767 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:04.161  1222  1704 W GLSUser : Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-18 12:22:10.552   367  4802 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:10.553   367  4803 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:10.553   367  4803 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:10.553   367  4803 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:10.553   367  4803 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:10.553   367  4803 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:10.553  1391  3059 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:22:11.148   367  4804 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:11.150   367  4805 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:11.151   367  4805 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:11.151   367  4805 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:11.151   367  4805 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:11.151   367  4805 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:11.151  1391  3059 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:22:19.839   367  4849 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:19.840   367  4850 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:19.840   367  4850 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:19.840   367  4850 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.840   367  4850 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.840   367  4850 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:19.874   367  4851 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:19.875   367  4852 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:19.875   367  4852 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:19.876   367  4852 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.876   367  4852 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.876   367  4852 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:19.929   367  4854 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:19.929   367  4855 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:19.930   367  4855 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:19.931   367  4855 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.931   367  4855 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.931   367  4855 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:19.951   367   367 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-18 12:22:19.963   367  4864 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:19.980   367  4865 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:19.980   367  4865 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:19.980   367  4865 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.991   367  4865 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:19.991   367  4865 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:20.297   367  4868 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:20.298   367  4869 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:20.298   367  4869 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:20.298   367  4869 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:20.298   367  4869 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:20.298   367  4869 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:21.253   367  4881 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:21.287   367  4882 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:21.287   367  4882 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:21.287   367  4882 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:21.287   367  4882 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:21.287   367  4882 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:21.295   367   367 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-18 12:22:21.299   367  4886 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:21.299   367  4887 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:21.299   367  4887 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:21.299   367  4887 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:21.299   367  4887 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:21.299   367  4887 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:26.321   367  4902 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:26.321   367  4903 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:26.321   367  4903 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:26.321   367  4903 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:26.321   367  4903 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:26.321   367  4903 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:26.326   367  4904 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:26.327   367  4905 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:26.327   367  4905 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:26.327   367  4905 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:26.327   367  4905 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:26.327   367  4905 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:26.329   367  4906 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:26.329   367  4907 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:26.329   367  4907 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:26.329   367  4907 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:26.329   367  4907 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:26.329   367  4907 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:26.341   367   367 I netd    : tetherGetStats() -> {[]} <0.22ms>
+12-18 12:22:36.290   367  4957 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:36.290   367  4958 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:36.290   367  4958 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:36.290   367  4958 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:36.290   367  4958 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:36.290   367  4958 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:36.292   367  4959 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:22:36.292   367  4960 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:36.292   367  4960 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:36.292   367  4960 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:36.292   367  4960 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:36.292   367  4960 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:39.727   367  4975 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:39.727   367  4976 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:39.727   367  4976 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:39.727   367  4976 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:39.727   367  4976 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:39.727   367  4976 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:39.728  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:22:44.246   367   367 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-18 12:22:47.252   367  5003 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:47.252   367  5004 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:47.252   367  5004 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:47.252   367  5004 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:47.252   367  5004 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:47.252   367  5004 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:47.252  1391  3059 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:22:54.607   367   367 I netd    : tetherGetStats() -> {[]} <9.09ms>
+12-18 12:22:55.715   367   367 I netd    : tetherGetStats() -> {[]} <0.41ms>
+12-18 12:22:56.015   367  5142 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-18 12:22:56.015   367  5143 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:56.015   367  5143 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:56.015   367  5143 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.015   367  5143 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.015   367  5143 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:56.016   367  5144 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-18 12:22:56.016   367  5145 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:56.016   367  5145 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:56.016   367  5145 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.016   367  5145 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.016   367  5145 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:56.018  1555  1895 W A       : Caused by: org.chromium.net.impl.ct: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-18 12:22:56.019  1555  1895 W A       : Caused by: org.chromium.net.impl.ct: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-18 12:22:56.065   367  5151 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:56.065   367  5152 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:56.066   367  5152 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:56.066   367  5152 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.066   367  5152 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.066   367  5152 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:56.074   367  5153 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:22:56.074   367  5154 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:56.074   367  5154 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:56.074   367  5154 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.074   367  5154 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:56.075   367  5154 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:56.075  1222  1704 W HeterodyneSyncer: Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-18 12:22:56.083  1222  1704 E czvx    : Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-18 12:22:57.088   367   367 I netd    : tetherGetStats() -> {[]} <5.58ms>
+12-18 12:22:58.695   367  5166 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:22:58.695   367  5166 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:58.696   367  5166 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.696   367  5167 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:22:58.696   367  5166 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.696   367  5167 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:58.696   367  5167 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.696   367  5167 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.698   996   996 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-18 12:22:58.698   996   996 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-18 12:22:58.698   996  5164 D NetworkMonitor/100: PROBE_DNS www.google.com 3ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-18 12:22:58.699   996  5165 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 4ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-18 12:22:58.699   367  5168 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:22:58.699   367  5169 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:22:58.699   367  5171 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:58.699   367  5170 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:58.699   367  5171 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:58.699   367  5170 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:58.699   367  5170 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.699   367  5171 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.699   367  5170 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.699   367  5171 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.699   367  5170 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:58.699   367  5171 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:58.700   996  5165 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-18 12:22:58.700   996  5164 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-18 12:22:58.701   367  5172 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:22:58.701   367  5173 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:22:58.701   367  5173 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:22:58.701   367  5173 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.701   367  5173 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:22:58.701   367  5173 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:22:58.701   996  5163 D NetworkMonitor/100: PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-18 12:23:02.018   367   367 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-18 12:23:03.810   367   367 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-18 12:23:11.090   367   367 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-18 12:23:23.798   367  5174 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:23:23.799   367  5175 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:23.799   367  5175 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:23.799   367  5175 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:23.799   367  5175 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:23.799   367  5175 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:23.799  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:23:39.583   367  5180 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:23:39.583   367  5180 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:23:39.583   367  5180 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:39.583   367  5180 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.583   367  5180 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.583   367  5180 I resolv  : res_nquery: send error
+12-18 12:23:39.605   367  5183 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:23:39.605   367  5183 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:23:39.605   367  5183 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:39.605   367  5183 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.605   367  5183 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.605   367  5183 I resolv  : res_nquery: send error
+12-18 12:23:39.626   367  5186 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:23:39.626   367  5186 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:23:39.626   367  5186 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:39.626   367  5186 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.626   367  5186 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.626   367  5186 I resolv  : res_nquery: send error
+12-18 12:23:39.677   367  5194 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:23:39.677   367  5195 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:39.677   367  5195 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:39.677   367  5196 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:23:39.677   367  5195 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.677   367  5195 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.677   367  5195 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:39.679   367  5196 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:39.680   367  5196 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.680   367  5196 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:39.680   367  5196 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:41.138   367  5197 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:23:41.138   367  5198 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:41.138   367  5198 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:41.138   367  5198 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:41.138   367  5198 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:41.138   367  5198 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:41.138  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:23:42.976   367  5199 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:23:42.977   367  5200 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:42.977   367  5200 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:42.977   367  5200 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:42.977   367  5200 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:42.977   367  5200 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:42.977  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:23:48.079   367  5201 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:23:48.079   367  5202 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:48.079   367  5202 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:48.079   367  5202 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:48.079   367  5202 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:48.079   367  5202 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:48.080  1222  3134 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:23:49.039   367  5203 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1000 1}
+12-18 12:23:49.039   367  5204 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:49.039   367  5204 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:49.039   367  5204 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:49.039   367  5204 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:49.039   367  5204 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:55.790   367   367 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-18 12:23:59.775   367  5222 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:23:59.777   367  5223 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:59.777   367  5223 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:59.777   367  5223 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.777   367  5223 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.777   367  5223 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:59.778  1391  2577 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:23:59.778   367  5224 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:23:59.780   367  5225 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:59.780   367  5225 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:59.780   367  5225 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.780   367  5225 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.780   367  5225 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:59.781  1391  3059 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:23:59.788   367  5226 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:23:59.791   367  5228 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:59.791   367  5228 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:59.791   367  5228 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.791   367  5228 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.791   367  5228 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:59.795   367  5229 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:23:59.796   367  5230 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:59.796   367  5230 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:59.796   367  5230 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.796   367  5230 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.796   367  5230 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:23:59.803   367   367 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-18 12:23:59.946   367  5233 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:23:59.947   367  5234 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:23:59.947   367  5234 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:23:59.947   367  5234 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.947   367  5234 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:23:59.947   367  5234 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:00.004   367  5236 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:00.005   367  5237 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:00.005   367  5237 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:00.005   367  5237 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.005   367  5237 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.005   367  5237 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:00.016   367  5238 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:00.018   367  5239 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:00.018   367  5239 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:00.018   367  5239 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.018   367  5239 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.018   367  5239 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:00.024   367  5240 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:00.027   367  5241 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:00.027   367  5241 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:00.028   367  5241 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.028   367  5241 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.028   367  5241 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:00.036  1368  1378 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-18 12:24:00.166   367  5260 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:00.166   367  5261 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:00.166   367  5261 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:00.167   367  5261 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.167   367  5261 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.167   367  5261 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:00.171   367  5262 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:00.171   367  5263 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:00.172   367  5263 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:00.172   367  5263 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.172   367  5263 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:00.172   367  5263 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:00.825   367   367 I netd    : tetherGetStats() -> {[]} <0.92ms>
+12-18 12:24:01.744   367  5270 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:01.746   367  5271 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:01.746   367  5271 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:01.746   367  5271 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:01.746   367  5271 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:01.746   367  5271 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:01.756   367  5272 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:01.766   367  5273 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:01.766   367  5273 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:01.766   367  5273 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:01.766   367  5273 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:01.766   367  5273 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:01.770   367  5274 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:01.770   367  5276 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:01.772   367  5276 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:01.772   367  5276 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:01.772   367  5276 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:01.772   367  5276 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:01.870   367   367 I netd    : tetherGetStats() -> {[]} <0.68ms>
+12-18 12:24:06.831   367   367 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-18 12:24:06.851   367  5287 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:06.851   367  5288 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:06.851   367  5288 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:06.851   367  5288 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:06.851   367  5288 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:06.851   367  5288 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:06.863   367  5290 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:24:06.863   367  5291 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:06.863   367  5291 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:06.865   367  5291 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:06.865   367  5291 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:06.865   367  5291 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:16.488   367  5345 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:24:16.489   367  5346 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:16.489   367  5346 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:16.489   367  5346 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:16.489   367  5346 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:16.489   367  5346 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:16.492  1391  3059 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:24:26.204   367  5381 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:24:26.204   367  5382 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:24:26.204   367  5382 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:24:26.204   367  5382 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:26.204   367  5382 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:24:26.204   367  5382 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:24:26.205  1391  3059 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:24:26.346   367   367 I netd    : tetherGetStats() -> {[]} <0.35ms>
+12-18 12:24:27.530   367   367 I netd    : tetherGetStats() -> {[]} <0.48ms>
+12-18 12:24:30.467   568   839 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-18 12:24:30.467   568   839 D DnsManager: sendDnsConfigurationForNetwork(100, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3], [1], false, [wlan0])
+12-18 12:24:30.467   367   367 I resolv  : setDoh: No suitable DoH server found
+12-18 12:24:30.467   367   367 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.11ms>
+12-18 12:24:30.467   367  5400 W resolv  : Validating DnsTlsServer {10.0.2.3/} with mark 0xf0064
+12-18 12:24:30.467   367  5400 I resolv  : Connecting to {10.0.2.3/} with mark 0xf0064
+12-18 12:24:30.467   367  5400 W resolv  : Socket failed to connect, errno=101: Network is unreachable
+12-18 12:24:30.467   367  5400 W resolv  : TCP Handshake failed: 101
+12-18 12:24:30.468   367  5400 W resolv  : query failed
+12-18 12:24:30.468   367  5400 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-18 12:24:30.468   367  5400 W resolv  : Validation failed
+12-18 12:24:30.482   568   839 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{strict:dns.google/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-18 12:24:30.482   568   839 D DnsManager: sendDnsConfigurationForNetwork(100, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, dns.google, [], [1], false, [wlan0])
+12-18 12:24:30.483   367   367 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.08ms>
+12-18 12:24:50.499   367  5410 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:24:50.499   367  5410 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:24:54.704   367  5410 I resolv  : res_nquery: send error
+12-18 12:24:54.725   367  5413 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:24:54.725   367  5413 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:24:58.929   367  5413 I resolv  : res_nquery: send error
+12-18 12:24:58.950   367  5416 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:24:58.950   367  5416 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:25:03.155   367  5416 I resolv  : res_nquery: send error
+12-18 12:25:03.204   367  5424 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:25:03.204   367  5425 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:25:03.204   367  5426 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:25:07.410   367  5425 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-18 12:25:07.410   367  5426 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-18 12:25:14.773   568   839 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{strict:one.one.one.one/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-18 12:25:14.773   568   839 D DnsManager: sendDnsConfigurationForNetwork(100, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, one.one.one.one, [], [1], false, [wlan0])
+12-18 12:25:14.773   367   367 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.12ms>
+12-18 12:25:15.884   367  5470 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:25:15.884   367  5471 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:25:20.089   367  5471 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-18 12:25:20.090  1222  5469 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:25:34.806   367  5474 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:25:34.807   367  5474 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:25:35.304   367  5475 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:25:35.305   367  5476 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:25:39.011   367  5474 I resolv  : res_nquery: send error
+12-18 12:25:39.032   367  5479 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:25:39.032   367  5479 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:25:39.510   367  5476 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-18 12:25:39.510  1222  5469 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:25:43.236   367  5479 I resolv  : res_nquery: send error
+12-18 12:25:43.257   367  5482 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:25:43.257   367  5482 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:25:47.462   367  5482 I resolv  : res_nquery: send error
+12-18 12:25:47.513   367  5490 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:25:47.513   367  5491 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:25:47.513   367  5492 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:25:51.718   367  5492 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-18 12:25:51.718   367  5491 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-18 12:25:51.781   568   839 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-18 12:25:51.781   568   839 D DnsManager: sendDnsConfigurationForNetwork(100, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3], [1], false, [wlan0])
+12-18 12:25:51.781   367   367 I resolv  : setDoh: No suitable DoH server found
+12-18 12:25:51.781   367  5502 W resolv  : Validating DnsTlsServer {10.0.2.3/} with mark 0xf0064
+12-18 12:25:51.781   367  5502 I resolv  : Connecting to {10.0.2.3/} with mark 0xf0064
+12-18 12:25:51.781   367  5502 W resolv  : Socket failed to connect, errno=101: Network is unreachable
+12-18 12:25:51.781   367  5502 W resolv  : TCP Handshake failed: 101
+12-18 12:25:51.781   367  5502 W resolv  : query failed
+12-18 12:25:51.781   367  5502 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-18 12:25:51.781   367   367 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.36ms>
+12-18 12:25:51.782   367  5502 W resolv  : Validation failed
+12-18 12:25:52.627   367  5503 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:25:52.627   367  5504 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:25:52.627   367  5504 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:25:52.627   367  5504 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:25:52.627   367  5504 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:25:52.627   367  5504 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:25:52.628  1222  5469 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:25:54.564   367  5505 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:25:54.565   367  5505 I resolv  : GetAddrInfoHandler::run: network access blocked
+12-18 12:25:54.566   367  5506 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:25:54.566   367  5506 I resolv  : GetAddrInfoHandler::run: network access blocked
+12-18 12:25:54.567   367  5507 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:25:54.567   367  5507 I resolv  : GetAddrInfoHandler::run: network access blocked
+12-18 12:25:59.867   367  5509 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:25:59.867   367  5510 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:25:59.867   367  5510 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:25:59.867   367  5510 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:25:59.867   367  5510 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:25:59.867   367  5510 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:25:59.868  1391  5508 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:26:00.629   367  5511 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:26:00.629   367  5512 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:26:00.629   367  5512 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:00.630   367  5512 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:00.630   367  5512 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:00.630   367  5512 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:26:00.630  1222  5469 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:26:05.185   367  5513 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:26:05.185   367  5513 I resolv  : GetAddrInfoHandler::run: network access blocked
+12-18 12:26:05.186   367  5514 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10146 0}
+12-18 12:26:05.186   367  5514 I resolv  : GetAddrInfoHandler::run: network access blocked
+12-18 12:26:06.801   367  5517 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:26:06.801   367  5517 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:26:06.801   367  5517 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:06.801   367  5517 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:06.801   367  5517 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:06.801   367  5517 I resolv  : res_nquery: send error
+12-18 12:26:06.821   367  5520 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:26:06.821   367  5520 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:26:06.822   367  5520 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:06.822   367  5520 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:06.822   367  5520 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:06.822   367  5520 I resolv  : res_nquery: send error
+12-18 12:26:22.637   367  5591 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:26:22.638   367  5592 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:26:22.638   367  5592 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:22.638   367  5592 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:22.638   367  5592 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:22.638   367  5592 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:26:22.638  1391  5508 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:26:22.807  1391  5508 W gclk    : [{0}] Failed to resolve name. status={1}
+12-18 12:26:24.069   367  5610 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:26:24.070   367  5611 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:26:24.070   367  5611 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:24.070   367  5611 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.070   367  5611 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.070   367  5611 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:26:24.071   367  5612 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:26:24.071   367  5613 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:26:24.071   367  5613 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:24.071   367  5613 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.071   367  5613 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.071   367  5613 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:26:24.087   367   367 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-18 12:26:24.126   367  5623 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:26:24.126   367  5624 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:26:24.126   367  5624 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:24.127   367  5624 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.127   367  5624 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.127   367  5624 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:26:24.127   367  5625 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:26:24.128   367  5626 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:26:24.128   367  5626 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:24.128   367  5626 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.128   367  5626 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:24.128   367  5626 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:26:24.128  1222  1425 W GLSUser : Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-18 12:26:29.659   367  5634 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:26:29.659   367  5634 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:26:29.659   367  5634 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:29.659   367  5634 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:29.659   367  5634 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:29.659   367  5634 I resolv  : res_nquery: send error
+12-18 12:26:38.268   367  5678 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:26:38.268   367  5679 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:26:38.269   367  5679 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-18 12:26:38.269   367  5679 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:38.269   367  5679 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-18 12:26:38.269   367  5679 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-18 12:26:38.269  1391  5508 W gclk    : [{0}] Failed to resolve name. status={1}

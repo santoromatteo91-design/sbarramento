@@ -1,0 +1,67 @@
+12-18 12:27:09.082   352   352 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-18 12:27:09.104   352   352 I AndroidRuntime: Using default boot image
+12-18 12:27:09.104   352   352 I AndroidRuntime: Leaving lock profiling enabled
+12-18 12:27:11.734   548   548 W PackageSettings: Missing permission state for package io.github.santoromatteo91.sbarramento on user 0
+12-18 12:27:13.897   801   801 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-18 12:27:14.195   548   548 V StorageManagerService: Package io.github.santoromatteo91.sbarramento does not have legacy storage
+12-18 12:27:22.932   548  1362 D ShortcutService: Found updated package io.github.santoromatteo91.sbarramento updateTime=1797596329846
+12-18 12:27:22.933   548  1362 D ShortcutService: rescanPackageIfNeeded 0@io.github.santoromatteo91.sbarramento, forceRescan=true , isNewApp=true
+12-18 12:27:22.933   548  1362 D ShortcutService: Package io.github.santoromatteo91.sbarramento has 0 manifest shortcut(s), and 0 share target(s)
+12-18 12:27:35.031  1338  1346 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:38.816  1532  1553 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:38.874   548   587 I ActivityManager: Start proc 3118:io.github.santoromatteo91.sbarramento/u0a209 for broadcast {io.github.santoromatteo91.sbarramento/com.example.sbarramento.AllarmeReceiver}
+12-18 12:27:39.061  3118  3118 W ziparchive: Unable to open '/data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.dm': No such file or directory
+12-18 12:27:39.061  3118  3118 W ziparchive: Unable to open '/data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.dm': No such file or directory
+12-18 12:27:39.636  3118  3118 D nativeloader: Configuring clns-7 for other apk /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/lib/x86_64:/data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.santoromatteo91.sbarramento
+12-18 12:27:39.681  3118  3118 I Sbarramento: ricevitore: azione=android.intent.action.BOOT_COMPLETED id=-1 tipo=null
+12-18 12:27:39.763  3118  3118 I Sbarramento: sincronizza serveVpn=true serveApp=false
+12-18 12:27:39.771   548  1914 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.santoromatteo91.sbarramento; callingUid: 10209; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService }; code:BOOT_COMPLETED; tempAllowListReason:<ce5c5e0 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-18 12:27:39.822  3118  3118 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package io.github.santoromatteo91.sbarramento
+12-18 12:27:39.937   548   621 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService
+12-18 12:27:39.952  3118  3118 I Sbarramento: vpn: avvio richiesto, erroreSalvato=false blocchiWeb=true
+12-18 12:27:39.957   548   621 D ConnectivityService: requestNetwork for uid/pid:10209/3118 activeRequest: null callbackRequest: 124 [NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-18 12:27:39.958   548   691 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:27:39.958   548   691 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:27:39.960   548   691 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:27:39.960   548   691 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:27:39.977  3118  3187 I Sbarramento: vpn: permesso VPN non concesso
+12-18 12:27:39.981  3118  3118 I Sbarramento: vpn: chiusura. richieste=0 bloccate=0 inoltrate=0 fallite=0 rifiutate=0 ultimoErrore=
+12-18 12:27:39.993  3118  3187 I Sbarramento: vpn: permesso VPN non concesso
+12-18 12:27:40.648   935   942 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:42.426  1532  1553 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:42.552  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:45.006  3118  3354 D ProfileInstaller: Installing profile for io.github.santoromatteo91.sbarramento
+12-18 12:27:46.550   548  1774 I AppsFilter: interaction: PackageSetting{5f0c09d io.github.santoromatteo91.sbarramento/10209} -> PackageSetting{39c3f47 com.google.android.settings.intelligence/10140} BLOCKED
+12-18 12:27:46.918  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:47.438   935   942 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:51.273  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:51.780   935   942 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:27:52.354   935   942 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:28:06.148   548   610 I AppsFilter: interaction: PackageSetting{5f0c09d io.github.santoromatteo91.sbarramento/10209} -> PackageSetting{b9868ca com.google.android.as/10137} BLOCKED
+12-18 12:28:09.682   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento
+12-18 12:28:39.728   548   586 D ActivityManager: sync unfroze 3118 io.github.santoromatteo91.sbarramento for 3
+12-18 12:28:39.737  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:28:39.939  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:28:59.752   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento
+12-18 12:29:39.753   548   586 D ActivityManager: sync unfroze 3118 io.github.santoromatteo91.sbarramento for 3
+12-18 12:29:39.764  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:29:59.793   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento
+12-18 12:30:37.722   548   564 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:30:39.767   548   586 D ActivityManager: sync unfroze 3118 io.github.santoromatteo91.sbarramento for 3
+12-18 12:30:39.771  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:30:59.802   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento
+12-18 12:31:39.773   548   586 D ActivityManager: sync unfroze 3118 io.github.santoromatteo91.sbarramento for 3
+12-18 12:31:39.778  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:31:59.798   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento
+12-18 12:32:39.782   548   586 D ActivityManager: sync unfroze 3118 io.github.santoromatteo91.sbarramento for 3
+12-18 12:32:39.784  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:32:59.787   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento
+12-18 12:33:39.785   548   586 D ActivityManager: sync unfroze 3118 io.github.santoromatteo91.sbarramento for 3
+12-18 12:33:39.790  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:33:59.802   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento
+12-18 12:34:13.159   548   564 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zoLRq-ddFi_BohkXVd-j1g==/io.github.santoromatteo91.sbarramento-PHpwB91K8rGc3yTf0KyxBw==/base.apk' with 1 weak references
+12-18 12:34:39.791   548   586 D ActivityManager: sync unfroze 3118 io.github.santoromatteo91.sbarramento for 3
+12-18 12:34:39.794  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:34:46.013  3118  3118 I Sbarramento: ricevitore: azione=null id=1 tipo=blocco
+12-18 12:34:46.014  3118  3118 I Sbarramento: sincronizza serveVpn=false serveApp=false
+12-18 12:35:06.030   548   643 D ActivityManager: freezing 3118 io.github.santoromatteo91.sbarramento

@@ -1,0 +1,600 @@
+12-18 12:27:18.471   351  1238 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6dc6e0070
+12-18 12:27:18.471   351  1238 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-18 12:27:18.477   351   409 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.27ms>
+12-18 12:27:18.478   351   409 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.23ms>
+12-18 12:27:18.493   351  1240 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:27:18.493   351  1241 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:18.493   351  1241 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e2970
+12-18 12:27:18.493   351  1241 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-18 12:27:18.558   548   698 D DnsManager: sendDnsConfigurationForNetwork(100, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3], [0], true, [eth0])
+12-18 12:27:18.558   351   409 I resolv  : setDoh: No suitable DoH server found
+12-18 12:27:18.558   351  1244 W resolv  : Validating DnsTlsServer {10.0.2.3/} with mark 0xf0064
+12-18 12:27:18.558   351   409 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0], meteredNetwork: true, dohParams: (null), interfaceNames: [eth0]}) <0.20ms>
+12-18 12:27:18.558   351  1244 I resolv  : Connecting to {10.0.2.3/} with mark 0xf0064
+12-18 12:27:18.559   351  1244 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-18 12:27:18.559   351  1244 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-18 12:27:18.559   351  1244 W resolv  : TLS Handshake failed
+12-18 12:27:18.559   351  1244 W resolv  : query failed
+12-18 12:27:18.559   351  1244 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-18 12:27:18.559   351  1244 W resolv  : Validation failed
+12-18 12:27:18.608   924   924 I ImsResolver: Received Carrier Config Changed for SlotId: 0, SubId: 1, sim state: 5
+12-18 12:27:18.608   924  1096 D ImsResolver: updateBoundDeviceServices: called
+12-18 12:27:18.608   924  1096 I ImsResolver: updateBoundServices - carrier package changed: com.google.android.ims -> com.google.android.ims on slot 0, hasConfigChanged=false
+12-18 12:27:18.610   924  1096 I ImsResolver: updateBoundServices - carrier package changed: com.google.android.ims -> com.google.android.ims on slot 0, hasConfigChanged=true
+12-18 12:27:18.610   924  1096 I ImsResolver: updateBoundServices - carrier package changed: com.google.android.ims -> com.google.android.ims on slot 0, hasConfigChanged=true
+12-18 12:27:18.805   351   409 I netd    : tetherGetStats() -> {[]} <0.43ms>
+12-18 12:27:22.066   351   409 I netd    : tetherGetStats() -> {[]} <0.39ms>
+12-18 12:27:22.222  1303  1303 D vold_prepare_subdirs: Setting up mode 771 uid 0 gid 1000 context u:object_r:apex_module_data_file:s0 on path: /data/misc_ce/0/apexdata/com.android.resolv
+12-18 12:27:22.262   548   574 W PackageManager: Skipping preparing app data for com.google.android.resolv
+12-18 12:27:23.094   351   409 I netd    : tetherGetStats() -> {[]} <0.96ms>
+12-18 12:27:24.197   351   409 I netd    : tetherGetStats() -> {[]} <0.36ms>
+12-18 12:27:25.026   351  1776 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10152 0}
+12-18 12:27:25.030   351  1777 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:25.031   351  1778 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:25.117   351  1778 I resolv  : res_nsend: used send_dg 159 terrno: 0
+12-18 12:27:25.117   351  1778 I resolv  : doQuery: rcode=0, ancount=8, return value=159
+12-18 12:27:25.117   351  1777 I resolv  : res_nsend: used send_dg 255 terrno: 0
+12-18 12:27:25.117   351  1777 I resolv  : doQuery: rcode=0, ancount=8, return value=255
+12-18 12:27:25.422   351   409 I netd    : tetherGetStats() -> {[]} <0.45ms>
+12-18 12:27:25.422   351  1820 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10129 0}
+12-18 12:27:25.423   351  1822 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:25.423   351  1821 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:25.429   351  1822 I resolv  : res_nsend: used send_dg 182 terrno: 0
+12-18 12:27:25.429   351  1822 I resolv  : doQuery: rcode=0, ancount=8, return value=182
+12-18 12:27:25.440   351  1821 I resolv  : res_nsend: used send_dg 278 terrno: 0
+12-18 12:27:25.440   351  1821 I resolv  : doQuery: rcode=0, ancount=8, return value=278
+12-18 12:27:26.237  1532  1792 V AconfigFlags: Read Aconfig default flag value android.content.pm.get_resolved_apk_path = true
+12-18 12:27:26.242  1532  1792 V AconfigFlags: Read Aconfig default flag value android.service.chooser.fix_resolver_memory_leak = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.bespoke_label_view = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.enable_private_profile = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_empty_state_padding = false
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_empty_state_padding_bug = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_partial_image_edit_transition = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_private_space_locked_on_restart = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_target_list_footer = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.modular_framework = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.refine_system_actions = true
+12-18 12:27:26.245  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.target_data_caching = false
+12-18 12:27:26.252  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.server.telecom.flags.resolve_switching_bt_devices_computation = false
+12-18 12:27:26.252  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.server.telecom.flags.telecom_resolve_hidden_dependencies = false
+12-18 12:27:26.252  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.server.telecom.flags.unregister_unresolvable_accounts = false
+12-18 12:27:26.280  1532  1792 V AconfigFlags: Read Aconfig default flag value android.content.pm.get_resolved_apk_path = true
+12-18 12:27:26.280  1532  1792 V AconfigFlags: Read Aconfig default flag value android.multiuser.allow_resolver_sheet_for_private_space = true
+12-18 12:27:26.283  1532  1792 V AconfigFlags: Read Aconfig default flag value android.service.chooser.fix_resolver_memory_leak = true
+12-18 12:27:26.313  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.server.telecom.flags.resolve_switching_bt_devices_computation = false
+12-18 12:27:26.313  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.server.telecom.flags.telecom_resolve_hidden_dependencies = false
+12-18 12:27:26.313  1532  1792 V AconfigFlags: Read Aconfig default flag value com.android.server.telecom.flags.unregister_unresolvable_accounts = false
+12-18 12:27:26.966   351   409 I netd    : tetherGetStats() -> {[]} <0.84ms>
+12-18 12:27:27.025  1539  1827 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1229)
+12-18 12:27:27.025  1539  1827 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1161)
+12-18 12:27:27.025  1539  1827 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1117)
+12-18 12:27:27.070  1364  1866 I ApaPinning: (REDACTED) Lifecycle instances have been resolved: %s.
+12-18 12:27:27.139  1044  1416 I FontLog : Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:27.139  1044  1055 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:27.186  1044  1945 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:27.188  1044  2001 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:27.226  1044  1053 I FontLog : Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:27.294  1044  1952 I FontLog : Query [Google Sans:700] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:27.357   351  2105 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:27.357   351  2106 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:27.357   351  2107 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:27.421   351  2106 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-18 12:27:27.421   351  2106 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-18 12:27:27.429   351  2107 I resolv  : res_nsend: used send_dg 51 terrno: 0
+12-18 12:27:27.429   351  2107 I resolv  : doQuery: rcode=0, ancount=1, return value=51
+12-18 12:27:27.475   351  2121 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10136 0}
+12-18 12:27:27.478   351  2122 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:27.478   351  2123 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:27.562   351  2123 I resolv  : res_nsend: used send_dg 183 terrno: 0
+12-18 12:27:27.562   351  2123 I resolv  : doQuery: rcode=0, ancount=8, return value=183
+12-18 12:27:27.562   351  2122 I resolv  : res_nsend: used send_dg 279 terrno: 0
+12-18 12:27:27.562   351  2122 I resolv  : doQuery: rcode=0, ancount=8, return value=279
+12-18 12:27:27.608  1442  2061 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1229)
+12-18 12:27:27.608  1442  2061 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1161)
+12-18 12:27:27.608  1442  2061 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1117)
+12-18 12:27:28.517   351   409 I netd    : tetherGetStats() -> {[]} <19.40ms>
+12-18 12:27:29.271  1044  1946 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:29.445  1044  1951 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:29.846   351   409 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-18 12:27:30.181   351  2313 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:30.231   351  2312 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:30.236   351  2313 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-18 12:27:30.238   351  2312 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-18 12:27:30.245   351  2314 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:30.245   351  2314 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e2970
+12-18 12:27:30.252   351  2315 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:30.252   351  2315 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6dc6e0070
+12-18 12:27:30.272   351  2317 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:27:30.272   351  2318 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:30.272   351  2318 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e34d0
+12-18 12:27:30.272   351  2318 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-18 12:27:30.273   351  2319 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:30.273   351  2319 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e2970
+12-18 12:27:30.273   351  2319 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-18 12:27:30.421   786   786 E BatteryInfoBroadcast: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2728)
+12-18 12:27:30.675   351  2335 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:27:30.676   351  2336 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:30.676   351  2336 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e32d0
+12-18 12:27:30.676   351  2336 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-18 12:27:30.676   351  2337 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:30.676   351  2337 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6dc6e0070
+12-18 12:27:30.676   351  2337 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-18 12:27:30.730   351   409 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-18 12:27:31.335  1338  1632 I LPRequestState: [ZipfileRequests] #resolveDesiredLanguagePacks
+12-18 12:27:31.341  1338  1632 I LPRequestState: [ManagerRequests] #resolveDesiredLanguagePacks
+12-18 12:27:32.047   351   409 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-18 12:27:32.203  1442  1668 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-18 12:27:32.881   351  2564 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:32.881   351  2566 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:32.882   351  2565 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:32.908   351  2565 I resolv  : res_nsend: used send_dg 260 terrno: 0
+12-18 12:27:32.908   351  2565 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-18 12:27:32.926   351  2566 I resolv  : res_nsend: used send_dg 164 terrno: 0
+12-18 12:27:32.927   351  2566 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-18 12:27:33.486   924   924 I ImsResolver: Received BOOT_COMPLETED
+12-18 12:27:33.487   924  1096 D ImsResolver: maybeAddedImsService, packageName: null
+12-18 12:27:33.491   548   585 V PackageManager: [Optimistic Bind] Binding to instant app resolver
+12-18 12:27:33.517  1044  1044 D BoundBrokerSvc: onBind: Intent { act=android.intent.action.RESOLVE_INSTANT_APP_PACKAGE cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-18 12:27:33.517  1044  1044 D BoundBrokerSvc: Loading bound service for intent: Intent { act=android.intent.action.RESOLVE_INSTANT_APP_PACKAGE cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-18 12:27:33.526   548   548 D PackageManager: Connected to instant app resolver
+12-18 12:27:33.574   351   409 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.53ms>
+12-18 12:27:33.585   351   409 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.47ms>
+12-18 12:27:33.709   351   409 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.47ms>
+12-18 12:27:33.710   351   409 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.26ms>
+12-18 12:27:33.724   351   409 I netd    : tetherGetStats() -> {[]} <0.25ms>
+12-18 12:27:33.823   351   409 I netd    : tetherGetStats() -> {[]} <0.25ms>
+12-18 12:27:33.829   351   409 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
+12-18 12:27:33.853   924   924 I ImsResolver: Received Carrier Config Changed for SlotId: 0, SubId: 1, sim state: 5
+12-18 12:27:33.854   924  1096 D ImsResolver: updateBoundDeviceServices: called
+12-18 12:27:33.854   924  1096 I ImsResolver: updateBoundServices - carrier package changed: com.google.android.ims -> com.google.android.ims on slot 0, hasConfigChanged=false
+12-18 12:27:33.854   924  1096 I ImsResolver: updateBoundServices - carrier package changed: com.google.android.ims -> com.google.android.ims on slot 0, hasConfigChanged=true
+12-18 12:27:33.854   924  1096 I ImsResolver: updateBoundServices - carrier package changed: com.google.android.ims -> com.google.android.ims on slot 0, hasConfigChanged=true
+12-18 12:27:33.925  1044  1970 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:33.970  1044  2010 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:27:34.407   786   815 V WindowManagerShell: Display is changing, resolve the animation hint.
+12-18 12:27:35.023   351  2646 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:35.035   351  2647 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:35.035   351  2647 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e4990
+12-18 12:27:35.035   351  2647 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-18 12:27:35.035   351  2648 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:35.041   351  2648 I resolv  : res_nsend: used send_dg 164 terrno: 0
+12-18 12:27:35.041   351  2648 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-18 12:27:35.257   351  2659 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-18 12:27:35.258   351  2660 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:35.258   351  2661 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:35.258   351  2660 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e47d0
+12-18 12:27:35.258   351  2661 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6dc6dec30
+12-18 12:27:35.258   351  2660 I resolv  : doQuery: rcode=0, ancount=8, return value=255
+12-18 12:27:35.258   351  2661 I resolv  : doQuery: rcode=0, ancount=8, return value=159
+12-18 12:27:35.363   351   409 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-18 12:27:35.428   924  1096 D ImsResolver: maybeAddedImsService, packageName: android
+12-18 12:27:35.666   351   409 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-18 12:27:35.697   351  2705 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:35.698   351  2705 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e34d0
+12-18 12:27:35.736   351  2715 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:35.736   351  2715 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e2970
+12-18 12:27:35.754   351  2716 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:35.754   351  2716 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e32d0
+12-18 12:27:35.793   351  2717 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 12:27:35.793   351  2717 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6dc6e0070
+12-18 12:27:35.932   351  2722 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:27:35.932   351  2723 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:35.932   351  2723 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e34d0
+12-18 12:27:35.932   351  2723 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-18 12:27:35.932   351  2724 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:35.932   351  2724 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d68c6e2970
+12-18 12:27:35.932   351  2724 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-18 12:27:36.005   351  2727 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 12:27:36.012   351  2728 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:36.013   351  2728 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e32d0
+12-18 12:27:36.013   351  2728 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-18 12:27:36.013   351  2729 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:36.013   351  2729 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6dc6e0070
+12-18 12:27:36.013   351  2729 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-18 12:27:36.112  1338  1632 I LPRequestState: [ManagerRequests] #resolveUnusedLanguagePacks
+12-18 12:27:36.112  1338  1632 I LPRequestState: [ManagerRequests] #resolveDesiredLanguagePacks
+12-18 12:27:36.112  1338  1632 I LPRequestState: [ManagerRequests] #resolveUnusedLanguagePacks
+12-18 12:27:36.112  1338  1632 I LPRequestState: [ManagerRequests] #resolveDesiredLanguagePacks
+12-18 12:27:36.130  1442  2061 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
+12-18 12:27:36.130  1442  2061 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-18 12:27:36.264   351  2760 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:36.264   351  2761 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:36.264   351  2762 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:36.268   351  2761 I resolv  : res_nsend: used send_dg 269 terrno: 0
+12-18 12:27:36.268   351  2761 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-18 12:27:36.307   351  2768 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10201 0}
+12-18 12:27:36.308   351  2769 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:36.308   351  2770 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:36.332   351  2762 I resolv  : res_nsend: used send_dg 173 terrno: 0
+12-18 12:27:36.332   351  2769 I resolv  : res_nsend: used send_dg 275 terrno: 0
+12-18 12:27:36.332   351  2762 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-18 12:27:36.332   351  2769 I resolv  : doQuery: rcode=0, ancount=8, return value=275
+12-18 12:27:36.349   351  2770 I resolv  : res_nsend: used send_dg 179 terrno: 0
+12-18 12:27:36.349   351  2770 I resolv  : doQuery: rcode=0, ancount=8, return value=179
+12-18 12:27:36.605   351   409 I netd    : tetherGetStats() -> {[]} <0.38ms>
+12-18 12:27:36.711   351   409 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-18 12:27:36.726   351   409 I netd    : bandwidthRemoveInterfaceQuota(eth0) <2.21ms>
+12-18 12:27:36.729   351   409 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.76ms>
+12-18 12:27:36.729   351   409 I netd    : tetherGetStats() -> {[]} <0.13ms>
+12-18 12:27:37.279   351  2917 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-18 12:27:37.280   351  2918 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:37.280   351  2919 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:37.287   351  2918 I resolv  : res_nsend: used send_dg 266 terrno: 0
+12-18 12:27:37.287   351  2918 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-18 12:27:37.290   351  2919 I resolv  : res_nsend: used send_dg 170 terrno: 0
+12-18 12:27:37.293   351  2919 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-18 12:27:37.649   351   409 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-18 12:27:37.858   351   409 I netd    : tetherGetStats() -> {[]} <2.51ms>
+12-18 12:27:37.871   351   409 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-18 12:27:38.101   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:27:38.106   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:27:38.857   351   409 I netd    : tetherGetStats() -> {[]} <3.25ms>
+12-18 12:27:39.018   351  3144 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:39.019   351  3145 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:39.026   351  3146 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:39.046   351  3146 I resolv  : res_nsend: used send_dg 177 terrno: 0
+12-18 12:27:39.046   351  3146 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-18 12:27:39.068   351  3145 I resolv  : res_nsend: used send_dg 273 terrno: 0
+12-18 12:27:39.068   351  3145 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-18 12:27:39.771   548  1914 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.santoromatteo91.sbarramento; callingUid: 10209; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService }; code:BOOT_COMPLETED; tempAllowListReason:<ce5c5e0 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-18 12:27:39.881   351  3181 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10136 0}
+12-18 12:27:39.886   351  3183 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:39.886   351  3183 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dadd0
+12-18 12:27:39.886   351  3183 I resolv  : doQuery: rcode=0, ancount=8, return value=182
+12-18 12:27:39.886   351  3182 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:39.886   351  3182 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e3d50
+12-18 12:27:39.886   351  3182 I resolv  : doQuery: rcode=0, ancount=8, return value=278
+12-18 12:27:39.913   351   409 I netd    : tetherGetStats() -> {[]} <0.35ms>
+12-18 12:27:39.937   548   621 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService
+12-18 12:27:39.952  3118  3118 I Sbarramento: vpn: avvio richiesto, erroreSalvato=false blocchiWeb=true
+12-18 12:27:39.977  3118  3187 I Sbarramento: vpn: permesso VPN non concesso
+12-18 12:27:39.981  3118  3118 I Sbarramento: vpn: chiusura. richieste=0 bloccate=0 inoltrate=0 fallite=0 rifiutate=0 ultimoErrore=
+12-18 12:27:39.993  3118  3187 I Sbarramento: vpn: permesso VPN non concesso
+12-18 12:27:40.009   351  3190 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:40.009   351  3191 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:40.009   351  3191 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e4990
+12-18 12:27:40.009   351  3191 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-18 12:27:40.009   351  3192 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:40.029   351  3192 I resolv  : res_nsend: used send_dg 164 terrno: 0
+12-18 12:27:40.029   351  3192 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-18 12:27:40.142   351  3198 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:40.142   351  3200 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:40.142   351  3199 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:40.146   351  3199 I resolv  : res_nsend: used send_dg 264 terrno: 0
+12-18 12:27:40.146   351  3199 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 12:27:40.158   351  3200 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-18 12:27:40.158   351  3200 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 12:27:41.086   351   409 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-18 12:27:42.550  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-18 12:27:42.568   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.youtube
+12-18 12:27:42.710   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-18 12:27:42.986   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.android.vending
+12-18 12:27:43.019   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.wellbeing
+12-18 12:27:43.095   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.maps
+12-18 12:27:43.179   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-18 12:27:43.373   351  3329 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:43.436   351  3331 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10136 0}
+12-18 12:27:43.436   351  3332 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:43.436   351  3333 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:43.491   351  3333 I resolv  : res_nsend: used send_dg 180 terrno: 0
+12-18 12:27:43.491   351  3333 I resolv  : doQuery: rcode=0, ancount=8, return value=180
+12-18 12:27:43.501   351  3332 I resolv  : res_nsend: used send_dg 276 terrno: 0
+12-18 12:27:43.501   351  3332 I resolv  : doQuery: rcode=0, ancount=8, return value=276
+12-18 12:27:43.617   351  3338 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:43.618   351  3340 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:43.619   351  3339 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:43.662   351  3340 I resolv  : res_nsend: used send_dg 81 terrno: 0
+12-18 12:27:43.662   351  3340 I resolv  : doQuery: rcode=0, ancount=2, return value=81
+12-18 12:27:43.676   351  3339 I resolv  : res_nsend: used send_dg 93 terrno: 0
+12-18 12:27:43.676   351  3339 I resolv  : doQuery: rcode=0, ancount=2, return value=93
+12-18 12:27:43.690   351   409 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-18 12:27:44.885   351  3351 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10136 0}
+12-18 12:27:44.885   351  3352 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:44.885   351  3353 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:44.893   351  3353 I resolv  : res_nsend: used send_dg 64 terrno: 0
+12-18 12:27:44.893   351  3353 I resolv  : doQuery: rcode=0, ancount=1, return value=64
+12-18 12:27:44.929   351  3352 I resolv  : res_nsend: used send_dg 76 terrno: 0
+12-18 12:27:44.929   351  3352 I resolv  : doQuery: rcode=0, ancount=1, return value=76
+12-18 12:27:45.002   351   409 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-18 12:27:45.431   351  3359 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:45.431   351  3360 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:45.431   351  3360 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e4990
+12-18 12:27:45.431   351  3360 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-18 12:27:45.431   351  3361 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:45.431   351  3361 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dc110
+12-18 12:27:45.431   351  3361 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-18 12:27:45.486   351  3362 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-18 12:27:45.486   351  3363 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:45.486   351  3364 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:45.490   351  3363 I resolv  : res_nsend: used send_dg 257 terrno: 0
+12-18 12:27:45.491   351  3363 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-18 12:27:45.506   351  3364 I resolv  : res_nsend: used send_dg 161 terrno: 0
+12-18 12:27:45.506   351  3364 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-18 12:27:45.660   351  3370 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:45.660   351  3372 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:45.661   351  3371 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:45.673   351  3372 I resolv  : res_nsend: used send_dg 79 terrno: 0
+12-18 12:27:45.673   351  3372 I resolv  : doQuery: rcode=0, ancount=2, return value=79
+12-18 12:27:45.675   351  3371 I resolv  : res_nsend: used send_dg 91 terrno: 0
+12-18 12:27:45.675   351  3371 I resolv  : doQuery: rcode=0, ancount=2, return value=91
+12-18 12:27:46.164  1442  1671 I A       : (REDACTED) Resolved SODA resource dir for %s: %s
+12-18 12:27:46.223   351   409 I netd    : tetherGetStats() -> {[]} <0.91ms>
+12-18 12:27:46.314  1442  1671 I A       : (REDACTED) Resolved SODA resource dir for %s: %s
+12-18 12:27:46.346  1442  1668 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-18 12:27:46.451  1442  1668 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
+12-18 12:27:46.452  1442  1668 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-18 12:27:46.916  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-18 12:27:46.932   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.settings.intelligence
+12-18 12:27:46.935   351   409 I netd    : tetherGetStats() -> {[]} <5.37ms>
+12-18 12:27:46.998   351   409 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-18 12:27:47.022   351   409 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.48ms>
+12-18 12:27:47.027   351   409 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.41ms>
+12-18 12:27:47.313   351   409 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-18 12:27:47.531   351  3433 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-18 12:27:47.531   351  3434 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:47.532   351  3434 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e1dd0
+12-18 12:27:47.532   351  3434 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-18 12:27:47.533   351  3435 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:47.533   351  3435 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dcab0
+12-18 12:27:47.533   351  3435 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-18 12:27:47.804   351  3437 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10152 0}
+12-18 12:27:47.804   351  3439 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:47.804   351  3439 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dd710
+12-18 12:27:47.804   351  3439 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-18 12:27:47.804   351  3438 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:47.804   351  3438 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e0550
+12-18 12:27:47.804   351  3438 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-18 12:27:48.007   351  3444 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10152 0}
+12-18 12:27:48.007   351  3445 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:48.007   351  3445 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e0550
+12-18 12:27:48.007   351  3445 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-18 12:27:48.007   351  3446 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:48.007   351  3446 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dd710
+12-18 12:27:48.007   351  3446 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-18 12:27:48.067   351  3447 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:48.160   351  3448 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10152 0}
+12-18 12:27:48.160   351  3449 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:48.160   351  3449 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e47d0
+12-18 12:27:48.160   351  3449 I resolv  : doQuery: rcode=0, ancount=8, return value=255
+12-18 12:27:48.160   351  3450 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:48.165   351  3450 I resolv  : res_nsend: used send_dg 159 terrno: 0
+12-18 12:27:48.165   351  3450 I resolv  : doQuery: rcode=0, ancount=8, return value=159
+12-18 12:27:48.637   351   409 I netd    : tetherGetStats() -> {[]} <0.46ms>
+12-18 12:27:48.659   351  3467 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 10095 0}
+12-18 12:27:48.659   351  3469 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:48.659   351  3469 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dd710
+12-18 12:27:48.659   351  3469 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-18 12:27:48.660   351  3468 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:48.660   351  3468 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e0550
+12-18 12:27:48.660   351  3468 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-18 12:27:48.937   351  3481 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10152 0}
+12-18 12:27:48.937   351  3482 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:48.937   351  3482 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e47d0
+12-18 12:27:48.937   351  3482 I resolv  : doQuery: rcode=0, ancount=8, return value=255
+12-18 12:27:48.937   351  3483 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:48.937   351  3483 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6dc6dec30
+12-18 12:27:48.937   351  3483 I resolv  : doQuery: rcode=0, ancount=8, return value=159
+12-18 12:27:49.287   351   409 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-18 12:27:49.331   351   409 I netd    : bandwidthSetGlobalAlert(2097152) <0.14ms>
+12-18 12:27:49.552   351  3495 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:27:49.552   351  3496 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:27:49.552   351  3496 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e1a50
+12-18 12:27:49.552   351  3497 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:49.553   351  3496 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 12:27:49.553   351  3497 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6da2d0
+12-18 12:27:49.553   351  3497 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 12:27:50.117   351   409 I netd    : tetherGetStats() -> {[]} <0.23ms>
+12-18 12:27:50.647   351   409 I netd    : tetherGetStats() -> {[]} <1.00ms>
+12-18 12:27:50.688   351   409 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
+12-18 12:27:50.696   351   409 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.39ms>
+12-18 12:27:50.697   351   409 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.22ms>
+12-18 12:27:51.272  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-18 12:27:51.398   351   409 I netd    : tetherGetStats() -> {[]} <0.76ms>
+12-18 12:27:52.835   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-18 12:27:54.318   351   409 I netd    : tetherGetStats() -> {[]} <1.25ms>
+12-18 12:27:54.428   351  3724 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:27:54.430   351  3724 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:54.630   351  3724 I resolv  : res_nsend: used send_dg 65 terrno: 0
+12-18 12:27:55.670   351  3758 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:27:55.670   351  3758 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:27:55.709   351  3758 I resolv  : res_nsend: used send_dg 44 terrno: 0
+12-18 12:27:55.946   351   409 I netd    : tetherGetStats() -> {[]} <0.71ms>
+12-18 12:27:58.621   351   409 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-18 12:28:00.070   351   409 I netd    : tetherGetStats() -> {[]} <3.79ms>
+12-18 12:28:00.127   351  3863 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 10095 0}
+12-18 12:28:00.127   351  3864 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:28:00.127   351  3865 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:28:00.127   351  3864 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e0550
+12-18 12:28:00.127   351  3864 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-18 12:28:00.142   351  3865 I resolv  : res_nsend: used send_dg 161 terrno: 0
+12-18 12:28:00.142   351  3865 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-18 12:28:01.233   351   409 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-18 12:28:01.344   351  3887 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:28:01.430   351  3888 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:28:01.431   351  3890 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:28:01.431   351  3890 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6da2d0
+12-18 12:28:01.431   351  3890 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 12:28:01.431   351  3889 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:28:01.431   351  3889 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e1a50
+12-18 12:28:01.431   351  3889 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 12:28:01.568   351  3899 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:28:01.568   351  3900 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:28:01.568   351  3901 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:28:01.584   351  3900 I resolv  : res_nsend: used send_dg 273 terrno: 0
+12-18 12:28:01.584   351  3900 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-18 12:28:01.630   351  3901 I resolv  : res_nsend: used send_dg 177 terrno: 0
+12-18 12:28:01.630   351  3901 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-18 12:28:02.473   351   409 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-18 12:28:05.025   351   409 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-18 12:28:06.169   351   409 I netd    : tetherGetStats() -> {[]} <0.51ms>
+12-18 12:28:06.176   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.providers.media.module
+12-18 12:28:06.179   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.as
+12-18 12:28:06.186   924  1096 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-18 12:28:08.717   351   409 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-18 12:28:08.818   351  3914 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:28:08.818   351  3916 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:28:08.819   351  3915 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:28:08.822   351  3915 I resolv  : res_nsend: used send_dg 145 terrno: 0
+12-18 12:28:08.822   351  3915 I resolv  : doQuery: rcode=0, ancount=4, return value=145
+12-18 12:28:08.823   351  3916 I resolv  : res_nsend: used send_dg 97 terrno: 0
+12-18 12:28:08.823   351  3916 I resolv  : doQuery: rcode=0, ancount=4, return value=97
+12-18 12:28:12.681   351   409 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-18 12:28:18.313   351   409 I netd    : tetherGetStats() -> {[]} <0.38ms>
+12-18 12:28:21.701   351   409 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-18 12:28:23.609   351   409 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-18 12:28:26.845   351   409 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-18 12:28:36.877   351   409 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-18 12:28:39.222   351   409 I netd    : tetherGetStats() -> {[]} <0.59ms>
+12-18 12:28:39.938  1270  1282 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-18 12:28:40.050   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:28:40.060   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:28:40.062   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:28:40.813   351   409 I netd    : tetherGetStats() -> {[]} <0.52ms>
+12-18 12:28:40.892   351   409 I netd    : tetherGetStats() -> {[]} <0.78ms>
+12-18 12:28:40.919   351   409 I netd    : bandwidthSetGlobalAlert(2097152) <0.59ms>
+12-18 12:28:42.585   351   409 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-18 12:28:43.585   351   409 I netd    : tetherGetStats() -> {[]} <0.53ms>
+12-18 12:28:44.638   351   409 I netd    : tetherGetStats() -> {[]} <2.09ms>
+12-18 12:28:45.755   351   409 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-18 12:28:47.181   351   409 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-18 12:28:48.413   351   409 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-18 12:28:56.421   351   409 I netd    : tetherGetStats() -> {[]} <0.51ms>
+12-18 12:28:59.473   351   409 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-18 12:29:27.089   351   409 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-18 12:29:39.770   351   409 I netd    : tetherGetStats() -> {[]} <0.92ms>
+12-18 12:29:40.022   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:29:40.024   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:29:40.027   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:29:41.929   351   409 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-18 12:29:45.911   351   409 I netd    : tetherGetStats() -> {[]} <0.50ms>
+12-18 12:30:22.306   351   409 I netd    : tetherGetStats() -> {[]} <0.23ms>
+12-18 12:30:24.541   351   409 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-18 12:30:26.693   351   409 I netd    : tetherGetStats() -> {[]} <0.40ms>
+12-18 12:30:39.793   351   409 I netd    : tetherGetStats() -> {[]} <3.78ms>
+12-18 12:30:40.006   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:30:40.006   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:30:40.008   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:30:45.807   351   409 I netd    : tetherGetStats() -> {[]} <0.74ms>
+12-18 12:31:15.328   351  4480 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:31:15.328   351  4481 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:31:15.328   351  4482 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:31:15.331   351  4481 I resolv  : res_nsend: used send_dg 260 terrno: 0
+12-18 12:31:15.331   351  4481 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-18 12:31:15.333   351  4482 I resolv  : res_nsend: used send_dg 164 terrno: 0
+12-18 12:31:15.333   351  4482 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-18 12:31:15.417   351   409 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-18 12:31:15.473   351  4488 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:31:15.712   351  4489 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:31:15.712   351  4490 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:31:15.712   351  4491 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:31:15.717   351  4491 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-18 12:31:15.717   351  4491 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 12:31:15.766   351  4490 I resolv  : res_nsend: used send_dg 264 terrno: 0
+12-18 12:31:15.766   351  4490 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 12:31:37.265   351  4501 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:31:37.265   351  4502 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:31:37.265   351  4503 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:31:37.265   351  4503 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6db610
+12-18 12:31:37.265   351  4503 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-18 12:31:37.331   351  4502 I resolv  : res_nsend: used send_dg 269 terrno: 0
+12-18 12:31:37.331   351  4502 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-18 12:31:39.458   351  4506 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:31:39.458   351  4507 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:31:39.458   351  4507 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e1c10
+12-18 12:31:39.458   351  4507 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-18 12:31:39.459   351  4508 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:31:39.459   351  4508 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dcc10
+12-18 12:31:39.459   351  4508 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-18 12:31:39.790   351   409 I netd    : tetherGetStats() -> {[]} <1.04ms>
+12-18 12:31:40.006   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:31:40.007   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:31:40.009   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:31:45.894   351   409 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-18 12:32:39.801   351   409 I netd    : tetherGetStats() -> {[]} <0.25ms>
+12-18 12:32:40.005   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:32:40.006   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:32:40.008   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:32:41.973   351   409 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-18 12:32:45.899   351   409 I netd    : tetherGetStats() -> {[]} <2.45ms>
+12-18 12:32:57.041   351   409 I netd    : tetherGetStats() -> {[]} <0.35ms>
+12-18 12:32:58.211   351   409 I netd    : tetherGetStats() -> {[]} <1.24ms>
+12-18 12:32:58.290   351  4589 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:32:58.291   351  4590 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:32:58.291   351  4591 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:32:58.294   351  4590 I resolv  : res_nsend: used send_dg 260 terrno: 0
+12-18 12:32:58.295   351  4590 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-18 12:32:58.298   351  4591 I resolv  : res_nsend: used send_dg 164 terrno: 0
+12-18 12:32:58.298   351  4591 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-18 12:32:58.612   351  4598 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:32:58.844   351  4605 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:32:58.844   351  4606 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:32:58.844   351  4607 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:32:58.844   351  4607 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6da2d0
+12-18 12:32:58.844   351  4607 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 12:32:58.844   351  4606 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e1a50
+12-18 12:32:58.844   351  4606 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 12:33:39.803   351   409 I netd    : tetherGetStats() -> {[]} <1.82ms>
+12-18 12:33:40.023   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:33:40.024   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:33:40.026   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:33:41.977   351   409 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-18 12:33:45.893   351   409 I netd    : tetherGetStats() -> {[]} <0.36ms>
+12-18 12:33:57.021   351   409 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-18 12:34:39.803   351   409 I netd    : tetherGetStats() -> {[]} <1.35ms>
+12-18 12:34:40.038   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:40.039   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:40.043   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:45.848   351   409 I netd    : tetherGetStats() -> {[]} <0.36ms>
+12-18 12:34:46.298   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:46.303   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:46.306   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:47.356   351  4700 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:34:47.356   351  4702 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:34:47.356   351  4701 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:34:47.356   351  4701 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e4990
+12-18 12:34:47.356   351  4701 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-18 12:34:47.357   351  4702 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6dc110
+12-18 12:34:47.357   351  4702 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-18 12:34:47.437   351   409 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-18 12:34:47.462   351  4710 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:34:47.820   351  4712 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-18 12:34:47.821   351  4713 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:34:47.821   351  4713 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6cc6e1a50
+12-18 12:34:47.821   351  4713 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 12:34:47.821   351  4714 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:34:47.821   351  4714 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d51c6da2d0
+12-18 12:34:47.821   351  4714 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 12:34:52.177   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:52.179   351   409 I netd    : tetherGetStats() -> {[]} <0.39ms>
+12-18 12:34:52.185   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:34:52.282   786   786 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:35:19.362   351  4736 I resolv  : GetHostByNameHandler::run: {100 786532 100 983140 2000 0}
+12-18 12:35:19.362   351  4736 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:35:19.550   351  4736 I resolv  : res_nsend: used send_dg 65 terrno: 0
+12-18 12:35:21.787   351   409 I netd    : tetherGetStats() -> {[]} <0.85ms>
+12-18 12:35:22.933   351   409 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-18 12:35:24.274   351   409 I netd    : tetherGetStats() -> {[]} <0.70ms>
+12-18 12:35:24.390  1044  2001 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:35:30.485   351   409 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-18 12:35:31.202   351  4855 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-18 12:35:31.202   351  4856 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 12:35:31.202   351  4857 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 12:35:31.210   351  4856 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-18 12:35:31.210   351  4856 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-18 12:35:31.211   351  4857 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-18 12:35:31.213   351  4857 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-18 12:35:33.207   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:35:33.210   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:35:33.852   351   409 I netd    : tetherGetStats() -> {[]} <0.82ms>
+12-18 12:35:34.172  1044  1416 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:35:34.195  1044  1416 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:35:34.208  1044  2001 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:35:34.264  1044  2001 I FontLog : Query [Google Sans Text:500] resolved to {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-18 12:35:34.901   351   409 I netd    : tetherGetStats() -> {[]} <3.55ms>
+12-18 12:35:34.988   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:35:34.991   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:35:41.362   351   409 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-18 12:35:50.166   351   409 I netd    : tetherGetStats() -> {[]} <0.91ms>
+12-18 12:35:51.130   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:35:51.133   786  1360 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 12:35:51.450   351   409 I netd    : tetherGetStats() -> {[]} <0.30ms>
