@@ -10,7 +10,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.sbarramento"
+        applicationId = "io.github.santoromatteo91.sbarramento"
         minSdk = 24
         targetSdk = 37
         // La build automatica passa -PversionCode=<numero>: ogni APK nuovo ha un numero più alto.
@@ -20,19 +20,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // Chiave di firma fissa (nel repository): così ogni APK nuovo si installa sopra il precedente
-    // senza disinstallare l'app e senza perdere le impostazioni.
+    // Chiave di firma propria dell'app (non quella "di prova" comune a tutti): ogni APK nuovo
+    // si installa sopra il precedente senza perdere le impostazioni.
     signingConfigs {
-        getByName("debug") {
-            storeFile = rootProject.file("debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+        create("sbarramento") {
+            storeFile = rootProject.file("sbarramento.keystore")
+            storePassword = "sbarramento-firma"
+            keyAlias = "sbarramento"
+            keyPassword = "sbarramento-firma"
         }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("sbarramento")
+        }
         release {
+            signingConfig = signingConfigs.getByName("sbarramento")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

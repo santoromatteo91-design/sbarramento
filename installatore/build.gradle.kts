@@ -10,7 +10,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.sbarramento.installatore"
+        applicationId = "io.github.santoromatteo91.sbarramento.installatore"
         minSdk = 24
         targetSdk = 37
         versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
@@ -18,11 +18,17 @@ android {
     }
 
     signingConfigs {
-        getByName("debug") {
-            storeFile = rootProject.file("debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+        create("sbarramento") {
+            storeFile = rootProject.file("sbarramento.keystore")
+            storePassword = "sbarramento-firma"
+            keyAlias = "sbarramento"
+            keyPassword = "sbarramento-firma"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("sbarramento")
         }
     }
 

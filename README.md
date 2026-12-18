@@ -7,7 +7,9 @@ App Android (Kotlin, Jetpack Compose) che blocca per un tempo fisso siti web e a
 1. Ogni modifica al codice su `main` avvia la build (scheda **Actions**).
 2. Quando finisce, l'APK è nella pagina **Releases** (`Sbarramento.apk`).
 3. Dal telefono: apri la release più recente, scarica `Sbarramento.apk` e installalo.
-   Le build nuove si installano sopra la versione precedente: la chiave di firma è sempre la stessa.
+   Le build nuove si installano sopra la versione precedente: la chiave di firma è sempre la stessa (`sbarramento.keystore`).
+4. Se Android rifiuta il file con un generico "App non installata", installa `Installatore.apk`
+   (stessa pagina) e usalo per installare `Sbarramento.apk`: mostra il motivo esatto del rifiuto.
 
 ## Struttura
 
@@ -24,7 +26,7 @@ App Android (Kotlin, Jetpack Compose) che blocca per un tempo fisso siti web e a
 - `.github/workflows/apk.yml` build automatica dell'APK (ramo `main`)
 - `.github/workflows/prova.yml` + `prove/` prova automatica su un telefono Android virtuale
 
-`debug.keystore` è la chiave di firma di prova, usata solo per installare l'app a mano.
+Nome tecnico dell'app: `io.github.santoromatteo91.sbarramento` (fino alla build 10 era `com.example.sbarramento`).
 
 ## Prova automatica
 

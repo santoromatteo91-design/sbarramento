@@ -31,9 +31,9 @@ import java.security.MessageDigest;
  */
 public class MainActivity extends Activity {
 
-    private static final String AZIONE_ESITO = "com.example.sbarramento.installatore.ESITO";
+    private static final String AZIONE_ESITO = "io.github.santoromatteo91.sbarramento.installatore.ESITO";
     private static final int SCEGLI_FILE = 1;
-    private static final String SBARRAMENTO = "com.example.sbarramento";
+    private static final String SBARRAMENTO = "io.github.santoromatteo91.sbarramento";
 
     private TextView stato;
     private TextView dettagli;

@@ -2,8 +2,6 @@ name: Prova di installazione
 
 # Installa da zero le build pubblicate (anche con l'app Installatore) e mostra l'esito esatto.
 on:
-  push:
-    branches: [installatore]
   workflow_dispatch:
 
 permissions:

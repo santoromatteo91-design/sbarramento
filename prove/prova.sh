@@ -4,7 +4,7 @@
 set -u
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-PKG=com.example.sbarramento
+PKG=io.github.santoromatteo91.sbarramento
 APK="${APK:-app/build/outputs/apk/debug/app-debug.apk}"
 OUT="${OUT:-$PWD/risultati}"
 mkdir -p "$OUT"
@@ -202,7 +202,7 @@ fi
 
 # =====================================================================
 log "=== 2. Avvio dell'app e blocco dal pulsante"
-adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+adb shell am start -W -n $PKG/com.example.sbarramento.MainActivity > /dev/null 2>&1
 sleep 6
 foto 01_avvio
 if dump; then
@@ -266,7 +266,7 @@ if pagina_contiene "Example Domain"; then
 else
   dump; esito FAIL "Chrome: un sito non bloccato NON si apre ($(testi_schermo 5))"
 fi
-adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+adb shell am start -W -n $PKG/com.example.sbarramento.MainActivity > /dev/null 2>&1
 sleep 3
 
 log "--- schermata Impostazioni / diagnostica"
@@ -300,7 +300,7 @@ if pagina_contiene "ERR_" "be reached"; then
 else
   dump; esito FAIL "Chrome: dopo il primo minuto e mezzo il sito si apre ($(testi_schermo 5))"
 fi
-adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+adb shell am start -W -n $PKG/com.example.sbarramento.MainActivity > /dev/null 2>&1
 sleep 3
 
 log "=== 3. DNS privato di Android impostato su un provider (controllo senza app: DOT_OK=$DOT_OK)"
@@ -368,7 +368,7 @@ log "=== 6. Riavvio del telefono con blocco e sveglia attivi"
 ADESSO=$(ash "date +%s")
 FINE=$(( (ADESSO + 480) * 1000 ))
 scrivi_prefs '[{"id":1,"nomeSito":"Planetwin365","nota":"Nota di prova","domini":["planetwin365.it"],"app":[],"durataMinuti":8,"bloccoAttivo":true,"fineBloccoMs":'"$FINE"',"svegliaAttiva":true,"intervalloSvegliaMin":1,"prossimaSvegliaMs":0},{"id":2,"nomeSito":"Sisal","nota":"","domini":["sisal.it"],"app":[],"durataMinuti":60,"bloccoAttivo":false,"fineBloccoMs":0,"svegliaAttiva":false,"intervalloSvegliaMin":15,"prossimaSvegliaMs":0}]'
-adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+adb shell am start -W -n $PKG/com.example.sbarramento.MainActivity > /dev/null 2>&1
 sleep 8
 foto 08_prima_del_riavvio
 [ "$(tun_presente)" -ge 1 ] && esito OK "aprendo l'app con un blocco in corso il filtro si accende" || esito FAIL "aprendo l'app con un blocco in corso il filtro NON si accende"
@@ -447,7 +447,7 @@ scrivi_prefs '[{"id":1,"nomeSito":"App di prova","nota":"","domini":[],"app":["'
 ash "pm grant $BERSAGLIO android.permission.POST_NOTIFICATIONS" > /dev/null
 ash "appops set $PKG GET_USAGE_STATS allow"
 ash "appops set $PKG SYSTEM_ALERT_WINDOW allow"
-adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+adb shell am start -W -n $PKG/com.example.sbarramento.MainActivity > /dev/null 2>&1
 sleep 6
 foto 12_blocco_app_avviato
 adb shell input keyevent 3

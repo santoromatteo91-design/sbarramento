@@ -3,8 +3,8 @@
 # e registra cosa decide il controllo di sicurezza di Google.
 set -u
 DIR="$(cd "$(dirname "$0")" && pwd)"
-PKG=com.example.sbarramento
-INS=com.example.sbarramento.installatore
+PKG=io.github.santoromatteo91.sbarramento
+INS=io.github.santoromatteo91.sbarramento.installatore
 OUT="$PWD/risultati"; mkdir -p "$OUT"
 ash() { adb shell "$@" 2>&1 | tr -d '\r'; }
 dump() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > "$OUT/ui.xml" 2>/dev/null; }
@@ -26,12 +26,12 @@ for f in b6.apk b10.apk; do
   adb shell "run-as $INS sh -c 'mkdir -p files; rm -f files/*.apk; cat > files/$f'" < $f
   adb logcat -c
   adb shell am force-stop $INS
-  adb shell am start -n $INS/.MainActivity --es file_interno $f > /dev/null 2>&1
+  adb shell am start -n $INS/com.example.sbarramento.installatore.MainActivity --es file_interno $f > /dev/null 2>&1
   sleep 8
   sblocca
   for t in "Install" "Installa" "Update" "Aggiorna"; do tocca "$t" && break; done
   sleep 20
-  adb shell am start -n $INS/.MainActivity > /dev/null 2>&1
+  adb shell am start -n $INS/com.example.sbarramento.installatore.MainActivity > /dev/null 2>&1
   sleep 3
   dump; testi | grep -E "^(Esito|Motivo|Installata|Android ha)" | head -4
   echo "installata: $(ash "dumpsys package $PKG" | grep -m1 versionCode)"
