@@ -18,8 +18,6 @@ jobs:
       matrix:
         include:
           - api: '37.0'
-            target: google_apis
-          - api: '37.0'
             target: google_apis_playstore
           - api: 36
             target: google_apis_playstore
@@ -38,11 +36,33 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Compila l'Installatore
+      - name: Compila l'Installatore e le varianti di Sbarramento
         run: |
           chmod +x ./gradlew
-          ./gradlew :installatore:assembleDebug --stacktrace
+          M=app/src/main/AndroidManifest.xml
+          cp $M /tmp/manifest.xml
+          ./gradlew :installatore:assembleDebug :app:assembleDebug -PversionCode=10 --stacktrace
           cp installatore/build/outputs/apk/debug/installatore-debug.apk installatore.apk
+          cp app/build/outputs/apk/debug/app-debug.apk v_attuale.apk
+          # variante senza il permesso Internet
+          grep -v 'android.permission.INTERNET' /tmp/manifest.xml > $M
+          ./gradlew :app:assembleDebug -PversionCode=10 -q
+          cp app/build/outputs/apk/debug/app-debug.apk v_senza_internet.apk
+          # variante senza il tipo di servizio sulla VPN
+          python3 - <<'PY'
+          import re
+          s = open('/tmp/manifest.xml').read()
+          a = s.index('android:name=".BloccoVpnService"')
+          b = s.index('</service>', a)
+          blocco = s[a:b]
+          blocco = blocco.replace('android:foregroundServiceType="specialUse"', '')
+          blocco = re.sub(r'<property[^>]*/>', '', blocco)
+          open('app/src/main/AndroidManifest.xml', 'w').write(s[:a] + blocco + s[b:])
+          PY
+          ./gradlew :app:assembleDebug -PversionCode=10 -q
+          cp app/build/outputs/apk/debug/app-debug.apk v_senza_tipo_vpn.apk
+          cp /tmp/manifest.xml $M
+          ls -la *.apk
 
       - name: Scarica le build
         env:
