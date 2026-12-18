@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Sbarramento"
 include(":app")
+include(":installatore")
