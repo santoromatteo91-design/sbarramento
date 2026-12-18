@@ -1,0 +1,59 @@
+12-18 12:25:25.332   645   645 W PackageSettings: Missing permission state for package io.github.santoromatteo91.sbarramento on user 0
+12-18 12:25:28.772   932   932 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-18 12:25:28.856   645   645 V StorageManagerService: Package io.github.santoromatteo91.sbarramento does not have legacy storage
+12-18 12:26:03.411  1041  1083 D AlphabeticIndexCompat: computeSectionName: cs: Sbarramento sectionName: S
+12-18 12:26:09.390   645   691 I ActivityManager: Start proc 2938:io.github.santoromatteo91.sbarramento/u0a216 for broadcast {io.github.santoromatteo91.sbarramento/com.example.sbarramento.AllarmeReceiver}
+12-18 12:26:10.688  2938  2938 D nativeloader: Configuring clns-9 for other apk /data/app/~~hk0ubxV5CGfF0udsT57chg==/io.github.santoromatteo91.sbarramento-lrZ5Xol3uNEDF4BSzAPqZQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~hk0ubxV5CGfF0udsT57chg==/io.github.santoromatteo91.sbarramento-lrZ5Xol3uNEDF4BSzAPqZQ==/lib/x86_64:/data/app/~~hk0ubxV5CGfF0udsT57chg==/io.github.santoromatteo91.sbarramento-lrZ5Xol3uNEDF4BSzAPqZQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.santoromatteo91.sbarramento
+12-18 12:26:10.708  2938  2938 V GraphicsEnvironment: io.github.santoromatteo91.sbarramento is not listed in per-application setting
+12-18 12:26:10.708  2938  2938 V GraphicsEnvironment: io.github.santoromatteo91.sbarramento is not listed in ANGLE allowlist or settings, returning default
+12-18 12:26:10.762  2938  2938 I Sbarramento: ricevitore: azione=android.intent.action.BOOT_COMPLETED id=-1 tipo=null
+12-18 12:26:10.793  2938  2938 I Sbarramento: sincronizza serveVpn=true serveApp=false
+12-18 12:26:10.800   645  2152 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.santoromatteo91.sbarramento; callingUid: 10216; uidState: RCVR; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService }; code:BOOT_COMPLETED; tempAllowListReason:<a3fa28b android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; allowWiu:-1; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-18 12:26:10.816  2938  2938 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package io.github.santoromatteo91.sbarramento
+12-18 12:26:10.857   645  1416 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService
+12-18 12:26:10.867  2938  2938 I Sbarramento: vpn: avvio richiesto, erroreSalvato=false blocchiWeb=true
+12-18 12:26:10.879   645  1416 D ConnectivityService: requestNetwork for uid/pid:10216/2938 activeRequest: null callbackRequest: 124 [NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LP
+12-18 12:26:10.884   645   797 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:26:10.884   645   797 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:26:10.887   645   797 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:26:10.890   645   797 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:26:10.890   645   797 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-18 12:26:10.998   645   964 I Vpn     : Switched from [Legacy VPN] to io.github.santoromatteo91.sbarramento
+12-18 12:26:11.027   645   964 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{102}  handle{441492361229}  ni{VPN CONNECTING extra: VPN:io.github.santoromatteo91.sbarramento} created=2026-12-18T12:26:11.026Z Score(Policies : IS_UNMETERED&IS_VPN ; KeepConnected : 0)   lp{{InterfaceName: tun0 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ /10.77.0.1 ] Domains:  MTU: 1500 Routes: [ 10.77.0.1/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED TransportInfo: <VpnTransportInfo{type=1, sessionId=Sbarramento, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-10215, 10217-20215, 20217-99999}> OwnerUid: 10216 AdminUids: [10216] UnderlyingNetworks: Null]}  factorySerialNumber=4}
+12-18 12:26:11.051   645   964 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun0
+12-18 12:26:11.055  2938  3004 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-18 12:26:11.507  2938  3004 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[23.15.240.184, 23.15.240.209, 23.209.84.134, 23.209.84.152]]
+12-18 12:26:11.782   645   961 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun1
+12-18 12:26:11.807  2938  3004 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=4+0 errore=null
+12-18 12:26:16.211  2938  3392 D ProfileInstaller: Installing profile for io.github.santoromatteo91.sbarramento
+12-18 12:26:21.124  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:26:30.933   645  1151 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun0
+12-18 12:26:30.934  2938  3004 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-18 12:27:10.779  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:27:11.007  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:28:10.781  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:28:10.991  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:29:10.783  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:29:10.991  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:29:16.453  2938  3004 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[23.15.240.184, 23.15.240.209, 23.209.84.134, 23.209.84.152]]
+12-18 12:30:10.784  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:30:10.994  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:31:10.787  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:31:10.997  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:32:10.789  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:32:11.000  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:32:21.837  2938  3004 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[23.15.240.184, 23.15.240.209, 23.209.84.134, 23.209.84.152]]
+12-18 12:32:57.001  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=blocco
+12-18 12:32:57.002  2938  2938 I Sbarramento: sincronizza serveVpn=false serveApp=false
+12-18 12:32:57.002  2938  2938 I Sbarramento: vpn: chiusura. richieste=28 bloccate=1 inoltrate=27 fallite=0 rifiutate=2 ultimoErrore=
+12-18 12:32:57.012  1041  1041 I NotificationListener: received notification removed event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:32:57.234  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:32:57.435  1041  1041 I NotificationListener: received notification removed event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:32:57.712   896   896 W NotifRow: cancelAppearDrawing childKey: 0|io.github.santoromatteo91.sbarramento|11|null|10216 wasDrawing:false
+12-18 12:32:57.713   896   896 W NotifRow: cancelAppearDrawing childKey: 0|io.github.santoromatteo91.sbarramento|12|null|10216 wasDrawing:false
+12-18 12:33:10.791  2938  2938 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 12:33:11.006  1041  1041 I NotificationListener: received notification posted event - io.github.santoromatteo91.sbarramento#UserHandle{0},category=-1
+12-18 12:33:17.096   896   896 W NotifRow: cancelAppearDrawing childKey: 0|io.github.santoromatteo91.sbarramento|11|null|10216 wasDrawing:false
+12-18 12:33:17.097   896   896 W NotifRow: cancelAppearDrawing childKey: 0|io.github.santoromatteo91.sbarramento|12|null|10216 wasDrawing:true
+12-18 12:33:21.068   896   896 W NotifRow: cancelAppearDrawing childKey: 0|io.github.santoromatteo91.sbarramento|12|null|10216 wasDrawing:false
+12-18 12:33:30.835   645   750 D ActivityManager: freezing 2938 io.github.santoromatteo91.sbarramento
