@@ -39,9 +39,7 @@ import androidx.core.app.NotificationManagerCompat
 /** "adesso" serve solo a rileggere lo stato dei permessi quando si torna dalle impostazioni di Android. */
 @Composable
 fun SchermataImpostazioni(
-    adesso: Long,
-    consentiAnnulla: Boolean,
-    onConsentiAnnulla: (Boolean) -> Unit
+    adesso: Long
 ) {
     val context = LocalContext.current
     val notificheOk = NotificationManagerCompat.from(context).areNotificationsEnabled()
@@ -64,24 +62,13 @@ fun SchermataImpostazioni(
         )
 
         Sezione("Blocco") {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Consenti di annullare un blocco", color = Colori.Testo, fontSize = 15.sp)
-                    Text(
-                        text = "Se lo spegni, un blocco avviato non si può più fermare dall'app: finisce solo allo scadere del tempo.",
-                        color = Colori.TestoSecondario,
-                        fontSize = 12.sp
-                    )
-                }
-                Switch(
-                    checked = consentiAnnulla,
-                    onCheckedChange = onConsentiAnnulla,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Colori.Sfondo,
-                        checkedTrackColor = Colori.Turchese
-                    )
-                )
-            }
+            Text("Un blocco avviato non si può annullare", color = Colori.Testo, fontSize = 15.sp)
+            Text(
+                text = "Finisce solo allo scadere del tempo. Durante il blocco non si possono neanche cambiare " +
+                    "i siti, le app o la durata, né eliminare il sito.",
+                color = Colori.TestoSecondario,
+                fontSize = 12.sp
+            )
         }
 
         Sezione("Severità del blocco dei siti") {

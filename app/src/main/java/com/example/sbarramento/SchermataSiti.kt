@@ -59,12 +59,10 @@ import androidx.compose.ui.unit.sp
 fun SchermataSiti(
     moduli: List<ModuloSito>,
     adesso: Long,
-    consentiAnnulla: Boolean,
     onAggiorna: (ModuloSito) -> Unit,
     onAggiungi: (ModuloSito) -> Unit,
     onElimina: (ModuloSito) -> Unit,
     onAvvia: (ModuloSito) -> Unit,
-    onAnnulla: (ModuloSito) -> Unit,
     onSveglia: (ModuloSito, Boolean) -> Unit,
     onIntervallo: (ModuloSito, Int) -> Unit,
     onApriImpostazioni: () -> Unit
@@ -72,7 +70,6 @@ fun SchermataSiti(
     val context = LocalContext.current
     var idInModifica by remember { mutableStateOf<Int?>(null) }
     var bozza by remember { mutableStateOf<ModuloSito?>(null) }
-    var daFermare by remember { mutableStateOf<ModuloSito?>(null) }
 
     Column(
         modifier = Modifier
@@ -127,15 +124,14 @@ fun SchermataSiti(
                     onModifica = { idInModifica = modulo.id },
                     onAvvia = { onAvvia(modulo) },
                     onFermaBlocco = {
-                        if (consentiAnnulla) {
-                            daFermare = modulo
-                        } else {
-                            Toast.makeText(
-                                context,
-                                "L'annullamento è disattivato nelle impostazioni: il blocco finirà da solo",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
+                        // Un blocco avviato non si può annullare: finisce solo allo scadere del tempo.
+                        val fine = java.text.SimpleDateFormat("HH:mm", java.util.Locale.ITALY)
+                            .format(java.util.Date(modulo.fineBloccoMs))
+                        Toast.makeText(
+                            context,
+                            "Blocco attivo fino alle $fine: non si può annullare",
+                            Toast.LENGTH_LONG
+                        ).show()
                     },
                     onSveglia = { accesa -> onSveglia(modulo, accesa) },
                     onIntervallo = { minuti -> onIntervallo(modulo, minuti) }
@@ -201,26 +197,6 @@ fun SchermataSiti(
         )
     }
 
-    val ferma = daFermare
-    if (ferma != null) {
-        AlertDialog(
-            onDismissRequest = { daFermare = null },
-            containerColor = Colori.Scheda,
-            titleContentColor = Colori.Testo,
-            textContentColor = Colori.Testo,
-            title = { Text("Annullare il blocco?") },
-            text = { Text("Il blocco è un impegno: annullandolo ora i siti e le app si sbloccano subito.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    daFermare = null
-                    onAnnulla(ferma)
-                }) { Text("Annulla blocco") }
-            },
-            dismissButton = {
-                TextButton(onClick = { daFermare = null }) { Text("Continua il blocco") }
-            }
-        )
-    }
 }
 
 @Composable

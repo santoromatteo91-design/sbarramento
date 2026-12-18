@@ -348,19 +348,24 @@ adb shell input tap $XY_SVEGLIA
 sleep 2
 
 # =====================================================================
-log "=== 5. Annullamento del blocco"
+log "=== 5. Il blocco non si può annullare"
 adb shell input tap $XY_BLOCCO
 sleep 2
-foto 06_conferma_annulla
-if tocca "Annulla blocco"; then
-  sleep 9
-  foto 07_blocco_annullato
-  [ "$(tun_presente)" -eq 0 ] && esito OK "annullato il blocco, il tunnel VPN si chiude" || esito FAIL "il tunnel VPN resta dopo l'annullamento"
-  a=$(risolvi $U planetwin365.it)
-  case "$a" in NO*) esito FAIL "dopo l'annullamento il sito resta irraggiungibile ($a)" ;; *) esito OK "dopo l'annullamento il sito torna raggiungibile ($a)" ;; esac
+foto 06_tocco_blocco_attivo
+if pagina_contiene "Annulla blocco" "Annullare il blocco?"; then
+  esito FAIL "toccando BLOCCO ATTIVO compare ancora la richiesta di annullamento"
+  adb shell input keyevent 4
 else
-  esito INFO "dialogo di annullamento non trovato (vedi foto 06)"
+  esito OK "toccando BLOCCO ATTIVO non compare nessuna richiesta di annullamento"
 fi
+sleep 3
+[ "$(tun_presente)" -ge 1 ] && esito OK "dopo il tocco il blocco resta attivo (tunnel VPN presente)" || esito FAIL "dopo il tocco il tunnel VPN non c'è più"
+a=$(risolvi $U planetwin365.it)
+case "$a" in NO*) esito OK "dopo il tocco il sito resta bloccato" ;; *) esito FAIL "dopo il tocco il sito si risolve ($a)" ;; esac
+adb shell input tap $XY_IMP; sleep 2
+foto 07_impostazioni_blocco
+if pagina_contiene "Consenti di annullare un blocco"; then esito FAIL "nelle Impostazioni c'è ancora l'interruttore per annullare"; else esito OK "nelle Impostazioni non c'è più l'interruttore per annullare"; fi
+adb shell input tap $XY_SITI; sleep 2
 salva_logcat A
 
 # =====================================================================

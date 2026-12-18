@@ -110,7 +110,6 @@ fun SbarramentoApp() {
     var moduli by remember { mutableStateOf(Storage.carica(context)) }
     var adesso by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var scheda by remember { mutableIntStateOf(0) }
-    var consentiAnnulla by remember { mutableStateOf(Impostazioni.consentiAnnulla(context)) }
     var inAttesaVpn by remember { mutableStateOf<ModuloSito?>(null) }
     var mostraPermessiApp by remember { mutableStateOf(false) }
     var filtroMancante by remember { mutableStateOf(false) }
@@ -184,12 +183,6 @@ fun SbarramentoApp() {
             }
         }
         avviaDavvero(m)
-    }
-
-    fun annulla(m: ModuloSito) {
-        Allarmi.annulla(context, m.id, Allarmi.TIPO_BLOCCO)
-        salvaTutto(moduli.map { if (it.id == m.id) it.copy(bloccoAttivo = false) else it })
-        Blocchi.sincronizza(context)
     }
 
     fun aggiungiSito(m: ModuloSito) {
@@ -305,25 +298,18 @@ fun SbarramentoApp() {
                 0 -> SchermataSiti(
                     moduli = moduli,
                     adesso = adesso,
-                    consentiAnnulla = consentiAnnulla,
                     onAggiorna = { nuovo ->
                         salvaTutto(moduli.map { if (it.id == nuovo.id) nuovo else it })
                     },
                     onAggiungi = { aggiungiSito(it) },
                     onElimina = { eliminaSito(it) },
                     onAvvia = { avvia(it) },
-                    onAnnulla = { annulla(it) },
                     onSveglia = { m, accesa -> cambiaSveglia(m, accesa) },
                     onIntervallo = { m, minuti -> cambiaIntervallo(m, minuti) },
                     onApriImpostazioni = { scheda = 1 }
                 )
                 else -> SchermataImpostazioni(
-                    adesso = adesso,
-                    consentiAnnulla = consentiAnnulla,
-                    onConsentiAnnulla = { valore ->
-                        consentiAnnulla = valore
-                        Impostazioni.impostaConsentiAnnulla(context, valore)
-                    }
+                    adesso = adesso
                 )
             }
             val provider = dnsPrivato

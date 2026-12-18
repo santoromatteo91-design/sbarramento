@@ -102,12 +102,7 @@ object Storage {
 /** Opzioni dell'app (scheda "Impostazioni"). */
 object Impostazioni {
     private const val PREFS = "sbarramento_impostazioni"
-    private const val CONSENTI_ANNULLA = "consenti_annulla"
     private const val BLOCCA_INDIRIZZI = "blocca_indirizzi"
-
-    /** Se è spenta, un blocco avviato non si può più fermare dall'app prima della fine. */
-    fun consentiAnnulla(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(CONSENTI_ANNULLA, true)
 
     /**
      * Se è accesa, per tutta la durata del blocco vengono bloccati anche gli indirizzi dei siti:
@@ -123,10 +118,4 @@ object Impostazioni {
             .apply()
     }
 
-    fun impostaConsentiAnnulla(context: Context, valore: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(CONSENTI_ANNULLA, valore)
-            .apply()
-    }
 }
