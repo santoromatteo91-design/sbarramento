@@ -1,0 +1,154 @@
+12-18 08:30:54.542   354   354 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-18 08:30:54.550   354   354 I AndroidRuntime: Using default boot image
+12-18 08:30:54.550   354   354 I AndroidRuntime: Leaving lock profiling enabled
+12-18 08:30:56.884   548   548 W PackageSettings: Missing permission state for package com.example.sbarramento on user 0
+12-18 08:30:59.033   795   795 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-18 08:30:59.302   548   548 V StorageManagerService: Package com.example.sbarramento does not have legacy storage
+12-18 08:31:06.010   548  1330 D ShortcutService: Found updated package com.example.sbarramento updateTime=1797582330847
+12-18 08:31:06.035   548  1330 D ShortcutService: rescanPackageIfNeeded 0@com.example.sbarramento, forceRescan=true , isNewApp=true
+12-18 08:31:06.038   548  1330 D ShortcutService: Package com.example.sbarramento has 0 manifest shortcut(s), and 0 share target(s)
+12-18 08:31:15.785  1306  1312 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:31:19.959  1251  1259 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:31:20.338   548   581 I ActivityManager: Start proc 2725:com.example.sbarramento/u0a209 for broadcast {com.example.sbarramento/com.example.sbarramento.AllarmeReceiver}
+12-18 08:31:20.465  2725  2725 W ziparchive: Unable to open '/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.dm': No such file or directory
+12-18 08:31:20.465  2725  2725 W ziparchive: Unable to open '/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.dm': No such file or directory
+12-18 08:31:20.685  2725  2725 D nativeloader: Configuring clns-7 for other apk /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/lib/x86_64:/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.sbarramento
+12-18 08:31:20.787  2725  2725 I Sbarramento: ricevitore: azione=android.intent.action.BOOT_COMPLETED id=-1 tipo=null
+12-18 08:31:20.822  2725  2725 I Sbarramento: sincronizza serveVpn=true serveApp=false
+12-18 08:31:20.824   548   839 I ActivityManager: Background started FGS: Allowed [callingPackage: com.example.sbarramento; callingUid: 10209; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=com.example.sbarramento/.BloccoVpnService }; code:BOOT_COMPLETED; tempAllowListReason:<547468c android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-18 08:31:20.836  2725  2725 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.example.sbarramento
+12-18 08:31:20.855   548   748 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.example.sbarramento/.BloccoVpnService
+12-18 08:31:20.913  2725  2725 I Sbarramento: vpn: avvio richiesto, erroreSalvato=false blocchiWeb=true
+12-18 08:31:20.918   548   837 D ConnectivityService: requestNetwork for uid/pid:10209/2725 activeRequest: null callbackRequest: 104 [NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.example.sbarramento UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-18 08:31:20.920   548   687 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.example.sbarramento UnderlyingNetworks: Null] ]
+12-18 08:31:20.920   548   687 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.example.sbarramento UnderlyingNetworks: Null] ]
+12-18 08:31:20.920   548   687 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.example.sbarramento UnderlyingNetworks: Null] ]
+12-18 08:31:20.920   548   687 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=105, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.example.sbarramento UnderlyingNetworks: Null] ]
+12-18 08:31:21.019   548  1039 I Vpn     : Switched from [Legacy VPN] to com.example.sbarramento
+12-18 08:31:21.022   912   922 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:31:21.106   548   625 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{102}  handle{441492361229}  ni{VPN CONNECTING extra: VPN:com.example.sbarramento} created=2026-12-18T08:31:21.096Z Score(Policies : IS_UNMETERED&IS_VPN ; KeepConnected : 0)   lp{{InterfaceName: tun0 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ /10.77.0.1 ] Domains:  MTU: 1500 Routes: [ 10.77.0.1/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED TransportInfo: <VpnTransportInfo{type=1, sessionId=Sbarramento, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-10208, 10210-20208, 20210-99999}> OwnerUid: 10209 AdminUids: [10209] UnderlyingNetworks: Null]}  factorySerialNumber=2}
+12-18 08:31:21.118   548   625 I Vpn     : Established by com.example.sbarramento on tun0
+12-18 08:31:21.123  2725  2777 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-18 08:31:21.214  2725  2777 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.82]]
+12-18 08:31:21.304   548  1603 I Vpn     : Established by com.example.sbarramento on tun1
+12-18 08:31:21.312  2725  2777 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=2+0 errore=null
+12-18 08:31:22.333   912   922 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:31:24.016  1251  1259 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:31:25.942  2725  3174 D ProfileInstaller: Installing profile for com.example.sbarramento
+12-18 08:31:32.789   548   561 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:32:05.963   548   842 I Vpn     : Established by com.example.sbarramento on tun0
+12-18 08:32:05.963  2725  2777 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-18 08:32:20.797  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 08:32:20.940  1251  1259 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:33:20.800  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 08:34:20.801  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 08:34:26.093  2725  2777 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.82, 184.30.150.146, 184.30.150.137]]
+12-18 08:35:20.802  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 08:35:58.837   548   561 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:36:20.805  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 08:37:20.806  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 08:37:26.266  2725  2777 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.82, 184.30.150.146, 184.30.150.137, 23.59.88.197, 23.59.88.203]]
+12-18 08:38:20.811  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-18 08:38:32.002  2725  2725 I Sbarramento: ricevitore: azione=null id=1 tipo=blocco
+12-18 08:38:32.003  2725  2725 I Sbarramento: sincronizza serveVpn=false serveApp=false
+12-18 08:38:32.004  2725  2725 I Sbarramento: vpn: chiusura. richieste=27 bloccate=1 inoltrate=26 fallite=0 rifiutate=1 ultimoErrore=
+12-18 08:38:32.272   548   561 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk' with 1 weak references
+12-18 08:38:52.033   548   640 D ActivityManager: freezing 2725 com.example.sbarramento
+12-18 08:39:06.997   548  1603 I ActivityManager: Force stopping com.example.sbarramento appid=10209 user=0: from pid 3799
+12-18 08:39:06.998   548  1603 I ActivityManager: Killing 2725:com.example.sbarramento/u0a209 (adj 905): stop com.example.sbarramento due to from pid 3799
+12-18 08:39:07.006   548  1603 I AppsFilter: interaction: PackageSetting{66af3dc com.android.microdroid.empty_payload/10188} -> PackageSetting{32320fc com.example.sbarramento/10209} BLOCKED
+12-18 08:39:07.013   548   722 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.example.sbarramento isStopped true
+12-18 08:39:07.020   548   842 V ActivityManager: Got obituary of 2725:com.example.sbarramento
+12-18 08:39:07.020   896   896 D CarrierSvcBindHelper: onHandleForceStop: [com.example.sbarramento]
+12-18 08:39:07.036  3806  3806 W sh      : type=1400 audit(0.0:40): avc:  denied  { ioctl } for  path="socket:[24701]" dev="sockfs" ino=24701 ioctlcmd=0x5401 scontext=u:r:runas_app:s0:c209,c256,c512,c768 tcontext=u:r:su:s0 tclass=unix_stream_socket permissive=0 app=com.example.sbarramento
+12-18 08:39:07.036  3806  3806 W sh      : type=1400 audit(0.0:41): avc:  denied  { ioctl } for  path="socket:[24703]" dev="sockfs" ino=24703 ioctlcmd=0x5401 scontext=u:r:runas_app:s0:c209,c256,c512,c768 tcontext=u:r:su:s0 tclass=unix_stream_socket permissive=0 app=com.example.sbarramento
+12-18 08:39:07.215   548  1607 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.example.sbarramento/.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-18 08:39:07.216   776   816 V WindowManagerShell: Transition requested (#12): android.os.BinderProxy@1f91917 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.example.sbarramento/.MainActivity } baseActivity=ComponentInfo{com.example.sbarramento/com.example.sbarramento.MainActivity} topActivity=ComponentInfo{com.example.sbarramento/com.example.sbarramento.MainActivity} origActivity=null realActivity=ComponentInfo{com.example.sbarramento/com.example.sbarramento.MainActivity} numActivities=1 lastActiveTime=500932 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b7ee104} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{aad36ed com.example.sbarramento.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-18 08:39:07.236   548  1602 I AppsFilter: interaction: PackageSetting{66af3dc com.android.microdroid.empty_payload/10188} -> PackageSetting{8ff55b6 com.example.sbarramento/10209} BLOCKED
+12-18 08:39:07.239  1236  1236 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=16, baseIntent=Intent { flg=0x10000000 cmp=com.example.sbarramento/.MainActivity }
+12-18 08:39:07.244   548   722 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.example.sbarramento isStopped false
+12-18 08:39:07.250   548   581 I ActivityManager: Start proc 3832:com.example.sbarramento/u0a209 for next-top-activity {com.example.sbarramento/com.example.sbarramento.MainActivity}
+12-18 08:39:07.255   548   842 D CoreBackPreview: Window{1231742 u0 Splash Screen com.example.sbarramento}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b913d45, mPriority=0, mIsAnimationCallback=false}
+12-18 08:39:07.375   548   568 V WindowManager: Sent Transition (#12) createdAt=12-18 08:39:07.212 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.example.sbarramento/.MainActivity } baseActivity=ComponentInfo{com.example.sbarramento/com.example.sbarramento.MainActivity} topActivity=ComponentInfo{com.example.sbarramento/com.example.sbarramento.MainActivity} origActivity=null realActivity=ComponentInfo{com.example.sbarramento/com.example.sbarramento.MainActivity} numActivities=1 lastActiveTime=500932 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{86425a8 Task{d8874d5 #16 type=standard A=10209:com.example.sbarramento}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{e0d68c1 com.example.sbarramento.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-18 08:39:07.375   548   568 V WindowManager:         {WCT{RemoteToken{86425a8 Task{d8874d5 #16 type=standard A=10209:com.example.sbarramento}}} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x5e04c9a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-18 08:39:07.573  3832  3832 W ziparchive: Unable to open '/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.dm': No such file or directory
+12-18 08:39:07.573  3832  3832 W ziparchive: Unable to open '/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.dm': No such file or directory
+12-18 08:39:07.944  3832  3832 D nativeloader: Configuring clns-7 for other apk /data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/lib/x86_64:/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.sbarramento
+12-18 08:39:07.966  3832  3832 I Sbarramento: ricevitore: azione=android.intent.action.BOOT_COMPLETED id=-1 tipo=null
+12-18 08:39:07.975  3832  3832 I Sbarramento: sincronizza serveVpn=false serveApp=true
+12-18 08:39:07.979   548   842 I ActivityManager: Background started FGS: Allowed [callingPackage: com.example.sbarramento; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.example.sbarramento/.BloccoAppService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-18 08:39:08.203   548  1602 D CoreBackPreview: Window{1da1ffa u0 com.example.sbarramento/com.example.sbarramento.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@939c39e, mPriority=0, mIsAnimationCallback=false}
+12-18 08:39:09.044  3832  3832 I Sbarramento: sincronizza serveVpn=false serveApp=true
+12-18 08:39:09.046  3832  3859 I Sbarramento: blocco app: in primo piano com.example.sbarramento
+12-18 08:39:09.047   548   568 W ziparchive: Unable to open '/data/app/~~Z4w9udm_jrZYmk2uQAXEKw==/com.example.sbarramento-O8y7HgaRw3hUO-0uz40QmQ==/base.dm': No such file or directory
+12-18 08:39:09.049   548   568 I ActivityTaskManager: Displayed com.example.sbarramento/.MainActivity for user 0: +1s834ms
+12-18 08:39:09.074   548   842 D CoreBackPreview: Window{1231742 u0 Splash Screen com.example.sbarramento EXITING}: Setting back callback null
+12-18 08:39:09.078   548  1602 W InputManager-JNI: Input channel object '1231742 Splash Screen com.example.sbarramento (client)' was disposed without first being removed with the input manager!
+12-18 08:39:09.093   548   659 I ImeTracker: com.example.sbarramento:fe87b58c: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-18 08:39:09.093   548   659 I ImeTracker: com.example.sbarramento:fe87b58c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 08:39:09.142  1227  1227 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.example.sbarramento, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-18 08:39:09.144   548   842 W PackageConfigPersister: App-specific configuration not found for packageName: com.example.sbarramento and userId: 0
+12-18 08:39:12.590  3832  3837 I ple.sbarramento: Compiler allocated 6212KB to compile void com.example.sbarramento.SchermataSitiKt.SchermataSiti(java.util.List, long, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+12-18 08:39:12.600  3832  3837 I ple.sbarramento: Compiler allocated 6216KB to compile kotlin.Unit com.example.sbarramento.SchermataSitiKt.SchedaSito$lambda$64(com.example.sbarramento.ModuloSito, com.example.sbarramento.StileMarchio, int, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, int, kotlin.jvm.functions.Function1, long, kotlin.jvm.functions.Function1, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-18 08:39:13.599  3832  3871 D ProfileInstaller: Installing profile for com.example.sbarramento
+12-18 08:39:15.361  3832  3859 I Sbarramento: blocco app: in primo piano com.google.android.apps.nexuslauncher
+12-18 08:39:15.517   548   568 V WindowManager:         {WCT{RemoteToken{86425a8 Task{d8874d5 #16 type=standard A=10209:com.example.sbarramento}}} m=TO_BACK f=NONE leash=Surface(name=Task=16)/@0x5e04c9a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-18 08:39:18.395  3888  3888 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 08:39:18.402  3888  3888 I AndroidRuntime: Using default boot image
+12-18 08:39:18.402  3888  3888 I AndroidRuntime: Leaving lock profiling enabled
+12-18 08:39:18.510  3888  3888 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-18 08:39:18.552  3888  3888 I AndroidRuntime: VM exiting with result code 0.
+12-18 08:39:18.896  3832  3859 I Sbarramento: blocco app: in primo piano null
+12-18 08:39:19.598  3832  3859 I Sbarramento: blocco app: in primo piano com.google.android.deskclock
+12-18 08:39:19.640  3832  3832 I Sbarramento: blocco app: avviso mostrato per com.google.android.deskclock
+12-18 08:39:19.672   548  1607 W AppOps  : Noting op not finished: uid 10209 pkg com.example.sbarramento code 24 startTime of in progress event=1797583159638
+12-18 08:39:19.672   548  1607 W ActivityTaskManager: Background activity start for com.example.sbarramento allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-18 08:39:19.709   548   838 D CoreBackPreview: Window{e5f53fe u0 com.example.sbarramento}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8d281dc, mPriority=0, mIsAnimationCallback=false}
+12-18 08:39:20.404  3832  3859 I Sbarramento: blocco app: in primo piano com.google.android.apps.nexuslauncher
+12-18 08:39:20.531   548   659 I ImeTracker: com.example.sbarramento:12b6e726: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-18 08:39:20.531   548   659 I ImeTracker: com.example.sbarramento:12b6e726: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 08:39:20.533  1227  1227 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.example.sbarramento, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-18 08:39:20.534   548   838 W PackageConfigPersister: App-specific configuration not found for packageName: com.example.sbarramento and userId: 0
+12-18 08:39:24.938  3959  3959 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 08:39:24.941  3959  3959 I AndroidRuntime: Using default boot image
+12-18 08:39:24.941  3959  3959 I AndroidRuntime: Leaving lock profiling enabled
+12-18 08:39:25.021  3959  3959 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 08:39:26.041  3959  3959 D AndroidRuntime: Shutting down VM
+12-18 08:39:26.969  3984  3984 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 08:39:26.972  3984  3984 I AndroidRuntime: Using default boot image
+12-18 08:39:26.972  3984  3984 I AndroidRuntime: Leaving lock profiling enabled
+12-18 08:39:27.048  3984  3984 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 08:39:28.067  3984  3984 D AndroidRuntime: Shutting down VM
+12-18 08:39:29.142   548   659 I ImeTracker: com.example.sbarramento:90604247: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+12-18 08:39:29.142   548   659 I ImeTracker: com.example.sbarramento:90604247: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 08:39:29.144  1227  1227 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.example.sbarramento, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-18 08:39:29.145   548   615 W PackageConfigPersister: App-specific configuration not found for packageName: com.example.sbarramento and userId: 0
+12-18 08:39:29.169   548   615 D CoreBackPreview: Window{e5f53fe u0 com.example.sbarramento}: Setting back callback null
+12-18 08:39:29.170   548   615 W InputManager-JNI: Input channel object 'e5f53fe com.example.sbarramento (client)' was disposed without first being removed with the input manager!
+12-18 08:39:29.194  3832  3832 I ImeTracker: com.example.sbarramento:34b568c2: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_CLOSE_CURRENT_SESSION fromUser false
+12-18 08:39:29.195  3832  3832 I ImeTracker: com.example.sbarramento:34b568c2: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-18 08:39:32.727  4013  4013 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 08:39:32.730  4013  4013 I AndroidRuntime: Using default boot image
+12-18 08:39:32.730  4013  4013 I AndroidRuntime: Leaving lock profiling enabled
+12-18 08:39:32.808  4013  4013 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 08:39:33.875  4013  4013 D AndroidRuntime: Shutting down VM
+12-18 08:39:34.787  4032  4032 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 08:39:34.789  4032  4032 I AndroidRuntime: Using default boot image
+12-18 08:39:34.789  4032  4032 I AndroidRuntime: Leaving lock profiling enabled
+12-18 08:39:34.866  4032  4032 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-18 08:39:34.890  4032  4032 I AndroidRuntime: VM exiting with result code 0.
+12-18 08:39:35.143  3832  3859 I Sbarramento: blocco app: in primo piano com.google.android.deskclock
+12-18 08:39:35.184  3832  3832 I Sbarramento: blocco app: avviso mostrato per com.google.android.deskclock
+12-18 08:39:35.185   548   994 W AppOps  : Noting op not finished: uid 10209 pkg com.example.sbarramento code 24 startTime of in progress event=1797583175174
+12-18 08:39:35.185   548   994 W ActivityTaskManager: Background activity start for com.example.sbarramento allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-18 08:39:35.271   548  2095 D CoreBackPreview: Window{c97362 u0 com.example.sbarramento}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e91bf61, mPriority=0, mIsAnimationCallback=false}
+12-18 08:39:35.561   548   659 I ImeTracker: com.example.sbarramento:dad4b096: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-18 08:39:35.561   548   659 I ImeTracker: com.example.sbarramento:dad4b096: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 08:39:35.574  1227  1227 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.example.sbarramento, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-18 08:39:35.594   548  1602 W PackageConfigPersister: App-specific configuration not found for packageName: com.example.sbarramento and userId: 0
+12-18 08:39:35.858  3832  3859 I Sbarramento: blocco app: in primo piano com.google.android.apps.nexuslauncher
+12-18 08:39:41.035  4049  4049 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 08:39:41.037  4049  4049 I AndroidRuntime: Using default boot image
+12-18 08:39:41.037  4049  4049 I AndroidRuntime: Leaving lock profiling enabled
+12-18 08:39:41.115  4049  4049 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 08:39:42.137  4049  4049 D AndroidRuntime: Shutting down VM

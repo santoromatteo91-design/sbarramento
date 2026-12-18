@@ -1,0 +1,445 @@
+[08:25:25] === 0. Preparazione
+[08:25:30] Android 15 (API 35), sdk_gphone64_x86_64
+[08:25:30] strumenti: /system/bin/ping /system/bin/nc /system/xbin/su 
+Success
+[08:25:33] uid di Sbarramento: 10209
+[08:25:33] === 1. Rete senza blocco
+[08:25:33] rete dell'emulatore pronta dopo 0 s
+[08:25:33] DNS google.com -> 142.251.33.206
+[08:25:33] DNS planetwin365.it -> 184.30.150.137
+[08:25:34] DNS www.planetwin365.it -> 104.96.163.204
+[08:25:34] DNS lottomatica.it -> 23.212.62.201
+[08:25:35] DNS sisal.it -> 89.168.28.141
+[08:25:35] DNS betflag.it -> 184.30.150.78
+[08:25:35] DNS wikipedia.org -> 198.35.26.224
+[08:25:36] TCP google.com:443 -> rc=0 in 0.1s
+[08:25:36] >>> OK | rete di base funzionante
+[08:25:36] TCP 184.30.150.137:443 (planetwin, senza blocco) -> rc=0 in 0.1s
+[08:25:36] >>> OK | senza blocco il sito è raggiungibile
+[08:25:51] controllo: DNS privato fisso funzionante senza l'app (example.org -> 104.20.26.136)
+[08:26:02] sottodomini: m -> 23.59.88.197 | mobile -> NO(ping: unknown host mobile.planetwin365.it) | www.lottomatica.it -> 184.30.150.80 | www.sisal.it -> 184.30.150.114 | www.betflag.it -> 184.30.150.80
+[08:26:02] --- Chrome prima del blocco
+[08:26:22] foto: 00_chrome_prima_del_blocco
+[08:26:42] >>> OK | Chrome: senza blocco la pagina del sito si carica (Access Denied|Access Denied|You don't have permission to access "http://www.planetwin365.it/" on this server.|Reference #18.4a951eb8.1797582364.162c2a30|https://errors.edgesuite.net/18.4a951eb8.1797582364.162c2a30|)
+[08:26:42] === 2. Avvio dell'app e blocco dal pulsante
+[08:26:50] foto: 01_avvio
+[08:26:53] >>> OK | schermata iniziale: 3 pulsanti AVVIA BLOCCO
+[08:26:53] coordinate: blocco=[290 1316] sveglia=[790 764] impostazioni=[814 2269] siti=[264 2269]
+[08:26:56] foto: 02_richiesta_vpn
+[08:26:58] tocco 'OK' in 894 1520
+[08:26:58] >>> OK | richiesta VPN di Android comparsa e accettata
+[08:27:06] foto: 03_blocco_avviato
+[08:27:06] >>> OK | app ancora aperta dopo AVVIA BLOCCO
+[08:27:06] >>> OK | avvio blocco: nessun errore registrato
+[08:27:06] >>> OK | tunnel VPN presente
+[08:27:06] --- interfacce
+15: eth0    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0\       valid_lft forever preferred_lft forever
+15: eth0    inet6 fec0::5054:ff:fe12:3456/64 scope site dynamic mngtmpaddr \       valid_lft 86309sec preferred_lft 14309sec
+15: eth0    inet6 fe80::5054:ff:fe12:3456/64 scope link \       valid_lft forever preferred_lft forever
+16: wlan0    inet 10.0.2.16/24 brd 10.0.2.255 scope global wlan0\       valid_lft forever preferred_lft forever
+16: wlan0    inet6 fec0::9ad6:bb29:248d:2560/64 scope site temporary dynamic \       valid_lft 86299sec preferred_lft 14299sec
+16: wlan0    inet6 fec0::fd9b:7ab8:8607:4e48/64 scope site dynamic mngtmpaddr stable-privacy \       valid_lft 86299sec preferred_lft 14299sec
+16: wlan0    inet6 fe80::1936:d7ff:599a:d425/64 scope link stable-privacy \       valid_lft forever preferred_lft forever
+19: tun1    inet 10.77.0.2/32 scope global tun1\       valid_lft forever preferred_lft forever
+19: tun1    inet6 fe80::d7a2:d828:bd42:194/64 scope link stable-privacy \       valid_lft forever preferred_lft forever
+[08:27:06] --- regole di instradamento
+0:	from all lookup local 
+10000:	from all fwmark 0xc0000/0xd0000 lookup legacy_system 
+11000:	from all iif lo oif dummy0 uidrange 0-0 lookup dummy0 
+11000:	from all iif lo oif wlan0 uidrange 0-0 lookup wlan0 
+11000:	from all iif lo oif eth0 uidrange 0-0 lookup eth0 
+12000:	from all iif tun1 lookup local_network 
+13000:	from all fwmark 0x0/0x20000 iif lo uidrange 0-10208 lookup tun1 
+13000:	from all fwmark 0x0/0x20000 iif lo uidrange 10210-20208 lookup tun1 
+13000:	from all fwmark 0x0/0x20000 iif lo uidrange 20210-99999 lookup tun1 
+13000:	from all fwmark 0xc0066/0xcffff lookup tun1 
+15040:	from all fwmark 0x10064/0x1ffff iif lo uidrange 10134-10134 lookup wlan0 
+16000:	from all fwmark 0x10063/0x1ffff iif lo lookup local_network 
+16000:	from all fwmark 0x10064/0x1ffff iif lo lookup wlan0 
+16000:	from all fwmark 0x10065/0x1ffff iif lo lookup eth0 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 0-10208 lookup tun1 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 10210-20208 lookup tun1 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 20210-99999 lookup tun1 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 0-0 lookup tun1 
+17000:	from all iif lo oif dummy0 lookup dummy0 
+17000:	from all iif lo oif wlan0 lookup wlan0 
+17000:	from all iif lo oif eth0 lookup eth0 
+17000:	from all iif lo oif tun1 uidrange 0-10208 lookup tun1 
+17000:	from all iif lo oif tun1 uidrange 10210-20208 lookup tun1 
+17000:	from all iif lo oif tun1 uidrange 20210-99999 lookup tun1 
+18000:	from all fwmark 0x0/0x10000 lookup legacy_system 
+19000:	from all fwmark 0x0/0x10000 lookup legacy_network 
+20000:	from all fwmark 0x0/0x10000 lookup local_network 
+22040:	from all fwmark 0x64/0x1ffff iif lo uidrange 10134-10134 lookup wlan0 
+23000:	from all fwmark 0x64/0x1ffff iif lo lookup wlan0 
+23000:	from all fwmark 0x65/0x1ffff iif lo lookup eth0 
+25000:	from all fwmark 0x0/0x10000 iif lo uidrange 10134-10134 lookup wlan0_local 
+26000:	from all fwmark 0x0/0x10000 iif lo lookup wlan0_local 
+28000:	from all fwmark 0x66/0xffff lookup wlan0 
+29040:	from all fwmark 0x0/0xffff iif lo uidrange 10134-10134 lookup wlan0 
+31000:	from all fwmark 0x0/0xffff iif lo lookup wlan0 
+32000:	from all unreachable
+[08:27:06] --- rotte verso tun
+10.77.0.1 dev tun1 table tun1_local proto static scope link 
+10.77.0.2 dev tun1 table tun1_local proto static scope link 
+10.77.0.1 dev tun1 table tun1 proto static scope link 
+10.77.0.2 dev tun1 table tun1 proto static scope link 
+23.59.88.197 dev tun1 table tun1 proto static scope link 
+23.59.88.203 dev tun1 table tun1 proto static scope link 
+184.30.150.74 dev tun1 table tun1 proto static scope link 
+184.30.150.82 dev tun1 table tun1 proto static scope link 
+184.30.150.137 dev tun1 table tun1 proto static scope link 
+184.30.150.146 dev tun1 table tun1 proto static scope link 
+local 10.77.0.2 dev tun1 table local proto kernel scope host src 10.77.0.2 
+fe80::/64 dev tun1 table tun1 proto kernel metric 256 pref medium
+local fe80::d7a2:d828:bd42:194 dev tun1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev tun1 table local proto kernel metric 256 pref medium
+fe80::/64 dev tun1 table tun1 proto kernel metric 256 pref medium
+local fe80::d7a2:d828:bd42:194 dev tun1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev tun1 table local proto kernel metric 256 pref medium
+[08:27:06] --- reti (dumpsys connectivity)
+  NetworkAgentInfo{network{100}  handle{432902426637}  ni{WIFI CONNECTED extra: } created=2026-12-18T08:25:23.541Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 35706 firstValidated 38172 lastValidated 38172  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::1936:d7ff:599a:d425/64,10.0.2.16/24,fec0::fd9b:7ab8:8607:4e48/64,fec0::9ad6:bb29:248d:2560/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0
+      NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=9, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=18, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1073 RequestorUid: 1073 RequestorPkg: com.google.android.networkstack UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=19, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1073 RequestorPkg: com.google.android.networkstack.tethering UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=24, [ Transports: WIFI Capabilities: NOT_VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=28, [ Transports: CELLULAR|WIFI Capabilities: NOT_VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=36, [ Transports: WIFI Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=42, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=57, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=76, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Forbidden: LOCAL_NETWORK Uid: 10143 RequestorUid: 10143 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+  NetworkAgentInfo{network{101}  handle{437197393933}  ni{MOBILE[LTE] CONNECTED extra: fast.t-mobile.com} created=2026-12-18T08:25:33.227Z Score(Policies : EVER_EVALUATED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 45695 firstValidated 45974 lastValidated 45974  lp{{InterfaceName: eth0 LinkAddresses: [ 10.0.2.15/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ 0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&IA&XCAP&INTERNET&
+      NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=12, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=28, [ Transports: CELLULAR|WIFI Capabilities: NOT_VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=57, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons UnderlyingNetworks: Null] ]
+  NetworkAgentInfo{network{102}  handle{441492361229}  ni{VPN CONNECTED extra: VPN:com.example.sbarramento} created=2026-12-18T08:26:57.940Z Score(Policies : EVER_EVALUATED&IS_UNMETERED&IS_VPN&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 129705 firstValidated 129810 lastValidated 129810  lp{{InterfaceName: tun1 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ /10.77.0.1 ] Domains:  MTU: 1500 Routes: [ 10.77.0.1/32 -> 0.0.0.0 tun1 mtu 0,184.30.150.146/32 -> 0.0.0.0 tun1 mtu 0,184.30.150.137/32 -> 0.0.0.0 tun1 mtu 0,23.59.88.197/32 -> 0.0.0.0 tun1 mtu 0,23.59.88.203/32 -> 0.0.0.0 tun
+      NetworkRequest [ LISTEN id=35, [ Transports: VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+  uid/pid:1000/554 activeRequest: 1 callbackRequest: 1 [NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: false
+  uid/pid:1000/554 activeRequest: 2 callbackRequest: 2 [NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: false
+  uid/pid:1000/554 activeRequest: null callbackRequest: 9 [NetworkRequest [ LISTEN id=9, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true
+  uid/pid:1000/554 activeRequest: null callbackRequest: 10 [NetworkRequest [ LISTEN id=10, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true
+  uid/pid:1000/554 activeRequest: null callbackRequest: 12 [NetworkRequest [ LISTEN id=12, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true
+[08:27:06] --- nomi con il blocco attivo
+[08:27:07] [shell] planetwin365.it -> NO(ping: unknown host planetwin365.it) | www.planetwin365.it -> NO(ping: unknown host www.planetwin365.it) | github.com -> 20.64.190.225 | www.google.com -> 142.251.154.119
+[08:27:07] >>> OK | [shell] il sito bloccato non si risolve
+[08:27:07] >>> OK | [shell] i siti non bloccati si risolvono (github.com -> 20.64.190.225)
+[08:27:07] >>> OK | [shell] www.google.com si risolve (142.251.154.119)
+[08:27:07] TCP github.com:443 -> rc=0 in 0.0s
+[08:27:07] >>> OK | un sito non bloccato si apre (github.com:443, rc=0 in 0.0s)
+[08:27:07] indirizzo del sito trovato dall'app: 184.30.150.146
+[08:27:07] TCP 184.30.150.146:443 (subito dopo l'avvio del blocco) -> rc=1 in 0.0s
+[08:27:07] >>> OK | appena partito il blocco l'indirizzo del sito è rifiutato (rc=1 in 0.0s)
+[08:27:07] --- Chrome con il blocco appena partito (la pagina era già aperta)
+[08:27:19] foto: 03b_chrome_sito_bloccato
+[08:27:21] >>> OK | Chrome: il sito bloccato non si apre (www.planetwin365.it|This site can’t be reached|Check if there is a typo in|www.planetwin365.it|)
+[08:27:31] foto: 03c_chrome_altro_sito
+[08:27:33] >>> OK | Chrome: un sito non bloccato (example.com) si apre
+[08:27:37] --- schermata Impostazioni / diagnostica
+[08:27:42] foto: 04_diagnostica
+[08:27:44] === 2b. App in secondo piano per 45 secondi
+[08:28:29] in secondo piano: stackoverflow.com -> 198.252.206.1 | www.repubblica.it -> 3.169.173.32 | planetwin365.it -> NO(ping: unknown host planetwin365.it) | tunnel: 1
+[08:28:29] >>> OK | con l'app in secondo piano i siti non bloccati si risolvono
+[08:28:29] >>> OK | con l'app in secondo piano il sito bloccato resta bloccato
+[08:28:29] in secondo piano: TCP stackoverflow.com:443 -> rc=0 in 0.0s
+[08:28:29] >>> OK | con l'app in secondo piano un sito non bloccato si apre
+[08:28:29] --- passato il primo minuto e mezzo
+[08:28:49] TCP 184.30.150.146:443 (dopo il primo minuto e mezzo) -> rc=0 in 0.0s
+[08:28:49] >>> OK | dopo il primo minuto e mezzo gli indirizzi tornano liberi per gli altri siti che li usano
+[08:29:02] foto: 03d_chrome_sito_bloccato_dopo
+[08:29:04] >>> OK | Chrome: dopo il primo minuto e mezzo il sito resta bloccato (www.planetwin365.it|This site can’t be reached|Check if there is a typo in|www.planetwin365.it|)
+[08:29:07] === 3. DNS privato di Android impostato su un provider (controllo senza app: DOT_OK=1)
+[08:29:28] [dns.google] mozilla.org -> 35.190.14.201 | debian.org -> 151.101.66.132 | www.planetwin365.it -> 23.59.88.203 | tunnel: 1
+[08:29:28] >>> OK | con DNS privato dns.google i siti non bloccati si risolvono
+[08:29:28] [dns.google] TCP mozilla.org:443 -> rc=0 in 0.0s
+[08:29:28] >>> OK | con DNS privato dns.google un sito non bloccato si apre
+[08:29:28] [dns.google] TCP 23.59.88.203:443 (sito bloccato) -> rc=1 in 0.0s
+[08:29:28] >>> OK | con DNS privato dns.google il sito bloccato è rifiutato all'indirizzo (23.59.88.203, rc=1 in 0.0s)
+lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::1936:d7ff:599a:d425/64,10.0.2.16/24,fec0::fd9b:7ab8:8607:4e48/64,fec0::9ad6:bb29:248d:2560/64 ] DnsAddresses: [ /10.0.2.3 ] UsePrivateDns: true PrivateDnsServerName: dns.google ValidatedPrivateDnsAddresses: [8.8.4.4,8.8.8.8] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::
+lp{{InterfaceName: tun1 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ ] UsePrivateDns: true PrivateDnsServerName: dns.google Domains:  MTU: 1500 Routes: [ 184.30.150.146/32 -> 0.0.0.0 tun1 mtu 0,184.30.150.137/32 -> 0.0.0.0 tun1 mtu 0,23.59.88.197/32 -> 0.0.0.0 tun1 mtu 0,23.59.88.203/32 -> 0.0.0.0 tun1 mtu 0,184.30.150.82/32 -> 0.0.0.0 tun1 mtu 0,184.30.150.74/32 -> 0.0.0.0 tun1 mtu 0,10.77.0.2/32 -> 0.0.0.0 tun1 
+[08:29:33] foto: 04b_diagnostica_dns_privato
+[08:29:36] foto: 04c_avviso_dns_privato
+[08:29:58] [one.one.one.one] python.org -> 151.101.128.223 | kernel.org -> 172.105.4.254 | www.planetwin365.it -> 23.214.22.138 | tunnel: 1
+[08:29:58] >>> OK | con DNS privato one.one.one.one i siti non bloccati si risolvono
+[08:29:58] [one.one.one.one] TCP python.org:443 -> rc=0 in 0.0s
+[08:29:58] >>> OK | con DNS privato one.one.one.one un sito non bloccato si apre
+[08:29:58] [one.one.one.one] TCP 23.214.22.138:443 (sito bloccato) -> rc=1 in 0.0s
+[08:29:58] >>> OK | con DNS privato one.one.one.one il sito bloccato è rifiutato all'indirizzo (23.214.22.138, rc=1 in 0.0s)
+lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::1936:d7ff:599a:d425/64,10.0.2.16/24,fec0::fd9b:7ab8:8607:4e48/64,fec0::9ad6:bb29:248d:2560/64 ] DnsAddresses: [ /10.0.2.3 ] UsePrivateDns: true PrivateDnsServerName: one.one.one.one ValidatedPrivateDnsAddresses: [1.0.0.1,1.1.1.1] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu
+lp{{InterfaceName: tun0 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ ] UsePrivateDns: true PrivateDnsServerName: one.one.one.one Domains:  MTU: 1500 Routes: [ 184.30.150.146/32 -> 0.0.0.0 tun0 mtu 0,184.30.150.137/32 -> 0.0.0.0 tun0 mtu 0,23.59.88.197/32 -> 0.0.0.0 tun0 mtu 0,23.59.88.203/32 -> 0.0.0.0 tun0 mtu 0,184.30.150.82/32 -> 0.0.0.0 tun0 mtu 0,184.30.150.74/32 -> 0.0.0.0 tun0 mtu 0,23.214.22.138/32 -> 0.0.
+[08:30:13] [automatico] ubuntu.com -> 185.125.190.29 | planetwin365.it -> NO(ping: unknown host planetwin365.it)
+[08:30:13] >>> OK | tornando a DNS privato automatico i siti si risolvono
+[08:30:13] >>> OK | tornando a DNS privato automatico il sito bloccato non si risolve
+[08:30:13] === 4. Sveglia dal pulsante
+[08:30:16] foto: 05_sveglia_attiva
+[08:30:16] >>> OK | app ancora aperta dopo ATTIVA SVEGLIA
+[08:30:16] >>> OK | attiva sveglia: nessun errore registrato
+      whenElapsed=+10m20s103ms maxWhenElapsed=+25m20s103ms
+      operation=PendingIntent{7ad6289: PendingIntentRecord{7cee28e com.google.android.configupdater broadcastIntent}}
+    RTC_WAKEUP #9: Alarm{3f1eaaf type 0 origWhen 1797583512614 whenElapsed 1224348 com.example.sbarramento}
+      tag=*walarm*:com.example.sbarramento/.AllarmeReceiver
+      type=RTC_WAKEUP origWhen=2026-12-18 08:45:12.614 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+14m56s680ms app_standby=-3s320ms device_idle=-- battery_saver=--
+      whenElapsed=+14m56s680ms maxWhenElapsed=+14m56s680ms
+      Alarm clock:
+        triggerTime=2026-12-18 08:45:12.614
+        showIntent=PendingIntent{5dc6ebc: PendingIntentRecord{6b7bbd1 com.example.sbarramento startActivity (allowlist: 9fa3ab9:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+      operation=PendingIntent{a009e45: PendingIntentRecord{da999a com.example.sbarramento broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #10: Alarm{efc82cb type 3 origWhen 1825147 whenElapsed 1825147 android}
+      tag=*alarm*:com.android.server.action.NETWORK_STATS_POLL
+      type=ELAPSED origWhen=+24m57s479ms window=+22m30s0ms repeatInterval=1800000 count=0 flags=0x8
+      policyWhenElapsed: requester=+24m57s479ms app_standby=-4m54s897ms device_idle=-- battery_saver=--
+      whenElapsed=+24m57s479ms maxWhenElapsed=+47m27s479ms
+      operation=PendingIntent{55fbaa8: PendingIntentRecord{a91d9c1 android broadcastIntent}}
+--
+      whenElapsed=+1h54m32s331ms maxWhenElapsed=+2h54m32s331ms
+      listener=android.os.BinderProxy@b4b1dd8
+    RTC_WAKEUP #17: Alarm{f23b531 type 0 origWhen 1797589617684 whenElapsed 7329419 com.example.sbarramento}
+      tag=*walarm*:com.example.sbarramento/.AllarmeReceiver
+      type=RTC_WAKEUP origWhen=2026-12-18 10:26:57.684 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+1h56m41s751ms app_standby=-3m18s189ms device_idle=-- battery_saver=--
+      whenElapsed=+1h56m41s751ms maxWhenElapsed=+1h56m41s751ms
+      Alarm clock:
+        triggerTime=2026-12-18 10:26:57.684
+        showIntent=PendingIntent{84f4416: PendingIntentRecord{6b7bbd1 com.example.sbarramento startActivity (allowlist: 9fa3ab9:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+      operation=PendingIntent{f82e197: PendingIntentRecord{d403f84 com.example.sbarramento broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #18: Alarm{bcd736d type 3 origWhen 9311735 whenElapsed 9311735 com.google.android.gms}
+      tag=*alarm*:NetworkLocationSCollector
+      type=ELAPSED origWhen=+2h29m44s67ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+2h29m44s67ms app_standby=-27s266ms device_idle=-- battery_saver=-4m52s413ms
+      whenElapsed=+2h29m44s67ms maxWhenElapsed=+2h29m44s67ms
+      listener=android.os.BinderProxy@2f38ba2
+--
+  Temporary Quota Reserves:
+  
+  Next wake from idle: Alarm{3f1eaaf type 0 origWhen 1797583512614 whenElapsed 1224348 com.example.sbarramento}
+    tag=*walarm*:com.example.sbarramento/.AllarmeReceiver
+    type=RTC_WAKEUP origWhen=2026-12-18 08:45:12.614 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+    policyWhenElapsed: requester=+14m56s680ms app_standby=-3s320ms device_idle=-- battery_saver=--
+    whenElapsed=+14m56s680ms maxWhenElapsed=+14m56s680ms
+    Alarm clock:
+      triggerTime=2026-12-18 08:45:12.614
+      showIntent=PendingIntent{5dc6ebc: PendingIntentRecord{6b7bbd1 com.example.sbarramento startActivity (allowlist: 9fa3ab9:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+    operation=PendingIntent{a009e45: PendingIntentRecord{da999a com.example.sbarramento broadcastIntent}}
+    idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+  
+  Past-due non-wakeup alarms: (none)
+    Number of delayed alarms: 0, total delay time: 0
+    Max delay time: 0, max non-interactive time: 0
+  
+  Broadcast ref count: 0
+[08:30:16] >>> OK | allarmi programmati presso Android (righe: 12)
+[08:30:19] === 5. Annullamento del blocco
+[08:30:21] foto: 06_conferma_annulla
+[08:30:23] tocco 'Annulla blocco' in 744 1380
+[08:30:32] foto: 07_blocco_annullato
+[08:30:32] >>> OK | annullato il blocco, il tunnel VPN si chiude
+[08:30:32] >>> OK | dopo l'annullamento il sito torna raggiungibile (184.30.150.74)
+[08:30:33] === 6. Riavvio del telefono con blocco e sveglia attivi
+[08:30:33] preferenze scritte: <?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>    <string name="moduli_v3">[{"id":1,"nomeSito":"Planetwin365","nota":"Nota di prova","domini":["planetwin365.it"],"app":[],"durataMinuti":8,"bloccoAttivo":true,"fineBloccoMs":1797583112000,"sveglia
+[08:30:44] foto: 08_prima_del_riavvio
+[08:30:44] >>> OK | aprendo l'app con un blocco in corso il filtro si accende
+[08:30:44] >>> OK | apertura con blocco in corso: nessun errore registrato
+[08:30:44] riavvio...
+[08:31:11] telefono riavviato; attendo che Android consegni all'app l'avviso di avvio (fino a 150 s)
+[08:31:26] attesa terminata dopo 20 s
+[08:31:39] foto: 09_dopo_riavvio
+      listener=android.os.BinderProxy@427647f
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #9: Alarm{a2fb003 type 0 origWhen 1797582740795 whenElapsed 94513 com.example.sbarramento}
+      tag=*walarm*:com.example.sbarramento/.AllarmeReceiver
+      type=RTC_WAKEUP origWhen=2026-12-18 08:32:20.795 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+42s648ms app_standby=-17s261ms device_idle=-- battery_saver=--
+      whenElapsed=+42s648ms maxWhenElapsed=+42s648ms
+      Alarm clock:
+        triggerTime=2026-12-18 08:32:20.795
+        showIntent=PendingIntent{3410b80: PendingIntentRecord{e5f864 com.example.sbarramento startActivity (allowlist: e21c326:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+      operation=PendingIntent{93315b9: PendingIntentRecord{174cdfe com.example.sbarramento broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #10: Alarm{5f3495f type 3 origWhen 300000 whenElapsed 300000 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.platformconfigurator.POST_BOOT
+      type=ELAPSED origWhen=+4m8s135ms window=+3m17s377ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+4m8s135ms app_standby=-1s48ms device_idle=-- battery_saver=-15s35ms
+      whenElapsed=+4m8s135ms maxWhenElapsed=+7m25s512ms
+      operation=PendingIntent{76b5fac: PendingIntentRecord{ae65475 com.google.android.gms/com.google.android.gms.platformconfigurator startService}}
+    RTC_WAKEUP #11: Alarm{94bcc0a type 0 origWhen 1797583112000 whenElapsed 465718 com.example.sbarramento}
+      tag=*walarm*:com.example.sbarramento/.AllarmeReceiver
+      type=RTC_WAKEUP origWhen=2026-12-18 08:38:32.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+6m53s853ms app_standby=-17s261ms device_idle=-- battery_saver=--
+      whenElapsed=+6m53s853ms maxWhenElapsed=+6m53s853ms
+      Alarm clock:
+        triggerTime=2026-12-18 08:38:32.000
+        showIntent=PendingIntent{72d1c7b: PendingIntentRecord{e5f864 com.example.sbarramento startActivity (allowlist: e21c326:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+      operation=PendingIntent{f04ca98: PendingIntentRecord{454c2f1 com.example.sbarramento broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #12: Alarm{5020a9f type 2 origWhen 611365 whenElapsed 611365 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms.gcm.HEARTBEAT_ALARM
+      type=ELAPSED_WAKEUP origWhen=+9m19s500ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x21
+      policyWhenElapsed: requester=+9m19s500ms app_standby=-499ms device_idle=-- battery_saver=-499ms
+      whenElapsed=+9m19s500ms maxWhenElapsed=+9m19s500ms
+      operation=PendingIntent{71527ec: PendingIntentRecord{8304138 com.google.android.gms/com.google.android.gms.gcm broadcastIntent}}
+--
+  Temporary Quota Reserves:
+  
+  Next wake from idle: Alarm{a2fb003 type 0 origWhen 1797582740795 whenElapsed 94513 com.example.sbarramento}
+    tag=*walarm*:com.example.sbarramento/.AllarmeReceiver
+    type=RTC_WAKEUP origWhen=2026-12-18 08:32:20.795 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+    policyWhenElapsed: requester=+42s648ms app_standby=-17s261ms device_idle=-- battery_saver=--
+    whenElapsed=+42s648ms maxWhenElapsed=+42s648ms
+    Alarm clock:
+      triggerTime=2026-12-18 08:32:20.795
+      showIntent=PendingIntent{3410b80: PendingIntentRecord{e5f864 com.example.sbarramento startActivity (allowlist: e21c326:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+    operation=PendingIntent{93315b9: PendingIntentRecord{174cdfe com.example.sbarramento broadcastIntent}}
+    idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+  
+  Past-due non-wakeup alarms: (none)
+    Number of delayed alarms: 0, total delay time: 0
+    Max delay time: 0, max non-interactive time: 0
+  
+  Broadcast ref count: 0
+[08:31:39] >>> OK | dopo il riavvio gli allarmi sono riprogrammati (righe: 12)
+[08:31:39] processo dell'app attivo dopo il riavvio
+[08:31:39] >>> OK | dopo il riavvio il filtro riparte da solo
+[08:31:39] dopo il riavvio: planetwin365.it -> NO(ping: unknown host planetwin365.it) | github.com -> 20.64.190.225
+[08:31:39] >>> OK | dopo il riavvio il sito bloccato non si risolve
+[08:31:39] >>> OK | dopo il riavvio i siti non bloccati si risolvono
+[08:31:39] --- interfacce
+15: eth0    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0\       valid_lft forever preferred_lft forever
+15: eth0    inet6 fec0::5054:ff:fe12:3456/64 scope site dynamic mngtmpaddr \       valid_lft 86366sec preferred_lft 14366sec
+15: eth0    inet6 fe80::5054:ff:fe12:3456/64 scope link \       valid_lft forever preferred_lft forever
+16: wlan0    inet 10.0.2.16/24 brd 10.0.2.255 scope global wlan0\       valid_lft forever preferred_lft forever
+16: wlan0    inet6 fec0::85f7:1c93:87b2:eafd/64 scope site temporary dynamic \       valid_lft 86374sec preferred_lft 14374sec
+16: wlan0    inet6 fec0::fd9b:7ab8:8607:4e48/64 scope site dynamic mngtmpaddr stable-privacy \       valid_lft 86374sec preferred_lft 14374sec
+16: wlan0    inet6 fe80::1936:d7ff:599a:d425/64 scope link stable-privacy \       valid_lft forever preferred_lft forever
+19: tun1    inet 10.77.0.2/32 scope global tun1\       valid_lft forever preferred_lft forever
+19: tun1    inet6 fe80::5c28:2076:6ece:827f/64 scope link stable-privacy \       valid_lft forever preferred_lft forever
+[08:31:39] --- regole di instradamento
+0:	from all lookup local 
+10000:	from all fwmark 0xc0000/0xd0000 lookup legacy_system 
+11000:	from all iif lo oif dummy0 uidrange 0-0 lookup dummy0 
+11000:	from all iif lo oif eth0 uidrange 0-0 lookup eth0 
+11000:	from all iif lo oif wlan0 uidrange 0-0 lookup wlan0 
+12000:	from all iif tun1 lookup local_network 
+13000:	from all fwmark 0x0/0x20000 iif lo uidrange 0-10208 lookup tun1 
+13000:	from all fwmark 0x0/0x20000 iif lo uidrange 10210-20208 lookup tun1 
+13000:	from all fwmark 0x0/0x20000 iif lo uidrange 20210-99999 lookup tun1 
+13000:	from all fwmark 0xc0066/0xcffff lookup tun1 
+15040:	from all fwmark 0x10065/0x1ffff iif lo uidrange 10134-10134 lookup wlan0 
+16000:	from all fwmark 0x10063/0x1ffff iif lo lookup local_network 
+16000:	from all fwmark 0x10064/0x1ffff iif lo lookup eth0 
+16000:	from all fwmark 0x10065/0x1ffff iif lo lookup wlan0 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 0-10208 lookup tun1 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 10210-20208 lookup tun1 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 20210-99999 lookup tun1 
+16000:	from all fwmark 0x10066/0x1ffff iif lo uidrange 0-0 lookup tun1 
+17000:	from all iif lo oif dummy0 lookup dummy0 
+17000:	from all iif lo oif eth0 lookup eth0 
+17000:	from all iif lo oif wlan0 lookup wlan0 
+17000:	from all iif lo oif tun1 uidrange 0-10208 lookup tun1 
+17000:	from all iif lo oif tun1 uidrange 10210-20208 lookup tun1 
+17000:	from all iif lo oif tun1 uidrange 20210-99999 lookup tun1 
+18000:	from all fwmark 0x0/0x10000 lookup legacy_system 
+19000:	from all fwmark 0x0/0x10000 lookup legacy_network 
+20000:	from all fwmark 0x0/0x10000 lookup local_network 
+22040:	from all fwmark 0x65/0x1ffff iif lo uidrange 10134-10134 lookup wlan0 
+23000:	from all fwmark 0x64/0x1ffff iif lo lookup eth0 
+23000:	from all fwmark 0x65/0x1ffff iif lo lookup wlan0 
+25000:	from all fwmark 0x0/0x10000 iif lo uidrange 10134-10134 lookup wlan0_local 
+26000:	from all fwmark 0x0/0x10000 iif lo lookup wlan0_local 
+28000:	from all fwmark 0x66/0xffff lookup wlan0 
+29040:	from all fwmark 0x0/0xffff iif lo uidrange 10134-10134 lookup wlan0 
+31000:	from all fwmark 0x0/0xffff iif lo lookup wlan0 
+32000:	from all unreachable
+[08:31:39] --- rotte verso tun
+10.77.0.1 dev tun1 table tun1_local proto static scope link 
+10.77.0.2 dev tun1 table tun1_local proto static scope link 
+10.77.0.1 dev tun1 table tun1 proto static scope link 
+10.77.0.2 dev tun1 table tun1 proto static scope link 
+184.30.150.74 dev tun1 table tun1 proto static scope link 
+184.30.150.82 dev tun1 table tun1 proto static scope link 
+local 10.77.0.2 dev tun1 table local proto kernel scope host src 10.77.0.2 
+fe80::/64 dev tun1 table tun1 proto kernel metric 256 pref medium
+local fe80::5c28:2076:6ece:827f dev tun1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev tun1 table local proto kernel metric 256 pref medium
+fe80::/64 dev tun1 table tun1 proto kernel metric 256 pref medium
+local fe80::5c28:2076:6ece:827f dev tun1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev tun1 table local proto kernel metric 256 pref medium
+[08:31:39] --- reti (dumpsys connectivity)
+  NetworkAgentInfo{network{100}  handle{432902426637}  ni{MOBILE[HSPA] CONNECTED extra: fast.t-mobile.com} created=2026-12-18T08:31:02.671Z Score(Policies : EVER_EVALUATED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 16418 firstValidated 16502 lastValidated 16502  lp{{InterfaceName: eth0 LinkAddresses: [ 10.0.2.15/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ 0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&IA&XCAP&INTERNET
+      NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=9, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=14, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=50, [ Transports: CELLULAR|WIFI Capabilities: NOT_VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=76, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=99, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Forbidden: LOCAL_NETWORK Uid: 10144 RequestorUid: 10144 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]
+  NetworkAgentInfo{network{101}  handle{437197393933}  ni{WIFI CONNECTED extra: } created=2026-12-18T08:31:10.459Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 25178 firstValidated 26129 lastValidated 26129  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::1936:d7ff:599a:d425/64,10.0.2.16/24,fec0::fd9b:7ab8:8607:4e48/64,fec0::85f7:1c93:87b2:eafd/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0
+      NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=9, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=11, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=30, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1073 RequestorUid: 1073 RequestorPkg: com.google.android.networkstack UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1073 RequestorPkg: com.google.android.networkstack.tethering UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=35, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=36, [ Transports: WIFI Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=42, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=44, [ Transports: WIFI Capabilities: NOT_VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=50, [ Transports: CELLULAR|WIFI Capabilities: NOT_VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=76, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=86, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Forbidden: LOCAL_NETWORK Uid: 10143 RequestorUid: 10143 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+  NetworkAgentInfo{network{102}  handle{441492361229}  ni{VPN CONNECTED extra: VPN:com.example.sbarramento} created=2026-12-18T08:31:21.096Z Score(Policies : EVER_EVALUATED&IS_UNMETERED&IS_VPN&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 34861 firstValidated 35277 lastValidated 35277  lp{{InterfaceName: tun1 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ /10.77.0.1 ] Domains:  MTU: 1500 Routes: [ 10.77.0.1/32 -> 0.0.0.0 tun1 mtu 0,184.30.150.74/32 -> 0.0.0.0 tun1 mtu 0,184.30.150.82/32 -> 0.0.0.0 tun1 mtu 0,10.77.0.2/32 -> 0.0.0.0 tun1 mtu 0 ]}}  nc{[ Transports: WIFI|VPN Capabil
+      NetworkRequest [ LISTEN id=55, [ Transports: VPN RequestorUid: 10181 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+  uid/pid:1000/548 activeRequest: 1 callbackRequest: 1 [NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: false
+  uid/pid:1000/548 activeRequest: 2 callbackRequest: 2 [NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: false
+  uid/pid:1000/548 activeRequest: null callbackRequest: 9 [NetworkRequest [ LISTEN id=9, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true
+[08:31:39] attendo la sveglia (intervallo 1 minuto)...
+android.text=String (Blocco dei siti in corso)
+android.text=String (Nota di prova)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+android.title=String (Sbarramento)
+android.title=String (Serial console enabled)
+android.title=String (Sveglia · Planetwin365)
+[08:32:24] >>> OK | la sveglia suona dopo il riavvio (notifica con la nota)
+[08:32:24] >>> OK | la notifica della sveglia riporta la nota
+[08:32:25] foto: 10_sveglia
+[08:32:25] attendo la fine del blocco...
+android.text=String (Nota di prova)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+android.text=String (Planetwin365 è di nuovo accessibile)
+android.title=String (Blocco terminato)
+android.title=String (Serial console enabled)
+android.title=String (Sveglia · Planetwin365)
+[08:39:06] >>> OK | a fine blocco arriva la notifica 'Blocco terminato'
+[08:39:06] >>> OK | a fine blocco il tunnel VPN si chiude
+[08:39:06] >>> OK | a fine blocco il sito torna raggiungibile (23.212.62.207)
+[08:39:07] foto: 11_fine_blocco
+[08:39:07] >>> OK | riavvio, sveglia e fine blocco: nessun errore registrato
+[08:39:08] === 7. Blocco di un'app
+[08:39:08] app da bloccare nella prova: com.google.android.deskclock
+[08:39:08] preferenze scritte: <?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>    <string name="moduli_v3">[{"id":1,"nomeSito":"App di prova","nota":"","domini":[],"app":["com.google.android.deskclock"],"durataMinuti":15,"bloccoAttivo":true,"fineBloccoMs":1797584046000,"svegli
+[08:39:16] foto: 12_blocco_app_avviato
+[08:39:25] foto: 13_app_bloccata
+      topResumedActivity=ActivityRecord{9ce3435 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t15}
+  mFocusedApp=ActivityRecord{9ce3435 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t15}
+[08:39:27] >>> OK | aprendo un'app bloccata compare l'avviso 'App bloccata'
+[08:39:28] >>> OK | l'app bloccata viene chiusa e si torna alla Home
+[08:39:30] tocco 'Ho capito' in 540 1376
+[08:39:33] foto: 14_dopo_ho_capito
+[08:39:35] >>> OK | 'Ho capito' toglie l'avviso
+[08:39:44] >>> OK | riaprendo l'app bloccata l'avviso ricompare
+[08:39:44] foto: 15_app_bloccata_di_nuovo
+[08:39:44] >>> OK | blocco app: nessun errore registrato
+[08:39:44] === Fine
