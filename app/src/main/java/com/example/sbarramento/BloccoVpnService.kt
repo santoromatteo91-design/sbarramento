@@ -64,9 +64,11 @@ object StatoVpn {
  * VPN locale che non porta fuori nessun dato. Blocca i siti in due modi:
  *
  * 1. Nomi: fa da "elenco telefonico" (DNS) per il telefono. Per i siti bloccati risponde
- *    "non esiste"; tutte le altre richieste le passa al DNS vero.
+ *    "non esiste"; tutte le altre richieste le passa al DNS vero. È il blocco principale.
  * 2. Indirizzi: instrada verso se stessa gli indirizzi IP dei siti bloccati e rifiuta subito
- *    quelle connessioni. Vale anche quando il browser o Android usano un DNS cifrato.
+ *    quelle connessioni. Gli indirizzi però sono spesso condivisi con altri siti e cambiano di
+ *    continuo, quindi si usa solo: nel primo minuto e mezzo di un blocco (chiude le pagine già
+ *    aperte), se l'utente lo chiede nelle impostazioni, o quando il punto 1 non è possibile.
  *
  * Tutto il resto del traffico non passa dalla VPN.
  *
@@ -88,6 +90,8 @@ class BloccoVpnService : VpnService() {
     // Usati solo dal thread "lavori".
     private val indirizziNoti = HashMap<String, MutableSet<InetAddress>>()
     private var ultimaRicercaMs = 0L
+    private var prossimaRicercaMs = 0L
+    private var dnsPrivatoVisto: String? = null
     private var chiaveTunnel = ""
 
     private val controllo = object : Runnable {
@@ -200,27 +204,52 @@ class BloccoVpnService : VpnService() {
             if (tunnel == null) return   // permesso VPN mancante: inutile proseguire
         }
 
+        // Gli indirizzi dei siti cambiano spesso (reti di distribuzione): si cercano di nuovo a intervalli,
+        // quando cambia la rete o il DNS, e si sommano a quelli già trovati.
         val ora = SystemClock.elapsedRealtime()
-        val nessuno = indirizziNoti.values.all { it.isEmpty() }
-        val attesa = if (nessuno) RICERCA_BREVE_MS else RINFRESCO_MS
-        if (nuovaRicerca || indirizziNoti.keys != domini || ora - ultimaRicercaMs > attesa) {
+        val dnsPrivato = dnsPrivatoFisso()
+        val richiesta = nuovaRicerca && ora - ultimaRicercaMs > 10_000L
+        if (richiesta || indirizziNoti.keys != domini || dnsPrivato != dnsPrivatoVisto || ora >= prossimaRicercaMs) {
+            dnsPrivatoVisto = dnsPrivato
             indirizziNoti.keys.retainAll(domini)
+            var mancanti = false
             for (d in domini) {
                 val noti = indirizziNoti.getOrPut(d) { LinkedHashSet() }
+                var trovati = 0
                 for (nome in listOf(d, "www.$d", "m.$d")) {
                     try {
                         // La nostra app è esclusa dalla VPN: questa ricerca usa il DNS vero.
-                        noti.addAll(InetAddress.getAllByName(nome))
+                        val ip = InetAddress.getAllByName(nome)
+                        noti.addAll(ip)
+                        trovati += ip.size
                     } catch (e: Exception) {
                     }
                 }
+                if (trovati == 0) mancanti = true
             }
             ultimaRicercaMs = SystemClock.elapsedRealtime()
+            prossimaRicercaMs = ultimaRicercaMs + when {
+                mancanti -> RICERCA_BREVE_MS
+                dnsPrivato != null -> RICERCA_MEDIA_MS
+                else -> RINFRESCO_MS
+            }
             Registro.i("vpn: indirizzi dei siti bloccati: " +
                 indirizziNoti.map { (d, ip) -> "$d=${ip.map { it.hostAddress }}" })
         }
         if (!attivo) return
         costruisci()
+    }
+
+    /**
+     * Vero nel primo minuto e mezzo di un blocco. In quel tempo si bloccano anche gli indirizzi dei siti:
+     * serve a chiudere le pagine già aperte, che il browser ricorderebbe ancora per qualche decina di secondi.
+     */
+    private fun bloccoAppenaPartito(): Boolean {
+        val adesso = System.currentTimeMillis()
+        return Storage.carica(this).any {
+            val trascorso = adesso - (it.fineBloccoMs - it.durataMinuti * 60_000L)
+            it.bloccoInCorso(adesso) && it.domini.isNotEmpty() && trascorso >= 0L && trascorso < SPINTA_MS
+        }
     }
 
     private fun bloccabile(ip: InetAddress): Boolean =
@@ -229,10 +258,18 @@ class BloccoVpnService : VpnService() {
 
     /** Crea il tunnel, o lo ricrea se nel frattempo è cambiato qualcosa. Altrimenti non fa nulla. */
     private fun costruisci() {
-        val tutti = indirizziNoti.values.flatten().distinct().filter { bloccabile(it) }
+        val dnsPrivato = dnsPrivatoFisso()
+        val filtraNomi = dnsPrivato == null
+        // Gli indirizzi si bloccano: all'inizio di ogni blocco, se l'utente lo ha chiesto nelle impostazioni,
+        // e sempre quando i nomi non si possono filtrare (è l'unico blocco possibile).
+        val conIndirizzi = !filtraNomi || Impostazioni.bloccaIndirizzi(this) || bloccoAppenaPartito()
+        val tutti = if (conIndirizzi) {
+            indirizziNoti.values.flatten().distinct().filter { bloccabile(it) }
+        } else {
+            emptyList()
+        }
         val v4 = tutti.filterIsInstance<Inet4Address>().take(MAX_INDIRIZZI)
         val v6 = tutti.filterIsInstance<Inet6Address>().take(MAX_INDIRIZZI)
-        val dnsPrivato = dnsPrivatoFisso()
         val chiave = (dnsPrivato ?: "-") + "|" + (v4 + v6).mapNotNull { it.hostAddress }.sorted().joinToString(",")
         if (tunnel != null && chiave == chiaveTunnel) return
 
@@ -269,7 +306,6 @@ class BloccoVpnService : VpnService() {
             // La VPN non deve far sembrare "a consumo" una rete Wi-Fi.
             builder.setMetered(false)
         }
-        val filtraNomi = dnsPrivato == null
         if (filtraNomi) {
             builder.addDnsServer(IP_DNS)
             builder.addRoute(IP_DNS, 32)
@@ -456,7 +492,7 @@ class BloccoVpnService : VpnService() {
     private fun dominiBloccati(): Set<String> {
         val adesso = System.currentTimeMillis()
         if (adesso - cacheAggiornataMs > 1000L) {
-            cacheDomini = dominiUtente()
+            cacheDomini = dominiUtente() + CANARINO_FIREFOX
             cacheAggiornataMs = adesso
         }
         return cacheDomini
@@ -583,7 +619,12 @@ class BloccoVpnService : VpnService() {
         private const val IP6_VPN = "fd77::2"
         private const val MAX_INDIRIZZI = 96
         private const val RINFRESCO_MS = 3 * 60 * 1000L
+        private const val RICERCA_MEDIA_MS = 45 * 1000L
         private const val RICERCA_BREVE_MS = 15 * 1000L
+        private const val SPINTA_MS = 90 * 1000L
+
+        // Se questo nome "non esiste", Firefox non attiva da solo il suo DNS cifrato, che salterebbe il filtro.
+        private const val CANARINO_FIREFOX = "use-application-dns.net"
 
         private const val RIUSCITO = 1
         private const val FALLITO = 0

@@ -103,10 +103,25 @@ object Storage {
 object Impostazioni {
     private const val PREFS = "sbarramento_impostazioni"
     private const val CONSENTI_ANNULLA = "consenti_annulla"
+    private const val BLOCCA_INDIRIZZI = "blocca_indirizzi"
 
     /** Se è spenta, un blocco avviato non si può più fermare dall'app prima della fine. */
     fun consentiAnnulla(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(CONSENTI_ANNULLA, true)
+
+    /**
+     * Se è accesa, per tutta la durata del blocco vengono bloccati anche gli indirizzi dei siti:
+     * regge anche se il browser usa un DNS cifrato, ma ferma altri siti ospitati sugli stessi indirizzi.
+     */
+    fun bloccaIndirizzi(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(BLOCCA_INDIRIZZI, false)
+
+    fun impostaBloccaIndirizzi(context: Context, valore: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(BLOCCA_INDIRIZZI, valore)
+            .apply()
+    }
 
     fun impostaConsentiAnnulla(context: Context, valore: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

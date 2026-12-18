@@ -83,6 +83,17 @@ object Blocchi {
         )
     }
 
+    /** Apre le impostazioni di rete di Android (da lì si arriva al "DNS privato"). */
+    fun apriImpostazioniRete(context: Context) {
+        for (azione in listOf(Settings.ACTION_WIRELESS_SETTINGS, Settings.ACTION_SETTINGS)) {
+            try {
+                context.startActivity(Intent(azione).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return
+            } catch (e: Exception) {
+            }
+        }
+    }
+
     fun apriImpostazioniSovrapposizione(context: Context) {
         context.startActivity(
             Intent(

@@ -115,6 +115,7 @@ fun SbarramentoApp() {
     var mostraPermessiApp by remember { mutableStateOf(false) }
     var filtroMancante by remember { mutableStateOf(false) }
     var erroreFiltro by remember { mutableStateOf<String?>(null) }
+    var dnsPrivato by remember { mutableStateOf<String?>(null) }
 
     fun salvaTutto(nuovi: List<ModuloSito>) {
         moduli = nuovi
@@ -262,6 +263,7 @@ fun SbarramentoApp() {
                 giriSenzaFiltro = 0
                 filtroMancante = false
             }
+            dnsPrivato = if (serveFiltro && StatoVpn.attiva) StatoVpn.dnsPrivato else null
         }
     }
 
@@ -323,6 +325,30 @@ fun SbarramentoApp() {
                         Impostazioni.impostaConsentiAnnulla(context, valore)
                     }
                 )
+            }
+            val provider = dnsPrivato
+            if (!filtroMancante && provider != null) {
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(12.dp)
+                        .background(Colori.Ambra, RoundedCornerShape(14.dp))
+                        .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Blocco dei siti debole", color = Colori.Sfondo, fontSize = 15.sp)
+                        Text(
+                            "In Android è attivo il DNS privato \"$provider\". Mettilo su Automatico: " +
+                                "Impostazioni, Connessioni, Altre impostazioni di rete, DNS privato.",
+                            color = Colori.Sfondo,
+                            fontSize = 12.sp
+                        )
+                    }
+                    TextButton(onClick = { Blocchi.apriImpostazioniRete(context) }) {
+                        Text("APRI", color = Colori.Sfondo)
+                    }
+                }
             }
             if (filtroMancante) {
                 Row(

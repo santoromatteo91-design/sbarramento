@@ -88,6 +88,24 @@ tocca() {
   adb shell input tap $xy
 }
 
+# pagina_contiene TESTO... -> vero se sullo schermo compare almeno uno dei testi
+pagina_contiene() {
+  local t i
+  for i in 1 2 3; do
+    if dump; then
+      for t in "$@"; do
+        [ "$(coord "$t" conta 2>/dev/null || echo 0)" -ge 1 ] 2>/dev/null && return 0
+      done
+    fi
+    sleep 2
+  done
+  return 1
+}
+apri_chrome() { adb shell am start -a android.intent.action.VIEW -d "$1" com.android.chrome > /dev/null 2>&1; }
+testi_schermo() { python3 "$DIR/trova.py" "$OUT/ui.xml" x elenco 2>/dev/null | sed 's/^\[[^ ]* *//' | head -${1:-8} | tr '\n' '|' | cut -c1-300; }
+# primo indirizzo che l'app dice di aver trovato per i siti bloccati
+ip_app() { adb logcat -d -s Sbarramento:I 2>/dev/null | grep "indirizzi dei siti bloccati" | tail -1 | grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" | head -1; }
+
 app_viva() { ash "pidof $PKG"; }
 errore_app() { ash "run-as $PKG cat files/ultimo_errore.txt" | grep -v "No such file" | head -30; }
 controlla_errore() {
@@ -169,6 +187,19 @@ ash "settings put global private_dns_mode opportunistic"
 sleep 10
 log "sottodomini: m -> $(risolvi $U m.planetwin365.it) | mobile -> $(risolvi $U mobile.planetwin365.it) | www.lottomatica.it -> $(risolvi $U www.lottomatica.it) | www.sisal.it -> $(risolvi $U www.sisal.it) | www.betflag.it -> $(risolvi $U www.betflag.it)"
 
+log "--- Chrome prima del blocco"
+ash 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+ash "am set-debug-app --persistent com.android.chrome" > /dev/null
+ash "pm grant com.android.chrome android.permission.POST_NOTIFICATIONS" > /dev/null
+apri_chrome "https://www.planetwin365.it/"
+sleep 20
+foto 00_chrome_prima_del_blocco
+if pagina_contiene "ERR_" "be reached"; then
+  esito INFO "Chrome: senza blocco il sito non si apre già da questo emulatore ($(testi_schermo))"
+else
+  dump; esito OK "Chrome: senza blocco la pagina del sito si carica ($(testi_schermo 5))"
+fi
+
 # =====================================================================
 log "=== 2. Avvio dell'app e blocco dal pulsante"
 adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
@@ -209,10 +240,34 @@ for chi in $U; do
 done
 r=$(tcp $U github.com 443); log "TCP github.com:443 -> $r"
 case "$r" in rc=0*) esito OK "un sito non bloccato si apre (github.com:443, $r)" ;; *) esito FAIL "un sito non bloccato NON si apre (github.com:443, $r)" ;; esac
-case "$IP_PW" in NO*) ;; *)
-  r=$(tcp $U $IP_PW 443); log "TCP $IP_PW:443 (indirizzo di planetwin) -> $r"
-  case "$r" in rc=0*) esito FAIL "l'indirizzo del sito bloccato è ancora raggiungibile ($r)" ;; *) esito OK "l'indirizzo del sito bloccato è rifiutato ($r)" ;; esac ;;
-esac
+IP_APP=$(ip_app)
+log "indirizzo del sito trovato dall'app: ${IP_APP:-nessuno}"
+if [ -n "$IP_APP" ]; then
+  r=$(tcp $U $IP_APP 443); log "TCP $IP_APP:443 (subito dopo l'avvio del blocco) -> $r"
+  case "$r" in rc=0*) esito FAIL "appena partito il blocco l'indirizzo del sito è ancora raggiungibile ($r)" ;; *) esito OK "appena partito il blocco l'indirizzo del sito è rifiutato ($r)" ;; esac
+else
+  esito FAIL "l'app non ha trovato nessun indirizzo per il sito bloccato"
+fi
+
+log "--- Chrome con il blocco appena partito (la pagina era già aperta)"
+apri_chrome "https://www.planetwin365.it/"
+sleep 12
+foto 03b_chrome_sito_bloccato
+if pagina_contiene "ERR_" "be reached"; then
+  esito OK "Chrome: il sito bloccato non si apre ($(testi_schermo 4))"
+else
+  dump; esito FAIL "Chrome: il sito bloccato si apre ancora ($(testi_schermo 5))"
+fi
+apri_chrome "https://example.com/"
+sleep 10
+foto 03c_chrome_altro_sito
+if pagina_contiene "Example Domain"; then
+  esito OK "Chrome: un sito non bloccato (example.com) si apre"
+else
+  dump; esito FAIL "Chrome: un sito non bloccato NON si apre ($(testi_schermo 5))"
+fi
+adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+sleep 3
 
 log "--- schermata Impostazioni / diagnostica"
 adb shell input tap $XY_IMP; sleep 2
@@ -231,6 +286,20 @@ case "$a$b" in NO*NO*) esito FAIL "con l'app in secondo piano i siti non bloccat
 case "$c" in NO*) esito OK "con l'app in secondo piano il sito bloccato resta bloccato" ;; *) esito FAIL "con l'app in secondo piano il sito bloccato si risolve ($c)" ;; esac
 r=$(tcp $U stackoverflow.com 443); log "in secondo piano: TCP stackoverflow.com:443 -> $r"
 case "$r" in rc=0*) esito OK "con l'app in secondo piano un sito non bloccato si apre" ;; *) esito FAIL "con l'app in secondo piano un sito non bloccato NON si apre ($r)" ;; esac
+log "--- passato il primo minuto e mezzo"
+sleep 20
+if [ -n "$IP_APP" ]; then
+  r=$(tcp $U $IP_APP 443); log "TCP $IP_APP:443 (dopo il primo minuto e mezzo) -> $r"
+  case "$r" in rc=0*) esito OK "dopo il primo minuto e mezzo gli indirizzi tornano liberi per gli altri siti che li usano" ;; *) esito INFO "dopo il primo minuto e mezzo l'indirizzo è ancora rifiutato ($r)" ;; esac
+fi
+apri_chrome "https://www.planetwin365.it/?dopo"
+sleep 12
+foto 03d_chrome_sito_bloccato_dopo
+if pagina_contiene "ERR_" "be reached"; then
+  esito OK "Chrome: dopo il primo minuto e mezzo il sito resta bloccato ($(testi_schermo 4))"
+else
+  dump; esito FAIL "Chrome: dopo il primo minuto e mezzo il sito si apre ($(testi_schermo 5))"
+fi
 adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
 sleep 3
 
@@ -246,7 +315,7 @@ prova_dns_privato() { # provider nome1 nome2
   case "$r" in rc=0*) esito OK "con DNS privato $1 un sito non bloccato si apre" ;; *) esito FAIL "con DNS privato $1 un sito non bloccato NON si apre ($r)" ;; esac
   case "$c" in NO*) esito OK "con DNS privato $1 il sito bloccato non si risolve" ;; *)
     r=$(tcp $U $c 443); log "[$1] TCP $c:443 (sito bloccato) -> $r"
-    case "$r" in rc=0*) esito FAIL "con DNS privato $1 il sito bloccato resta raggiungibile ($c)" ;; *) esito OK "con DNS privato $1 il sito bloccato è rifiutato all'indirizzo ($c, $r)" ;; esac ;;
+    case "$r" in rc=0*) esito INFO "limite noto: con DNS privato $1 il sito bloccato resta raggiungibile a un indirizzo non ancora visto ($c)" ;; *) esito OK "con DNS privato $1 il sito bloccato è rifiutato all'indirizzo ($c, $r)" ;; esac ;;
   esac
   ash "dumpsys connectivity" | grep -E "ni\{(WIFI|VPN)" | sed 's/.*lp{{/lp{{/' | cut -c1-420 >> "$LOG"
 }
@@ -256,6 +325,7 @@ adb shell input swipe 540 1900 540 500 300; sleep 1
 adb shell input swipe 540 1900 540 500 300; sleep 1
 foto 04b_diagnostica_dns_privato
 adb shell input tap $XY_SITI; sleep 2
+foto 04c_avviso_dns_privato
 prova_dns_privato one.one.one.one python.org kernel.org
 ash "settings put global private_dns_mode opportunistic"
 sleep 15

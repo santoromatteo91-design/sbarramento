@@ -24,6 +24,10 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -43,6 +47,7 @@ fun SchermataImpostazioni(
     val notificheOk = NotificationManagerCompat.from(context).areNotificationsEnabled()
     val utilizzoOk = Blocchi.accessoUtilizzoConcesso(context)
     val sopraOk = Blocchi.sovrapposizioneConcessa(context)
+    var bloccaIndirizzi by remember { mutableStateOf(Impostazioni.bloccaIndirizzi(context)) }
 
     Column(
         modifier = Modifier
@@ -79,6 +84,32 @@ fun SchermataImpostazioni(
             }
         }
 
+        Sezione("Severità del blocco dei siti") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Blocca sempre anche gli indirizzi", color = Colori.Testo, fontSize = 15.sp)
+                    Text(
+                        text = "Di norma l'app blocca i siti per nome, e i loro indirizzi solo nel primo minuto e mezzo " +
+                            "(per chiudere le pagine già aperte). Accendilo solo se nel browser è attivo \"Usa DNS sicuro\": " +
+                            "durante il blocco possono non aprirsi anche altri siti che usano gli stessi indirizzi.",
+                        color = Colori.TestoSecondario,
+                        fontSize = 12.sp
+                    )
+                }
+                Switch(
+                    checked = bloccaIndirizzi,
+                    onCheckedChange = { valore ->
+                        bloccaIndirizzi = valore
+                        Impostazioni.impostaBloccaIndirizzi(context, valore)
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = Colori.Sfondo,
+                        checkedTrackColor = Colori.Turchese
+                    )
+                )
+            }
+        }
+
         Sezione("Permessi") {
             RigaPermesso("Notifiche delle sveglie", notificheOk) { apriImpostazioniNotifiche(context) }
             RigaPermesso("Accesso all'utilizzo (blocco app)", utilizzoOk) { Blocchi.apriImpostazioniUtilizzo(context) }
@@ -92,9 +123,9 @@ fun SchermataImpostazioni(
 
         Sezione("Limiti da conoscere") {
             Text(
-                text = "Il blocco è più solido se nel browser è spento \"Usa DNS sicuro\" e in Android il DNS privato è su Automatico: " +
-                    "altrimenti l'app può bloccare solo gli indirizzi conosciuti dei siti. " +
-                    "Durante un blocco possono non aprirsi anche altri siti ospitati sugli stessi indirizzi. " +
+                text = "Il blocco per nome funziona se in Android il DNS privato è su Automatico (o spento) e nel browser " +
+                    "non è scelto a mano un provider in \"Usa DNS sicuro\". Altrimenti l'app può bloccare solo gli indirizzi " +
+                    "conosciuti dei siti, che cambiano spesso: il blocco diventa debole. " +
                     "Chi spegne la VPN dalle impostazioni di Android sblocca i siti.",
                 color = Colori.TestoSecondario,
                 fontSize = 13.sp
@@ -113,7 +144,7 @@ fun SchermataImpostazioni(
             if (StatoVpn.attiva && dnsPrivato != null) {
                 Text(
                     text = "In Android è impostato il DNS privato \"$dnsPrivato\": il filtro può bloccare solo gli " +
-                        "indirizzi dei siti, non i nomi. Per un blocco più solido metti il DNS privato su Automatico.",
+                        "indirizzi dei siti, non i nomi, e il blocco è debole. Metti il DNS privato su Automatico.",
                     color = Colori.Ambra,
                     fontSize = 12.sp
                 )
