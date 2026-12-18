@@ -23,7 +23,12 @@ object Blocchi {
         val app = Intent(context, BloccoAppService::class.java)
         Registro.i("sincronizza serveVpn=$serveVpn serveApp=$serveApp")
         try {
-            if (serveVpn) context.startService(vpn) else context.stopService(vpn)
+            if (serveVpn) {
+                ContextCompat.startForegroundService(context, vpn)
+            } else {
+                BloccoVpnService.fermaSeAttivo()
+                context.stopService(vpn)
+            }
         } catch (e: Exception) {
             Registro.i("sincronizza: avvio VPN fallito: $e")
             // Avvio non consentito in background (per esempio subito dopo il riavvio): si riprova all'apertura dell'app.

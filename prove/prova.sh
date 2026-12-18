@@ -27,10 +27,14 @@ diventa_root() {
 
 # ---------- rete ----------
 
+# Identità con cui lanciare i comandi di rete: utente, gruppo e gruppo "inet" (3003),
+# come una vera app con il permesso Internet.
+chi() { case "$1" in shell) echo "2000,2000,3003" ;; *) echo "$1,$1,3003" ;; esac; }
+
 # risolvi CHI NOME -> indirizzo IP, oppure "NO(...)" se il nome non si risolve
 risolvi() {
   local out ip
-  out=$(ash "su $1 ping -c 1 -W 1 $2")
+  out=$(ash "su $(chi $1) ping -c 1 -W 1 $2")
   ip=$(echo "$out" | sed -n 's/^PING [^ ]* (\([0-9a-fA-F.:]*\)).*/\1/p' | head -1)
   if [ -n "$ip" ]; then echo "$ip"; else echo "NO($(echo "$out" | head -1 | cut -c1-70))"; fi
 }
@@ -41,9 +45,9 @@ tcp() {
   local t0 t1 out
   t0=$(date +%s.%N)
   if [ "$NC_Z" = 1 ]; then
-    out=$(ash "su $1 sh -c 'nc -z -w 6 $2 $3 >/dev/null 2>&1; echo rc=\$?'")
+    out=$(ash "su $(chi $1) sh -c 'nc -z -w 6 $2 $3 >/dev/null 2>&1; echo rc=\$?'")
   else
-    out=$(ash "su $1 sh -c 'echo | nc -w 6 -q 1 $2 $3 >/dev/null 2>&1; echo rc=\$?'")
+    out=$(ash "su $(chi $1) sh -c 'echo | nc -w 6 -q 1 $2 $3 >/dev/null 2>&1; echo rc=\$?'")
   fi
   t1=$(date +%s.%N)
   echo "$(echo "$out" | tr '\n' ' ')in $(secondi "$t0" "$t1")s"
@@ -143,6 +147,10 @@ log "uid di Sbarramento: $UID_APP"
 
 # =====================================================================
 log "=== 1. Rete senza blocco"
+for i in $(seq 1 45); do
+  case "$(risolvi $U google.com)" in NO*) sleep 2 ;; *) break ;; esac
+done
+log "rete dell'emulatore pronta dopo $(( (i - 1) * 2 )) s"
 for n in google.com planetwin365.it www.planetwin365.it lottomatica.it sisal.it betflag.it wikipedia.org; do
   log "DNS $n -> $(risolvi $U $n)"
 done
@@ -152,7 +160,11 @@ IP_PWW=$(risolvi $U www.planetwin365.it)
 r=$(tcp $U google.com 443); log "TCP google.com:443 -> $r"
 case "$r" in rc=0*) ;; *) NC_Z=0; r=$(tcp $U google.com 443); log "TCP (secondo metodo) google.com:443 -> $r";; esac
 case "$r" in rc=0*) esito OK "rete di base funzionante" ;; *) esito FAIL "rete di base: google.com:443 non raggiungibile ($r)" ;; esac
-log "TCP $IP_PW:443 (planetwin) -> $(tcp $U $IP_PW 443)"
+case "$IP_PW" in NO*) esito FAIL "planetwin365.it non si risolve nemmeno senza blocco: prove sugli indirizzi saltate" ;; *)
+  r=$(tcp $U $IP_PW 443); log "TCP $IP_PW:443 (planetwin, senza blocco) -> $r"
+  case "$r" in rc=0*) esito OK "senza blocco il sito è raggiungibile" ;; *) esito INFO "senza blocco il sito non risponde su 443 ($r)" ;; esac ;;
+esac
+log "sottodomini: m -> $(risolvi $U m.planetwin365.it) | mobile -> $(risolvi $U mobile.planetwin365.it) | www.lottomatica.it -> $(risolvi $U www.lottomatica.it) | www.sisal.it -> $(risolvi $U www.sisal.it) | www.betflag.it -> $(risolvi $U www.betflag.it)"
 
 # =====================================================================
 log "=== 2. Avvio dell'app e blocco dal pulsante"
@@ -207,25 +219,35 @@ foto 04_diagnostica
 adb shell input tap $XY_SITI; sleep 2
 
 # =====================================================================
-log "=== 3. DNS privato di Android in modalità rigida"
-ash "settings put global private_dns_specifier dns.google"; ash "settings put global private_dns_mode hostname"
-sleep 15
-a=$(risolvi $U mozilla.org); b=$(risolvi $U debian.org); c=$(risolvi $U m.planetwin365.it)
-log "[dns.google] mozilla.org -> $a | debian.org -> $b | m.planetwin365.it -> $c"
-case "$a$b" in NO*NO*) esito FAIL "con DNS privato dns.google + blocco attivo NESSUN sito si risolve" ;; *) esito OK "con DNS privato dns.google i siti non bloccati si risolvono" ;; esac
-ash "dumpsys connectivity" | grep -iE "PrivateDns|private dns" | cut -c1-300 | head -8 >> "$LOG"
-ash "settings put global private_dns_specifier one.one.one.one"
-sleep 15
-a=$(risolvi $U python.org); b=$(risolvi $U kernel.org); c=$(risolvi $U planetwin365.it)
-log "[one.one.one.one] python.org -> $a | kernel.org -> $b | planetwin365.it -> $c"
-case "$a$b" in NO*NO*) esito FAIL "con DNS privato one.one.one.one + blocco attivo NESSUN sito si risolve" ;; *) esito OK "con DNS privato one.one.one.one i siti non bloccati si risolvono" ;; esac
-case "$c" in NO*) esito OK "con DNS privato one.one.one.one il sito bloccato non si risolve" ;; *)
-  r=$(tcp $U $c 443)
-  esito INFO "con DNS privato one.one.one.one il sito bloccato si risolve ($c); connessione: $r" ;;
-esac
+log "=== 3. DNS privato di Android impostato su un provider"
+prova_dns_privato() { # provider nome1 nome2
+  ash "settings put global private_dns_specifier $1"; ash "settings put global private_dns_mode hostname"
+  sleep 20
+  local a b c r
+  a=$(risolvi $U $2); b=$(risolvi $U $3); c=$(risolvi $U www.planetwin365.it)
+  log "[$1] $2 -> $a | $3 -> $b | www.planetwin365.it -> $c | tunnel: $(tun_presente)"
+  case "$a$b" in NO*NO*) esito FAIL "con DNS privato $1 + blocco attivo NESSUN sito si risolve" ;; *) esito OK "con DNS privato $1 i siti non bloccati si risolvono" ;; esac
+  r=$(tcp $U $2 443); log "[$1] TCP $2:443 -> $r"
+  case "$r" in rc=0*) esito OK "con DNS privato $1 un sito non bloccato si apre" ;; *) esito FAIL "con DNS privato $1 un sito non bloccato NON si apre ($r)" ;; esac
+  case "$c" in NO*) esito OK "con DNS privato $1 il sito bloccato non si risolve" ;; *)
+    r=$(tcp $U $c 443); log "[$1] TCP $c:443 (sito bloccato) -> $r"
+    case "$r" in rc=0*) esito FAIL "con DNS privato $1 il sito bloccato resta raggiungibile ($c)" ;; *) esito OK "con DNS privato $1 il sito bloccato è rifiutato all'indirizzo ($c, $r)" ;; esac ;;
+  esac
+  ash "dumpsys connectivity" | grep -E "ni\{(WIFI|VPN)" | sed 's/.*lp{{/lp{{/' | cut -c1-420 >> "$LOG"
+}
+prova_dns_privato dns.google mozilla.org debian.org
+adb shell input tap $XY_IMP; sleep 2
+adb shell input swipe 540 1900 540 500 300; sleep 1
+adb shell input swipe 540 1900 540 500 300; sleep 1
+foto 04b_diagnostica_dns_privato
+adb shell input tap $XY_SITI; sleep 2
+prova_dns_privato one.one.one.one python.org kernel.org
 ash "settings put global private_dns_mode opportunistic"
-sleep 8
-log "[automatico] ubuntu.com -> $(risolvi $U ubuntu.com)"
+sleep 15
+a=$(risolvi $U ubuntu.com); c=$(risolvi $U planetwin365.it)
+log "[automatico] ubuntu.com -> $a | planetwin365.it -> $c"
+case "$a" in NO*) esito FAIL "tornando a DNS privato automatico i siti non si risolvono" ;; *) esito OK "tornando a DNS privato automatico i siti si risolvono" ;; esac
+case "$c" in NO*) esito OK "tornando a DNS privato automatico il sito bloccato non si risolve" ;; *) esito FAIL "tornando a DNS privato automatico il sito bloccato si risolve ($c)" ;; esac
 
 # =====================================================================
 log "=== 4. Sveglia dal pulsante"
@@ -327,30 +349,42 @@ salva_logcat B
 
 # =====================================================================
 log "=== 7. Blocco di un'app"
+BERSAGLIO=""
+for p in com.google.android.youtube com.android.chrome com.google.android.apps.maps com.google.android.apps.photos; do
+  if ash "pm list packages $p" | grep -q "^package:$p$"; then BERSAGLIO=$p; break; fi
+done
+log "app da bloccare nella prova: $BERSAGLIO"
 ADESSO=$(ash "date +%s")
 FINE=$(( (ADESSO + 900) * 1000 ))
-scrivi_prefs '[{"id":1,"nomeSito":"Impostazioni","nota":"","domini":[],"app":["com.android.settings"],"durataMinuti":15,"bloccoAttivo":true,"fineBloccoMs":'"$FINE"',"svegliaAttiva":false,"intervalloSvegliaMin":15,"prossimaSvegliaMs":0}]'
+scrivi_prefs '[{"id":1,"nomeSito":"App di prova","nota":"","domini":[],"app":["'"$BERSAGLIO"'"],"durataMinuti":15,"bloccoAttivo":true,"fineBloccoMs":'"$FINE"',"svegliaAttiva":false,"intervalloSvegliaMin":15,"prossimaSvegliaMs":0}]'
 ash "appops set $PKG GET_USAGE_STATS allow"
 ash "appops set $PKG SYSTEM_ALERT_WINDOW allow"
 adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
 sleep 6
 foto 12_blocco_app_avviato
 adb shell input keyevent 3
-sleep 2
-adb shell am start -a android.settings.SETTINGS > /dev/null 2>&1
-sleep 5
+sleep 3
+adb shell monkey -p $BERSAGLIO -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+sleep 6
 foto 13_app_bloccata
-if ash "dumpsys window windows" | grep -q "$PKG"; then
-  ash "dumpsys window windows" | grep -E "Window #.*$PKG" | head -5 >> "$LOG"
-fi
+ash "dumpsys activity activities" | grep -E "topResumedActivity|mFocusedApp" | head -3 >> "$LOG"
 if dump && coord "App bloccata" 0 > /dev/null; then
-  esito OK "aprendo un'app bloccata compare la schermata 'App bloccata'"
-  tocca "Torna alla Home"
+  esito OK "aprendo un'app bloccata compare l'avviso 'App bloccata'"
+  if ash "dumpsys activity activities" | grep -E "topResumedActivity" | grep -qi "launcher"; then
+    esito OK "l'app bloccata viene chiusa e si torna alla Home"
+  else
+    esito FAIL "l'app bloccata resta aperta sotto l'avviso"
+  fi
+  tocca "Ho capito"
   sleep 3
-  foto 14_dopo_torna_home
-  if dump && coord "App bloccata" 0 > /dev/null; then esito FAIL "'Torna alla Home' non toglie la schermata di blocco"; else esito OK "'Torna alla Home' riporta alla Home"; fi
+  foto 14_dopo_ho_capito
+  if dump && coord "App bloccata" 0 > /dev/null; then esito FAIL "'Ho capito' non toglie l'avviso"; else esito OK "'Ho capito' toglie l'avviso"; fi
+  adb shell monkey -p $BERSAGLIO -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+  sleep 6
+  if dump && coord "App bloccata" 0 > /dev/null; then esito OK "riaprendo l'app bloccata l'avviso ricompare"; else esito FAIL "riaprendo l'app bloccata l'avviso non ricompare"; fi
+  foto 15_app_bloccata_di_nuovo
 else
-  esito FAIL "aprendo un'app bloccata NON compare la schermata 'App bloccata'"
+  esito FAIL "aprendo un'app bloccata NON compare l'avviso 'App bloccata'"
 fi
 controlla_errore "blocco app"
 salva_logcat C

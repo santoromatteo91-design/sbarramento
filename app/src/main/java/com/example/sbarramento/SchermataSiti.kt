@@ -365,20 +365,27 @@ fun SchedaSito(
                         .padding(start = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    EtichettaColonna("SVEGLIA")
+                    EtichettaColonna("SVEGLIA OGNI")
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "Ogni ${modulo.intervalloSvegliaMin} min",
-                            color = Colori.Testo,
-                            fontSize = 14.sp,
-                            maxLines = 1,
-                            modifier = Modifier.weight(1f)
-                        )
                         if (modulo.svegliaAttiva) {
+                            Text(
+                                text = "${modulo.intervalloSvegliaMin} min",
+                                color = Colori.Testo,
+                                fontSize = 14.sp,
+                                maxLines = 1,
+                                modifier = Modifier.weight(1f)
+                            )
                             IconaCampana(Colori.Ambra, 18.dp)
                         } else {
                             Pulsantino("−") { onIntervallo(modulo.intervalloSvegliaMin - PASSO_INTERVALLO) }
-                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                text = "${modulo.intervalloSvegliaMin} min",
+                                color = Colori.Testo,
+                                fontSize = 14.sp,
+                                maxLines = 1,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.weight(1f)
+                            )
                             Pulsantino("+") { onIntervallo(modulo.intervalloSvegliaMin + PASSO_INTERVALLO) }
                         }
                     }

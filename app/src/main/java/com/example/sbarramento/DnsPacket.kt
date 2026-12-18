@@ -111,38 +111,27 @@ object DnsPacket {
     private fun u32(b: ByteArray, i: Int): Long = (u16(b, i).toLong() shl 16) or u16(b, i + 2).toLong()
 
     /**
-     * Se il pacchetto è TCP su IPv4, costruisce la risposta "connessione rifiutata" (RST), così
-     * il browser fallisce subito invece di restare in attesa. Per tutto il resto restituisce null.
+     * Se il pacchetto è TCP (su IPv4 o IPv6), costruisce la risposta "connessione rifiutata" (RST),
+     * così il browser fallisce subito invece di restare in attesa. Per tutto il resto restituisce null.
      */
     fun rispostaRst(p: ByteArray): ByteArray? {
-        if (p.size < 40) return null
-        if ((u8(p, 0) shr 4) != 4) return null
-        val ihl = (u8(p, 0) and 0x0F) * 4
-        if (ihl < 20 || p.size < ihl + 20) return null
-        if (u8(p, 9) != 6) return null                    // solo TCP
-        val t = ihl
+        if (p.isEmpty()) return null
+        return when (u8(p, 0) shr 4) {
+            4 -> rst4(p)
+            6 -> rst6(p)
+            else -> null
+        }
+    }
+
+    /** Intestazione TCP (20 byte, checksum ancora a zero) del RST in risposta al segmento che inizia in "t". */
+    private fun intestazioneRst(p: ByteArray, t: Int, dati: Int): ByteArray? {
         val flags = u8(p, t + 13)
         if ((flags and 0x04) != 0) return null            // a un RST non si risponde
-        val offset = (u8(p, t + 12) shr 4) * 4
-        val totale = minOf(u16(p, 2), p.size)
-        val dati = maxOf(0, totale - ihl - offset)
         val seqIn = u32(p, t + 4)
         val ackIn = u32(p, t + 8)
-
-        val r = ByteArray(40)
-        r[0] = 0x45.toByte()
-        r[3] = 40
-        r[6] = 0x40.toByte()
-        r[8] = 64
-        r[9] = 6
-        p.copyInto(r, 12, 16, 20)                         // da: la destinazione originale
-        p.copyInto(r, 16, 12, 16)                         // a: chi ha scritto
-        val sommaIp = checksum(r, 0, 20)
-        r[10] = (sommaIp shr 8).toByte()
-        r[11] = sommaIp.toByte()
-
-        p.copyInto(r, 20, t + 2, t + 4)                   // porta origine = porta destinazione originale
-        p.copyInto(r, 22, t, t + 2)
+        val h = ByteArray(20)
+        p.copyInto(h, 0, t + 2, t + 4)                    // porta origine = porta destinazione originale
+        p.copyInto(h, 2, t, t + 2)
         val seq: Long
         val ack: Long
         val bandiere: Int
@@ -157,20 +146,71 @@ object DnsPacket {
             bandiere = 0x14                               // RST + ACK
         }
         for (k in 0..3) {
-            r[24 + k] = (seq shr (24 - 8 * k)).toByte()
-            r[28 + k] = (ack shr (24 - 8 * k)).toByte()
+            h[4 + k] = (seq shr (24 - 8 * k)).toByte()
+            h[8 + k] = (ack shr (24 - 8 * k)).toByte()
         }
-        r[32] = 0x50.toByte()                             // intestazione TCP di 20 byte
-        r[33] = bandiere.toByte()
+        h[12] = 0x50.toByte()                             // intestazione TCP di 20 byte
+        h[13] = bandiere.toByte()
+        return h
+    }
+
+    private fun rst4(p: ByteArray): ByteArray? {
+        if (p.size < 40) return null
+        val ihl = (u8(p, 0) and 0x0F) * 4
+        if (ihl < 20 || p.size < ihl + 20) return null
+        if (u8(p, 9) != 6) return null                    // solo TCP
+        val offset = (u8(p, ihl + 12) shr 4) * 4
+        val totale = minOf(u16(p, 2), p.size)
+        val tcp = intestazioneRst(p, ihl, maxOf(0, totale - ihl - offset)) ?: return null
+
+        val r = ByteArray(40)
+        r[0] = 0x45.toByte()
+        r[3] = 40
+        r[6] = 0x40.toByte()
+        r[8] = 64
+        r[9] = 6
+        p.copyInto(r, 12, 16, 20)                         // da: la destinazione originale
+        p.copyInto(r, 16, 12, 16)                         // a: chi ha scritto
+        val sommaIp = checksum(r, 0, 20)
+        r[10] = (sommaIp shr 8).toByte()
+        r[11] = sommaIp.toByte()
 
         val finto = ByteArray(12 + 20)                    // pseudo-intestazione + TCP
         r.copyInto(finto, 0, 12, 20)
         finto[9] = 6
         finto[11] = 20
-        r.copyInto(finto, 12, 20, 40)
-        val sommaTcp = checksum(finto, 0, finto.size)
-        r[36] = (sommaTcp shr 8).toByte()
-        r[37] = sommaTcp.toByte()
+        tcp.copyInto(finto, 12)
+        val somma = checksum(finto, 0, finto.size)
+        tcp[16] = (somma shr 8).toByte()
+        tcp[17] = somma.toByte()
+        tcp.copyInto(r, 20)
+        return r
+    }
+
+    private fun rst6(p: ByteArray): ByteArray? {
+        if (p.size < 60) return null
+        if (u8(p, 6) != 6) return null                    // subito TCP, senza intestazioni di estensione
+        val offset = (u8(p, 40 + 12) shr 4) * 4
+        val totale = minOf(40 + u16(p, 4), p.size)
+        val tcp = intestazioneRst(p, 40, maxOf(0, totale - 40 - offset)) ?: return null
+
+        val r = ByteArray(60)
+        r[0] = 0x60.toByte()
+        r[5] = 20                                         // lunghezza del contenuto
+        r[6] = 6                                          // TCP
+        r[7] = 64                                         // limite di salti
+        p.copyInto(r, 8, 24, 40)                          // da: la destinazione originale
+        p.copyInto(r, 24, 8, 24)                          // a: chi ha scritto
+
+        val finto = ByteArray(40 + 20)                    // pseudo-intestazione IPv6 + TCP
+        r.copyInto(finto, 0, 8, 40)
+        finto[35] = 20
+        finto[39] = 6
+        tcp.copyInto(finto, 40)
+        val somma = checksum(finto, 0, finto.size)
+        tcp[16] = (somma shr 8).toByte()
+        tcp[17] = somma.toByte()
+        tcp.copyInto(r, 40)
         return r
     }
 

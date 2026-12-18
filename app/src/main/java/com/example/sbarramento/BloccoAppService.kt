@@ -26,8 +26,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Tiene d'occhio quale app è in primo piano. Se è una app bloccata copre lo schermo con una
- * schermata "bloccata" e offre il tasto per tornare alla Home.
+ * Tiene d'occhio quale app è in primo piano. Se è una app bloccata copre lo schermo con
+ * l'avviso "App bloccata" e riporta alla schermata Home.
  * Servono "Accesso all'utilizzo" e "Mostra sopra altre app".
  */
 class BloccoAppService : Service() {
@@ -86,6 +86,7 @@ class BloccoAppService : Service() {
         var daControllare = System.currentTimeMillis() - 12 * 60 * 60 * 1000L
         var inPrimoPiano: String? = null
         var schermataInPrimoPiano: String? = null
+        var ultimaVista: String? = null
         val evento = UsageEvents.Event()
 
         while (attivo) {
@@ -109,6 +110,10 @@ class BloccoAppService : Service() {
                 }
                 daControllare = adesso - 1000L   // piccola sovrapposizione per non perdere eventi
 
+                if (inPrimoPiano != ultimaVista) {
+                    ultimaVista = inPrimoPiano
+                    Registro.i("blocco app: in primo piano $inPrimoPiano")
+                }
                 val bloccate = appBloccate(adesso)
                 if (bloccate.isEmpty()) {
                     handler.post { nascondiCopertura() }
@@ -119,9 +124,12 @@ class BloccoAppService : Service() {
                 val corrente = inPrimoPiano
                 val fine = if (corrente != null) bloccate[corrente] else null
                 if (corrente != null && fine != null) {
-                    handler.post { mostraCopertura(corrente, fine) }
-                } else {
-                    handler.post { nascondiCopertura() }
+                    // Copre lo schermo con l'avviso e porta subito fuori dall'app bloccata.
+                    // L'avviso resta finché non si tocca "Ho capito".
+                    handler.post {
+                        mostraCopertura(corrente, fine)
+                        tornaAllaHome()
+                    }
                 }
             } catch (e: Exception) {
                 // permesso tolto o errore momentaneo: si riprova al prossimo giro
@@ -168,8 +176,11 @@ class BloccoAppService : Service() {
             setPadding(margine, margine, margine, margine)
         }
         val bottone = Button(this).apply {
-            text = "Torna alla Home"
-            setOnClickListener { tornaAllaHome() }
+            text = "Ho capito"
+            setOnClickListener {
+                tornaAllaHome()
+                nascondiCopertura()
+            }
         }
         val contenitore = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -198,8 +209,10 @@ class BloccoAppService : Service() {
         try {
             wm.addView(contenitore, parametri)
             copertura = contenitore
+            Registro.i("blocco app: avviso mostrato per $pacchetto")
         } catch (e: Exception) {
             copertura = null
+            Registro.i("blocco app: avviso non mostrato: $e")
         }
     }
 
@@ -213,12 +226,15 @@ class BloccoAppService : Service() {
     }
 
     private fun tornaAllaHome() {
-        startActivity(
-            Intent(Intent.ACTION_MAIN)
-                .addCategory(Intent.CATEGORY_HOME)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
-        nascondiCopertura()
+        try {
+            startActivity(
+                Intent(Intent.ACTION_MAIN)
+                    .addCategory(Intent.CATEGORY_HOME)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (e: Exception) {
+            Registro.i("blocco app: ritorno alla Home non riuscito: $e")
+        }
     }
 
     override fun onDestroy() {

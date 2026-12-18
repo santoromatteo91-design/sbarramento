@@ -9,6 +9,9 @@
     <uses-permission
         android:name="android.permission.SCHEDULE_EXACT_ALARM"
         android:maxSdkVersion="32" />
+    <!-- Serve al filtro per passare al DNS vero le richieste dei siti NON bloccati
+         e per trovare gli indirizzi dei siti bloccati. Senza, nessun sito si apre durante un blocco. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -55,14 +58,18 @@
             </intent-filter>
         </receiver>
 
-        <!-- Blocco dei siti web (VPN locale che filtra solo le richieste DNS) -->
+        <!-- Blocco dei siti web (VPN locale: filtra i nomi dei siti e rifiuta gli indirizzi bloccati) -->
         <service
             android:name=".BloccoVpnService"
             android:exported="true"
+            android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
             </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Blocco temporaneo dei siti scelti dall'utente" />
         </service>
 
         <!-- Blocco delle app (controlla l'app in primo piano) -->

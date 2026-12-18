@@ -92,22 +92,38 @@ fun SchermataImpostazioni(
 
         Sezione("Limiti da conoscere") {
             Text(
-                text = "Il blocco dei siti funziona solo se in Chrome è spento \"Usa DNS sicuro\" e in Android il DNS privato non è impostato su un nome di provider. " +
-                    "Chi spegne la VPN dalle impostazioni di Android sblocca i siti: per questo conviene tenere spento l'annullamento.",
+                text = "Il blocco è più solido se nel browser è spento \"Usa DNS sicuro\" e in Android il DNS privato è su Automatico: " +
+                    "altrimenti l'app può bloccare solo gli indirizzi conosciuti dei siti. " +
+                    "Durante un blocco possono non aprirsi anche altri siti ospitati sugli stessi indirizzi. " +
+                    "Chi spegne la VPN dalle impostazioni di Android sblocca i siti.",
                 color = Colori.TestoSecondario,
                 fontSize = 13.sp
             )
         }
 
         Sezione("Diagnostica filtro siti") {
-            riga("Filtro: " + if (StatoVpn.attiva) "acceso" else "spento")
+            riga(
+                "Filtro: " + when {
+                    !StatoVpn.attiva -> "spento"
+                    StatoVpn.filtraNomi -> "acceso (nomi dei siti e indirizzi)"
+                    else -> "acceso (solo indirizzi)"
+                }
+            )
+            val dnsPrivato = StatoVpn.dnsPrivato
+            if (StatoVpn.attiva && dnsPrivato != null) {
+                Text(
+                    text = "In Android è impostato il DNS privato \"$dnsPrivato\": il filtro può bloccare solo gli " +
+                        "indirizzi dei siti, non i nomi. Per un blocco più solido metti il DNS privato su Automatico.",
+                    color = Colori.Ambra,
+                    fontSize = 12.sp
+                )
+            }
             riga(
                 "Richieste DNS: ${StatoVpn.richieste.get()} · bloccate: ${StatoVpn.bloccate.get()} · " +
                     "inoltrate: ${StatoVpn.inoltrate.get()} · fallite: ${StatoVpn.fallite.get()}"
             )
             riga("Connessioni rifiutate: ${StatoVpn.rifiutate.get()} · indirizzi bloccati: ${StatoVpn.indirizzi}")
             riga("Ultimo sito richiesto: " + StatoVpn.ultimoDominio.ifEmpty { "nessuno" })
-            riga("DNS di riserva usati: " + StatoVpn.dnsUsati.ifEmpty { "-" })
             val errore = StatoVpn.errore ?: StatoVpn.ultimoErrore.ifEmpty { null }
             if (errore != null) riga("Ultimo errore: $errore")
         }
