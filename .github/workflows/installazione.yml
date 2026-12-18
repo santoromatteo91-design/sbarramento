@@ -1,0 +1,53 @@
+name: Prova di installazione
+
+# Installa da zero le build pubblicate su più versioni di Android e mostra l'esito esatto.
+on:
+  push:
+    branches: [prova-installazione]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installazione:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 37
+            target: google_apis
+          - api: 36
+            target: google_apis_playstore
+          - api: 37
+            target: google_apis_playstore
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica le build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download build-6 -R ${{ github.repository }} -p Sbarramento.apk -O b6.apk
+          gh release download build-10 -R ${{ github.repository }} -p Sbarramento.apk -O b10.apk
+          ls -la *.apk
+
+      - name: Abilita KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Installa sull'emulatore
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 3072M
+          disable-animations: true
+          emulator-boot-timeout: 900
+          script: bash prove/installazione.sh
