@@ -2,7 +2,7 @@ name: Prova su emulatore
 
 # Avvia un telefono Android virtuale, installa l'app e la prova davvero:
 # blocco dei siti, sveglie, riavvio del telefono e blocco delle app.
-# Parte quando cambia il ramo "prova". I risultati finiscono nel ramo "prova-risultati".
+# Parte quando cambia il ramo "prova". I risultati finiscono nei rami "prova-risultati-35" e "prova-risultati-36".
 on:
   push:
     branches: [prova]
@@ -19,6 +19,10 @@ jobs:
   prova:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [35, 36]   # Android 15 e Android 16
     steps:
       - uses: actions/checkout@v5
 
@@ -46,7 +50,7 @@ jobs:
       - name: Prova sull'emulatore
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -62,9 +66,9 @@ jobs:
           cd risultati
           [ -f esiti.txt ] || echo "nessun risultato: la prova non è partita" > esiti.txt
           rm -f logcat_completo*.txt
-          git init -q -b prova-risultati
+          git init -q -b prova-risultati-${{ matrix.api }}
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -qm "Risultati della prova ${{ github.run_number }} (${{ github.sha }})"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prova-risultati
+          git commit -qm "Risultati della prova ${{ github.run_number }} su Android API ${{ matrix.api }} (${{ github.sha }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prova-risultati-${{ matrix.api }}

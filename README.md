@@ -31,4 +31,4 @@ App Android (Kotlin, Jetpack Compose) che blocca per un tempo fisso siti web e a
 Un push sul ramo `prova` avvia un emulatore Android, installa l'app e controlla davvero:
 avvio di un blocco dal pulsante, sito bloccato irraggiungibile e altri siti raggiungibili,
 DNS privato di Android, sveglie, annullamento, riavvio del telefono, fine del blocco e blocco di un'app.
-I risultati (esiti, registro e schermate) finiscono nel ramo `prova-risultati`.
+La prova gira su Android 15 e Android 16. I risultati (esiti, registro e schermate) finiscono nei rami `prova-risultati-35` e `prova-risultati-36`.

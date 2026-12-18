@@ -177,6 +177,8 @@ class BloccoAppService : Service() {
         }
         val bottone = Button(this).apply {
             text = "Ho capito"
+            setTextColor(0xFF0B1328.toInt())
+            setBackgroundColor(0xFF3CD3C4.toInt())
             setOnClickListener {
                 tornaAllaHome()
                 nascondiCopertura()
@@ -185,7 +187,7 @@ class BloccoAppService : Service() {
         val contenitore = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(0xFF1B1B1F.toInt())
+            setBackgroundColor(0xFF0B1328.toInt())
             setPadding(margine, margine, margine, margine)
             addView(titolo)
             addView(dettaglio)
@@ -206,6 +208,14 @@ class BloccoAppService : Service() {
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.OPAQUE
         )
+        // L'avviso copre tutto lo schermo, anche dietro la barra di stato e quella di navigazione.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            parametri.fitInsetsTypes = 0
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            parametri.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
         try {
             wm.addView(contenitore, parametri)
             copertura = contenitore
