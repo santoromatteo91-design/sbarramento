@@ -1,0 +1,57 @@
+12-20 15:58:29.036   351   351 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-20 15:58:29.050   351   351 I AndroidRuntime: Using default boot image
+12-20 15:58:29.050   351   351 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:58:36.316   816   816 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-20 15:58:36.599   548   548 V StorageManagerService: Package io.github.santoromatteo91.sbarramento does not have legacy storage
+12-20 15:58:38.334   548   601 D AccessibilityManagerService: Ignoring non-encryption-aware service ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoSitiAccessibilita}
+12-20 15:58:41.015   548   601 D AccessibilityManagerService: Ignoring non-encryption-aware service ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoSitiAccessibilita}
+12-20 15:58:41.710   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:58:47.897   548  1351 D ShortcutService: Found updated package io.github.santoromatteo91.sbarramento updateTime=1797781897043
+12-20 15:58:47.897   548  1351 D ShortcutService: rescanPackageIfNeeded 0@io.github.santoromatteo91.sbarramento, forceRescan=true , isNewApp=true
+12-20 15:58:47.898   548  1351 D ShortcutService: Package io.github.santoromatteo91.sbarramento has 0 manifest shortcut(s), and 0 share target(s)
+12-20 15:58:58.460  1345  1355 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:07.104   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:09.103   548   603 I ActivityManager: Start proc 2709:io.github.santoromatteo91.sbarramento/u0a209 for broadcast {io.github.santoromatteo91.sbarramento/com.example.sbarramento.AllarmeReceiver}
+12-20 15:59:09.404  2709  2709 W ziparchive: Unable to open '/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.dm': No such file or directory
+12-20 15:59:09.404  2709  2709 W ziparchive: Unable to open '/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.dm': No such file or directory
+12-20 15:59:10.078   942   952 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:11.246  2709  2709 D nativeloader: Configuring clns-7 for other apk /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/lib/x86_64:/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.santoromatteo91.sbarramento
+12-20 15:59:11.352  2709  2709 I Sbarramento: ricevitore: azione=android.intent.action.BOOT_COMPLETED id=-1 tipo=null
+12-20 15:59:11.428  2709  2709 I Sbarramento: sincronizza serveVpn=true serveApp=false
+12-20 15:59:11.445   548   638 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.santoromatteo91.sbarramento; callingUid: 10209; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService }; code:BOOT_COMPLETED; tempAllowListReason:<a95aca6 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-20 15:59:11.455  2709  2709 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package io.github.santoromatteo91.sbarramento
+12-20 15:59:11.475   548   584 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService
+12-20 15:59:11.482  2709  2709 I Sbarramento: vpn: avvio richiesto, erroreSalvato=false blocchiWeb=true
+12-20 15:59:11.490   548   843 D ConnectivityService: requestNetwork for uid/pid:10209/2709 activeRequest: null callbackRequest: 100 [NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-20 15:59:11.499   548   708 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.499   548   708 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.499   548   708 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.499   548   708 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.585   548   584 I Vpn     : Switched from [Legacy VPN] to io.github.santoromatteo91.sbarramento
+12-20 15:59:11.649   548  2039 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{102}  handle{441492361229}  ni{VPN CONNECTING extra: VPN:io.github.santoromatteo91.sbarramento} created=2026-12-20T15:59:11.645Z Score(Policies : IS_UNMETERED&IS_VPN ; KeepConnected : 0)   lp{{InterfaceName: tun0 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ /10.77.0.1 ] Domains:  MTU: 1500 Routes: [ 10.77.0.1/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED TransportInfo: <VpnTransportInfo{type=1, sessionId=Sbarramento, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-10208, 10210-20208, 20210-99999}> OwnerUid: 10209 AdminUids: [10209] UnderlyingNetworks: Null]}  factorySerialNumber=2}
+12-20 15:59:11.650   548  2039 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun0
+12-20 15:59:11.652  2709  2781 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-20 15:59:11.933  2709  2781 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.70, 23.214.22.138, 23.214.22.146]]
+12-20 15:59:12.122   548  2292 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun1
+12-20 15:59:12.123  2709  2781 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=4+0 errore=null
+12-20 15:59:12.258   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:12.336   942   952 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:14.615  1283  1291 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:17.243  2709  3167 D ProfileInstaller: Installing profile for io.github.santoromatteo91.sbarramento
+12-20 15:59:25.794   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:36.529   548   584 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun0
+12-20 15:59:36.530  2709  2781 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-20 16:00:11.389  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:01:11.392  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:02:11.394  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:02:16.842  2709  2781 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.70, 23.214.22.138, 23.214.22.146, 184.30.150.112, 184.30.150.115]]
+12-20 16:03:11.396  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:03:14.127   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 16:04:11.402  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:05:11.403  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:05:22.405  2709  2781 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.70, 23.214.22.138, 23.214.22.146, 184.30.150.112, 184.30.150.115, 184.30.150.203, 184.30.150.200, 23.214.22.111, 23.214.22.103]]
+12-20 16:06:04.002  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=blocco
+12-20 16:06:04.002  2709  2709 I Sbarramento: sincronizza serveVpn=false serveApp=false
+12-20 16:06:04.002  2709  2709 I Sbarramento: vpn: chiusura. richieste=24 bloccate=1 inoltrate=23 fallite=0 rifiutate=1 ultimoErrore=
+12-20 16:06:11.405  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:06:31.416   548   661 D ActivityManager: freezing 2709 io.github.santoromatteo91.sbarramento

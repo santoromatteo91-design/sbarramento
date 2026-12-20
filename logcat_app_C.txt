@@ -1,0 +1,145 @@
+12-20 15:58:29.036   351   351 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-20 15:58:29.050   351   351 I AndroidRuntime: Using default boot image
+12-20 15:58:29.050   351   351 I AndroidRuntime: Leaving lock profiling enabled
+12-20 15:58:36.316   816   816 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-20 15:58:36.599   548   548 V StorageManagerService: Package io.github.santoromatteo91.sbarramento does not have legacy storage
+12-20 15:58:38.334   548   601 D AccessibilityManagerService: Ignoring non-encryption-aware service ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoSitiAccessibilita}
+12-20 15:58:41.015   548   601 D AccessibilityManagerService: Ignoring non-encryption-aware service ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoSitiAccessibilita}
+12-20 15:58:41.710   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:58:47.897   548  1351 D ShortcutService: Found updated package io.github.santoromatteo91.sbarramento updateTime=1797781897043
+12-20 15:58:47.897   548  1351 D ShortcutService: rescanPackageIfNeeded 0@io.github.santoromatteo91.sbarramento, forceRescan=true , isNewApp=true
+12-20 15:58:47.898   548  1351 D ShortcutService: Package io.github.santoromatteo91.sbarramento has 0 manifest shortcut(s), and 0 share target(s)
+12-20 15:58:58.460  1345  1355 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:07.104   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:09.103   548   603 I ActivityManager: Start proc 2709:io.github.santoromatteo91.sbarramento/u0a209 for broadcast {io.github.santoromatteo91.sbarramento/com.example.sbarramento.AllarmeReceiver}
+12-20 15:59:09.404  2709  2709 W ziparchive: Unable to open '/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.dm': No such file or directory
+12-20 15:59:09.404  2709  2709 W ziparchive: Unable to open '/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.dm': No such file or directory
+12-20 15:59:10.078   942   952 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:11.246  2709  2709 D nativeloader: Configuring clns-7 for other apk /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/lib/x86_64:/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.santoromatteo91.sbarramento
+12-20 15:59:11.352  2709  2709 I Sbarramento: ricevitore: azione=android.intent.action.BOOT_COMPLETED id=-1 tipo=null
+12-20 15:59:11.428  2709  2709 I Sbarramento: sincronizza serveVpn=true serveApp=false
+12-20 15:59:11.445   548   638 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.santoromatteo91.sbarramento; callingUid: 10209; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService }; code:BOOT_COMPLETED; tempAllowListReason:<a95aca6 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-20 15:59:11.455  2709  2709 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package io.github.santoromatteo91.sbarramento
+12-20 15:59:11.475   548   584 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoVpnService
+12-20 15:59:11.482  2709  2709 I Sbarramento: vpn: avvio richiesto, erroreSalvato=false blocchiWeb=true
+12-20 15:59:11.490   548   843 D ConnectivityService: requestNetwork for uid/pid:10209/2709 activeRequest: null callbackRequest: 100 [NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-20 15:59:11.499   548   708 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.499   548   708 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.499   548   708 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.499   548   708 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=101, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.santoromatteo91.sbarramento UnderlyingNetworks: Null] ]
+12-20 15:59:11.585   548   584 I Vpn     : Switched from [Legacy VPN] to io.github.santoromatteo91.sbarramento
+12-20 15:59:11.649   548  2039 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{102}  handle{441492361229}  ni{VPN CONNECTING extra: VPN:io.github.santoromatteo91.sbarramento} created=2026-12-20T15:59:11.645Z Score(Policies : IS_UNMETERED&IS_VPN ; KeepConnected : 0)   lp{{InterfaceName: tun0 LinkAddresses: [ 10.77.0.2/32 ] DnsAddresses: [ /10.77.0.1 ] Domains:  MTU: 1500 Routes: [ 10.77.0.1/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED TransportInfo: <VpnTransportInfo{type=1, sessionId=Sbarramento, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-10208, 10210-20208, 20210-99999}> OwnerUid: 10209 AdminUids: [10209] UnderlyingNetworks: Null]}  factorySerialNumber=2}
+12-20 15:59:11.650   548  2039 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun0
+12-20 15:59:11.652  2709  2781 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-20 15:59:11.933  2709  2781 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.70, 23.214.22.138, 23.214.22.146]]
+12-20 15:59:12.122   548  2292 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun1
+12-20 15:59:12.123  2709  2781 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=4+0 errore=null
+12-20 15:59:12.258   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:12.336   942   952 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:14.615  1283  1291 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:17.243  2709  3167 D ProfileInstaller: Installing profile for io.github.santoromatteo91.sbarramento
+12-20 15:59:25.794   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 15:59:36.529   548   584 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun0
+12-20 15:59:36.530  2709  2781 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-20 16:00:11.389  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:01:11.392  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:02:11.394  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:02:16.842  2709  2781 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.70, 23.214.22.138, 23.214.22.146, 184.30.150.112, 184.30.150.115]]
+12-20 16:03:11.396  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:03:14.127   548   572 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk' with 1 weak references
+12-20 16:04:11.402  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:05:11.403  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:05:22.405  2709  2781 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[184.30.150.74, 184.30.150.70, 23.214.22.138, 23.214.22.146, 184.30.150.112, 184.30.150.115, 184.30.150.203, 184.30.150.200, 23.214.22.111, 23.214.22.103]]
+12-20 16:06:04.002  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=blocco
+12-20 16:06:04.002  2709  2709 I Sbarramento: sincronizza serveVpn=false serveApp=false
+12-20 16:06:04.002  2709  2709 I Sbarramento: vpn: chiusura. richieste=24 bloccate=1 inoltrate=23 fallite=0 rifiutate=1 ultimoErrore=
+12-20 16:06:11.405  2709  2709 I Sbarramento: ricevitore: azione=null id=1 tipo=sveglia
+12-20 16:06:31.416   548   661 D ActivityManager: freezing 2709 io.github.santoromatteo91.sbarramento
+12-20 16:06:37.796   548   837 I ActivityManager: Force stopping io.github.santoromatteo91.sbarramento appid=10209 user=0: from pid 3776
+12-20 16:06:37.797   548   837 I ActivityManager: Killing 2709:io.github.santoromatteo91.sbarramento/u0a209 (adj 905): stop io.github.santoromatteo91.sbarramento due to from pid 3776
+12-20 16:06:37.804   548   837 I AppsFilter: interaction: PackageSetting{f914b76 com.android.microdroid.empty_payload/10204} -> PackageSetting{2baf889 io.github.santoromatteo91.sbarramento/10209} BLOCKED
+12-20 16:06:37.814   548   740 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package io.github.santoromatteo91.sbarramento isStopped true
+12-20 16:06:37.815   938   938 D CarrierSvcBindHelper: onHandleForceStop: [io.github.santoromatteo91.sbarramento]
+12-20 16:06:37.833   548   843 V ActivityManager: Got obituary of 2709:io.github.santoromatteo91.sbarramento
+12-20 16:06:38.076   548   843 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-20 16:06:38.077   801   834 V WindowManagerShell: Transition requested (#12): android.os.BinderProxy@80fc027 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity } baseActivity=ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity} topActivity=ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity} numActivities=1 lastActiveTime=497817 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6ae2d4} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{2975c7d com.example.sbarramento.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-20 16:06:38.084   548   639 I AppsFilter: interaction: PackageSetting{f914b76 com.android.microdroid.empty_payload/10204} -> PackageSetting{a29b08 io.github.santoromatteo91.sbarramento/10209} BLOCKED
+12-20 16:06:38.086  1256  1256 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=19, baseIntent=Intent { flg=0x10000000 cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity }
+12-20 16:06:38.102   548   740 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package io.github.santoromatteo91.sbarramento isStopped false
+12-20 16:06:38.135   548   639 D CoreBackPreview: Window{507c320 u0 Splash Screen io.github.santoromatteo91.sbarramento}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9ac5e9e, mPriority=0, mIsAnimationCallback=false}
+12-20 16:06:38.188   548   603 I ActivityManager: Start proc 3810:io.github.santoromatteo91.sbarramento/u0a209 for next-top-activity {io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity}
+12-20 16:06:38.428   548   590 V WindowManager: Sent Transition (#12) createdAt=12-20 16:06:38.069 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity } baseActivity=ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity} topActivity=ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity} numActivities=1 lastActiveTime=497817 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1b7929b Task{663f28f #19 type=standard A=10209:io.github.santoromatteo91.sbarramento}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8b6d638 com.example.sbarramento.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-20 16:06:38.428   548   590 V WindowManager:         {WCT{RemoteToken{1b7929b Task{663f28f #19 type=standard A=10209:io.github.santoromatteo91.sbarramento}}} m=OPEN f=NONE leash=Surface(name=Task=19)/@0x6851595 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-20 16:06:38.818  3810  3810 W ziparchive: Unable to open '/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.dm': No such file or directory
+12-20 16:06:38.818  3810  3810 W ziparchive: Unable to open '/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.dm': No such file or directory
+12-20 16:06:39.188  3810  3810 D nativeloader: Configuring clns-7 for other apk /data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/lib/x86_64:/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.santoromatteo91.sbarramento
+12-20 16:06:39.217  3810  3810 I Sbarramento: ricevitore: azione=android.intent.action.BOOT_COMPLETED id=-1 tipo=null
+12-20 16:06:39.228  3810  3810 I Sbarramento: sincronizza serveVpn=false serveApp=true
+12-20 16:06:39.232   548  2038 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.santoromatteo91.sbarramento; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.santoromatteo91.sbarramento/com.example.sbarramento.BloccoAppService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-20 16:06:39.557   548   639 D CoreBackPreview: Window{bac4357 u0 io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b532d29, mPriority=0, mIsAnimationCallback=false}
+12-20 16:06:40.838   548   590 W ziparchive: Unable to open '/data/app/~~ASzvMbv6ZzR_E1QhelDfvg==/io.github.santoromatteo91.sbarramento-0LABvJLAgbFotODgrofDGg==/base.dm': No such file or directory
+12-20 16:06:40.839   548   590 I ActivityTaskManager: Displayed io.github.santoromatteo91.sbarramento/com.example.sbarramento.MainActivity for user 0: +2s771ms
+12-20 16:06:40.853  3810  3810 I Sbarramento: sincronizza serveVpn=false serveApp=true
+12-20 16:06:40.868   548   843 D CoreBackPreview: Window{507c320 u0 Splash Screen io.github.santoromatteo91.sbarramento EXITING}: Setting back callback null
+12-20 16:06:40.870   548   639 W InputManager-JNI: Input channel object '507c320 Splash Screen io.github.santoromatteo91.sbarramento (client)' was disposed without first being removed with the input manager!
+12-20 16:06:40.899  3810  3837 I Sbarramento: blocco app: in primo piano io.github.santoromatteo91.sbarramento
+12-20 16:06:41.067   548   680 I ImeTracker: io.github.santoromatteo91.sbarramento:f618748a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-20 16:06:41.067   548   680 I ImeTracker: io.github.santoromatteo91.sbarramento:f618748a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 16:06:41.086  1259  1259 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.santoromatteo91.sbarramento, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-20 16:06:41.094   548   837 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.santoromatteo91.sbarramento and userId: 0
+12-20 16:06:44.431  3810  3849 D ProfileInstaller: Installing profile for io.github.santoromatteo91.sbarramento
+12-20 16:06:47.213  3810  3837 I Sbarramento: blocco app: in primo piano com.google.android.apps.nexuslauncher
+12-20 16:06:47.410   548   590 V WindowManager:         {WCT{RemoteToken{1b7929b Task{663f28f #19 type=standard A=10209:io.github.santoromatteo91.sbarramento}}} m=TO_BACK f=NONE leash=Surface(name=Task=19)/@0x6851595 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-20 16:06:50.236  3867  3867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-20 16:06:50.240  3867  3867 I AndroidRuntime: Using default boot image
+12-20 16:06:50.240  3867  3867 I AndroidRuntime: Leaving lock profiling enabled
+12-20 16:06:50.378  3867  3867 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-20 16:06:50.428  3867  3867 I AndroidRuntime: VM exiting with result code 0.
+12-20 16:06:50.763  3810  3837 I Sbarramento: blocco app: in primo piano null
+12-20 16:06:51.466  3810  3837 I Sbarramento: blocco app: in primo piano com.google.android.deskclock
+12-20 16:06:51.482  3810  3810 I Sbarramento: blocco app: avviso mostrato per com.google.android.deskclock
+12-20 16:06:51.484   548  2039 W AppOps  : Noting op not finished: uid 10209 pkg io.github.santoromatteo91.sbarramento code 24 startTime of in progress event=1797782811480
+12-20 16:06:51.484   548  2039 W ActivityTaskManager: Background activity start for io.github.santoromatteo91.sbarramento allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-20 16:06:51.498   548  2039 D CoreBackPreview: Window{fc83257 u0 io.github.santoromatteo91.sbarramento}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c613cba, mPriority=0, mIsAnimationCallback=false}
+12-20 16:06:52.230  3810  3837 I Sbarramento: blocco app: in primo piano com.google.android.apps.nexuslauncher
+12-20 16:06:52.458   548   680 I ImeTracker: io.github.santoromatteo91.sbarramento:93205d03: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-20 16:06:52.458   548   680 I ImeTracker: io.github.santoromatteo91.sbarramento:93205d03: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 16:06:52.465  1259  1259 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.santoromatteo91.sbarramento, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-20 16:06:52.469   548  1810 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.santoromatteo91.sbarramento and userId: 0
+12-20 16:06:56.818  3936  3936 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-20 16:06:56.822  3936  3936 I AndroidRuntime: Using default boot image
+12-20 16:06:56.822  3936  3936 I AndroidRuntime: Leaving lock profiling enabled
+12-20 16:06:56.908  3936  3936 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 16:06:57.944  3936  3936 D AndroidRuntime: Shutting down VM
+12-20 16:06:58.896  3963  3963 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-20 16:06:58.899  3963  3963 I AndroidRuntime: Using default boot image
+12-20 16:06:58.899  3963  3963 I AndroidRuntime: Leaving lock profiling enabled
+12-20 16:06:58.977  3963  3963 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 16:07:00.018  3963  3963 D AndroidRuntime: Shutting down VM
+12-20 16:07:00.979   548   837 D CoreBackPreview: Window{fc83257 u0 io.github.santoromatteo91.sbarramento}: Setting back callback null
+12-20 16:07:00.979   548   837 W InputManager-JNI: Input channel object 'fc83257 io.github.santoromatteo91.sbarramento (client)' was disposed without first being removed with the input manager!
+12-20 16:07:04.830  3992  3992 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-20 16:07:04.834  3992  3992 I AndroidRuntime: Using default boot image
+12-20 16:07:04.834  3992  3992 I AndroidRuntime: Leaving lock profiling enabled
+12-20 16:07:04.918  3992  3992 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 16:07:05.944  3992  3992 D AndroidRuntime: Shutting down VM
+12-20 16:07:06.885  4009  4009 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-20 16:07:06.887  4009  4009 I AndroidRuntime: Using default boot image
+12-20 16:07:06.888  4009  4009 I AndroidRuntime: Leaving lock profiling enabled
+12-20 16:07:06.966  4009  4009 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-20 16:07:06.998  4009  4009 I AndroidRuntime: VM exiting with result code 0.
+12-20 16:07:07.651  3810  3837 I Sbarramento: blocco app: in primo piano com.google.android.deskclock
+12-20 16:07:07.689  3810  3810 I Sbarramento: blocco app: avviso mostrato per com.google.android.deskclock
+12-20 16:07:07.690   548  1810 W AppOps  : Noting op not finished: uid 10209 pkg io.github.santoromatteo91.sbarramento code 24 startTime of in progress event=1797782827687
+12-20 16:07:07.690   548  1810 W ActivityTaskManager: Background activity start for io.github.santoromatteo91.sbarramento allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-20 16:07:07.701   548  2292 D CoreBackPreview: Window{29864b u0 io.github.santoromatteo91.sbarramento}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b96df79, mPriority=0, mIsAnimationCallback=false}
+12-20 16:07:08.386  3810  3837 I Sbarramento: blocco app: in primo piano com.google.android.apps.nexuslauncher
+12-20 16:07:08.422   548   680 I ImeTracker: io.github.santoromatteo91.sbarramento:5a0e8f39: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-20 16:07:08.422   548   680 I ImeTracker: io.github.santoromatteo91.sbarramento:5a0e8f39: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 16:07:08.436  1259  1259 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.santoromatteo91.sbarramento, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-20 16:07:08.437   548  1810 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.santoromatteo91.sbarramento and userId: 0
+12-20 16:07:13.084  4029  4029 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-20 16:07:13.088  4029  4029 I AndroidRuntime: Using default boot image
+12-20 16:07:13.088  4029  4029 I AndroidRuntime: Leaving lock profiling enabled
+12-20 16:07:13.166  4029  4029 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 16:07:14.189  4029  4029 D AndroidRuntime: Shutting down VM
