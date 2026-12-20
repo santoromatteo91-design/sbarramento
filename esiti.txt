@@ -1,0 +1,55 @@
+OK | rete di base funzionante
+OK | senza blocco il sito è raggiungibile
+OK | Chrome: senza blocco la pagina del sito si carica (Access Denied|Access Denied|You don't have permission to access "http://www.planetwin365.it/" on this server.|Reference #18.6c6d3e17.1797781943.5e473ca1|https://errors.edgesuite.net/18.6c6d3e17.1797781943.5e473ca1|)
+OK | schermata iniziale: 3 pulsanti AVVIA BLOCCO
+OK | richiesta VPN di Android comparsa e accettata
+OK | app ancora aperta dopo AVVIA BLOCCO
+OK | avvio blocco: nessun errore registrato
+OK | tunnel VPN presente
+OK | [shell] il sito bloccato non si risolve
+OK | [shell] i siti non bloccati si risolvono (github.com -> 140.82.113.3)
+OK | [shell] www.google.com si risolve (142.251.157.119)
+OK | un sito non bloccato si apre (github.com:443, rc=0 in 0.1s)
+OK | appena partito il blocco l'indirizzo del sito è rifiutato (rc=1 in 0.0s)
+OK | Chrome: il sito bloccato non si apre (www.planetwin365.it|This site can’t be reached|Check if there is a typo in|www.planetwin365.it|)
+OK | Chrome: un sito non bloccato (example.com) si apre
+OK | con l'app in secondo piano i siti non bloccati si risolvono
+OK | con l'app in secondo piano il sito bloccato resta bloccato
+OK | con l'app in secondo piano un sito non bloccato si apre
+OK | Accessibilità: il sito bloccato aperto in Chrome viene riconosciuto
+OK | Accessibilità: compare l'avviso 'Sito bloccato'
+OK | Accessibilità: su un sito non bloccato non interviene
+OK | dopo il primo minuto e mezzo gli indirizzi tornano liberi per gli altri siti che li usano
+OK | Chrome: dopo il primo minuto e mezzo il sito resta bloccato (www.planetwin365.it|This site can’t be reached|Check if there is a typo in|www.planetwin365.it|)
+OK | con DNS privato dns.google i siti non bloccati si risolvono
+OK | con DNS privato dns.google un sito non bloccato si apre
+OK | con DNS privato dns.google il sito bloccato è rifiutato all'indirizzo (23.62.226.122, rc=1 in 0.0s)
+OK | con DNS privato one.one.one.one i siti non bloccati si risolvono
+OK | con DNS privato one.one.one.one un sito non bloccato si apre
+OK | con DNS privato one.one.one.one il sito bloccato è rifiutato all'indirizzo (23.43.51.113, rc=1 in 0.0s)
+OK | tornando a DNS privato automatico i siti si risolvono
+OK | tornando a DNS privato automatico il sito bloccato non si risolve
+OK | app ancora aperta dopo ATTIVA SVEGLIA
+OK | attiva sveglia: nessun errore registrato
+OK | allarmi programmati presso Android (righe: 12)
+OK | toccando BLOCCO ATTIVO non compare nessuna richiesta di annullamento
+OK | dopo il tocco il blocco resta attivo (tunnel VPN presente)
+OK | dopo il tocco il sito resta bloccato
+OK | nelle Impostazioni non c'è più l'interruttore per annullare
+OK | aprendo l'app con un blocco in corso il filtro si accende
+OK | apertura con blocco in corso: nessun errore registrato
+OK | dopo il riavvio gli allarmi sono riprogrammati (righe: 12)
+OK | dopo il riavvio il filtro riparte da solo
+OK | dopo il riavvio il sito bloccato non si risolve
+OK | dopo il riavvio i siti non bloccati si risolvono
+OK | la sveglia suona dopo il riavvio (notifica con la nota)
+OK | la notifica della sveglia riporta la nota
+OK | a fine blocco arriva la notifica 'Blocco terminato'
+OK | a fine blocco il tunnel VPN si chiude
+OK | a fine blocco il sito torna raggiungibile (23.223.241.136)
+OK | riavvio, sveglia e fine blocco: nessun errore registrato
+OK | aprendo un'app bloccata compare l'avviso 'App bloccata'
+OK | l'app bloccata viene chiusa e si torna alla Home
+OK | 'Ho capito' toglie l'avviso
+OK | riaprendo l'app bloccata l'avviso ricompare
+OK | blocco app: nessun errore registrato

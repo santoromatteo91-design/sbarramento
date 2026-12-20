@@ -1,0 +1,600 @@
+12-20 15:55:46.734  3634  6391 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-20 15:55:46.823   447  6402 I resolv  : GetAddrInfoHandler::run: {100 786532 102 917606 10147 0}
+12-20 15:55:46.824   447  6403 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:55:46.824   447  6404 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:55:46.824   447  6405 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10216 0}
+12-20 15:55:46.826   447  6406 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10216 0}
+12-20 15:55:46.836   447  6405 I resolv  : res_nsend: used send_dg 93 terrno: 0
+12-20 15:55:46.837   447  6403 I resolv  : res_nsend: used send_dg 93 terrno: 0
+12-20 15:55:46.837   447  6403 I resolv  : doQuery: rcode=0, ancount=2, return value=93
+12-20 15:55:46.838   447  6406 I resolv  : res_nsend: used send_dg 81 terrno: 0
+12-20 15:55:46.838   447  6404 I resolv  : res_nsend: used send_dg 81 terrno: 0
+12-20 15:55:46.838   447  6404 I resolv  : doQuery: rcode=0, ancount=2, return value=81
+12-20 15:55:47.053   447  6410 I resolv  : GetAddrInfoHandler::run: {100 786532 102 917606 10147 0}
+12-20 15:55:47.053   447  6411 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:55:47.054   447  6412 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:55:47.054   447  6413 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10216 0}
+12-20 15:55:47.056   447  6414 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10216 0}
+12-20 15:55:47.065   447  6414 I resolv  : res_nsend: used send_dg 187 terrno: 0
+12-20 15:55:47.066   447  6412 I resolv  : res_nsend: used send_dg 187 terrno: 0
+12-20 15:55:47.066   447  6412 I resolv  : doQuery: rcode=0, ancount=8, return value=187
+12-20 15:55:47.084   447  6413 I resolv  : res_nsend: used send_dg 283 terrno: 0
+12-20 15:55:47.085   447  6411 I resolv  : res_nsend: used send_dg 283 terrno: 0
+12-20 15:55:47.085   447  6411 I resolv  : doQuery: rcode=0, ancount=8, return value=283
+12-20 15:55:47.720  3634  6398 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-20 15:55:48.900   447   470 I netd    : networkSetPermissionForNetwork(101, 1) <1.61ms>
+12-20 15:55:48.921   447   470 I netd    : tetherGetStats() -> {[]} <0.75ms>
+12-20 15:55:48.994  1319  3015 W GetConfigSnapshotOp: Succeeded but not registered: com.google.android.platform.com_android_resolv [CONTEXT service_id=51 ]
+12-20 15:55:48.995  1319  6407 W PlatformConfigurator: Committing snapshot for com_android_resolv failed [CONTEXT service_id=204 ]
+12-20 15:55:49.315  1319  1581 W GetConfigSnapshotOp: Succeeded but not registered: com.google.android.platform.intentresolver [CONTEXT service_id=51 ]
+12-20 15:55:50.972   447   470 I netd    : networkSetPermissionForNetwork(101, 0) <0.77ms>
+12-20 15:55:50.975  1125  5366 D NetworkMonitor/102: Network would not satisfy default request, resolving private DNS
+12-20 15:55:51.130   447  6436 I resolv  : GetAddrInfoHandler::run: {100 100 102 917606 10160 0}
+12-20 15:55:51.131   447  6437 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:55:51.131   447  6438 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:55:51.132   447  6437 I resolv  : res_nsend: used send_dg 37 terrno: 0
+12-20 15:55:51.133   447  6437 I resolv  : doQuery: rcode=3, ancount=0, return value=37
+12-20 15:55:51.134   447  6438 I resolv  : res_nsend: used send_dg 37 terrno: 0
+12-20 15:55:51.134   447  6438 I resolv  : doQuery: rcode=3, ancount=0, return value=37
+12-20 15:55:51.149   447  6448 I resolv  : GetAddrInfoHandler::run: {100 100 102 917606 10160 0}
+12-20 15:55:51.149   447  6450 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:55:51.150   447  6449 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:55:51.150   447  6449 I resolv  : res_nsend: used send_dg 37 terrno: 0
+12-20 15:55:51.150   447  6449 I resolv  : doQuery: rcode=3, ancount=0, return value=37
+12-20 15:55:51.152   447  6450 I resolv  : res_nsend: used send_dg 37 terrno: 0
+12-20 15:55:51.152   447  6450 I resolv  : doQuery: rcode=3, ancount=0, return value=37
+12-20 15:55:51.158   447   470 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-20 15:55:51.165   447  6451 I resolv  : GetAddrInfoHandler::run: {100 100 102 917606 10160 0}
+12-20 15:55:51.166   447  6452 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:55:51.166   447  6453 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:55:51.167   447  6452 I resolv  : res_nsend: used send_dg 37 terrno: 0
+12-20 15:55:51.167   447  6452 I resolv  : doQuery: rcode=3, ancount=0, return value=37
+12-20 15:55:51.169   447  6453 I resolv  : res_nsend: used send_dg 37 terrno: 0
+12-20 15:55:51.169   447  6453 I resolv  : doQuery: rcode=3, ancount=0, return value=37
+12-20 15:55:54.882   447   470 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-20 15:55:56.786  6463  6463 I AconfigPackage: com.android.intentresolver is mapped to system
+12-20 15:55:58.774   447   470 I netd    : tetherGetStats() -> {[]} <1.26ms>
+12-20 15:56:02.046   632   931 W DnsManager: updatePrivateDns(101, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.046   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [0], meteredNetwork: true, dohParams: null, interfaceNames: [eth0]})
+12-20 15:56:02.046   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.046   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0], meteredNetwork: true, dohParams: (null), interfaceNames: [eth0]}) <0.13ms>
+12-20 15:56:02.046   447  6496 W resolv  : Validating DnsTlsServer {10.0.2.3/} with mark 0xf0065
+12-20 15:56:02.046   447  6496 I resolv  : Connecting to {10.0.2.3/} with mark 0xf0065
+12-20 15:56:02.048   447  6496 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:02.048   447  6496 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-20 15:56:02.048   447  6496 W resolv  : TLS Handshake failed
+12-20 15:56:02.048   447  6496 W resolv  : query failed
+12-20 15:56:02.048   447  6496 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-20 15:56:02.049   447  6496 W resolv  : Validation failed
+12-20 15:56:02.050   632   931 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.050   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1], meteredNetwork: false, dohParams: null, interfaceNames: [wlan0]})
+12-20 15:56:02.050   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.050   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.10ms>
+12-20 15:56:02.050   632   931 W DnsManager: updatePrivateDns(102, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.050   447  6497 W resolv  : Validating DnsTlsServer {10.0.2.3/} with mark 0xf0064
+12-20 15:56:02.050   447  6497 I resolv  : Connecting to {10.0.2.3/} with mark 0xf0064
+12-20 15:56:02.051   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: , tlsServers: [10.77.0.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun0]})
+12-20 15:56:02.051   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.051   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: , tlsServers: [10.77.0.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun0]}) <0.08ms>
+12-20 15:56:02.051   447  6497 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.051   447  6498 W resolv  : Validating DnsTlsServer {10.77.0.1/} with mark 0xf0066
+12-20 15:56:02.051   447  6498 I resolv  : Connecting to {10.77.0.1/} with mark 0xf0066
+12-20 15:56:02.051   447  6498 I resolv  :  SSL_connect returned -1 with mark 0xf0066
+12-20 15:56:02.052   447  6498 I resolv  :  SSL_connect returned -1 with mark 0xf0066
+12-20 15:56:02.052   447  6498 W resolv  : SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-20 15:56:02.052   447  6498 W resolv  : TLS Handshake failed
+12-20 15:56:02.052   447  6498 W resolv  : query failed
+12-20 15:56:02.052   447  6498 W resolv  : validateDnsTlsServer returned 0 for {10.77.0.1/}
+12-20 15:56:02.052   447  6498 W resolv  : Validation failed
+12-20 15:56:02.077   632   931 W DnsManager: updatePrivateDns(101, PrivateDnsConfig{strict:dns.google/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.078   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [0], meteredNetwork: true, dohParams: null, interfaceNames: [eth0]})
+12-20 15:56:02.078   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.078   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0], meteredNetwork: true, dohParams: (null), interfaceNames: [eth0]}) <0.09ms>
+12-20 15:56:02.078   447  6505 I resolv  : ResNSendHandler::run: 4 / {101 983141 101 983141 1073 1}
+12-20 15:56:02.080   447  6505 I resolv  : res_nsend: used send_dg 84 terrno: 0
+12-20 15:56:02.080   447  6505 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x7e2451acea50) ? IGNORING ADD
+12-20 15:56:02.080   632   931 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{strict:dns.google/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.080   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1], meteredNetwork: false, dohParams: null, interfaceNames: [wlan0]})
+12-20 15:56:02.080   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.080   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.10ms>
+12-20 15:56:02.081   632   931 W DnsManager: updatePrivateDns(102, PrivateDnsConfig{strict:dns.google/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.082   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun0]})
+12-20 15:56:02.082   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.082   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun0]}) <0.04ms>
+12-20 15:56:02.083   447  6506 I resolv  : ResNSendHandler::run: 4 / {100 983140 100 983140 1073 1}
+12-20 15:56:02.086   447  6507 I resolv  : ResNSendHandler::run: 4 / {102 983142 102 983142 1073 1}
+12-20 15:56:02.086   447  6506 I resolv  : res_nsend: used send_dg 84 terrno: 0
+12-20 15:56:02.086   447  6506 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x7e2451acf070) ? IGNORING ADD
+12-20 15:56:02.086   447  6508 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10216 0}
+12-20 15:56:02.086   447  6508 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2451acf070
+12-20 15:56:02.087   447  6507 I resolv  : res_nsend: used send_dg 84 terrno: 0
+12-20 15:56:02.088   447  6509 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:02.089   447  6511 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:02.089   447  6510 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:02.089   447  6512 I resolv  : ResNSendHandler::run: 4 / {101 983141 101 983141 1073 1}
+12-20 15:56:02.090   447  6512 I resolv  : res_nsend: used send_dg 60 terrno: 0
+12-20 15:56:02.090   447  6512 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x7e2431ac5490) ? IGNORING ADD
+12-20 15:56:02.090   447  6513 I resolv  : ResNSendHandler::run: 4 / {100 983140 100 983140 1073 1}
+12-20 15:56:02.091   447  6514 I resolv  : ResNSendHandler::run: 4 / {102 983142 102 983142 1073 1}
+12-20 15:56:02.091   447  6513 I resolv  : res_nsend: used send_dg 60 terrno: 0
+12-20 15:56:02.091   447  6513 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x7e2431ac7410) ? IGNORING ADD
+12-20 15:56:02.091   447  6515 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10216 0}
+12-20 15:56:02.091   447  6515 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2431ac7410
+12-20 15:56:02.092   447  6514 I resolv  : res_nsend: used send_dg 60 terrno: 0
+12-20 15:56:02.092   632   931 W DnsManager: updatePrivateDns(101, PrivateDnsConfig{strict:dns.google/[/2001:4860:4860::8888, /2001:4860:4860::8844, /8.8.4.4, /8.8.8.8], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.092   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [8.8.4.4, 8.8.8.8], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [0], meteredNetwork: true, dohParams: null, interfaceNames: [eth0]})
+12-20 15:56:02.092   447   470 I resolv  : getDohIdentity: 8.8.8.8 dns.google
+12-20 15:56:02.092   447  6518 W resolv  : Validating DnsTlsServer {8.8.8.8/dns.google} with mark 0xf0065
+12-20 15:56:02.092   447  6516 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 0}
+12-20 15:56:02.092   447  6517 W resolv  : Validating DnsTlsServer {8.8.4.4/dns.google} with mark 0xf0065
+12-20 15:56:02.092   447  6517 I resolv  : Connecting to {8.8.4.4/dns.google} with mark 0xf0065
+12-20 15:56:02.092   447  6518 I resolv  : Connecting to {8.8.8.8/dns.google} with mark 0xf0065
+12-20 15:56:02.092   447   470 I resolv  : setDoh: Upgrading server to DoH: dns.google
+12-20 15:56:02.093   447  6517 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:02.093   447  6518 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:02.093   447  6519 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 0}
+12-20 15:56:02.094   447  6520 I resolv  : GetAddrInfoHandler::run: {102 983142 102 983142 1073 0}
+12-20 15:56:02.094   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [8.8.4.4, 8.8.8.8], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0], meteredNetwork: true, dohParams: (null), interfaceNames: [eth0]}) <1.98ms>
+12-20 15:56:02.095   447  6526 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:02.095   447  6523 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:02.095   447  6524 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:02.095   447  6525 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:02.095   447  6527 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:02.095   447  6522 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:02.096   447  6517 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:02.096   632   931 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{strict:dns.google/[/2001:4860:4860::8844, /2001:4860:4860::8888, /8.8.8.8, /8.8.4.4], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.097   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [8.8.8.8, 8.8.4.4], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1], meteredNetwork: false, dohParams: null, interfaceNames: [wlan0]})
+12-20 15:56:02.097   447   470 I resolv  : getDohIdentity: 8.8.8.8 dns.google
+12-20 15:56:02.097   447   470 I resolv  : setDoh: Upgrading server to DoH: dns.google
+12-20 15:56:02.097   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: dns.google, tlsServers: [8.8.8.8, 8.8.4.4], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.14ms>
+12-20 15:56:02.097   447  6529 W resolv  : Validating DnsTlsServer {8.8.8.8/dns.google} with mark 0xf0064
+12-20 15:56:02.097   447  6529 I resolv  : Connecting to {8.8.8.8/dns.google} with mark 0xf0064
+12-20 15:56:02.097   447  6529 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.097   632   931 W DnsManager: updatePrivateDns(102, PrivateDnsConfig{strict:dns.google/[/2001:4860:4860::8888, /2001:4860:4860::8844, /8.8.8.8, /8.8.4.4], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:02.097   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun0]})
+12-20 15:56:02.098   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.098   447  6528 W resolv  : Validating DnsTlsServer {8.8.4.4/dns.google} with mark 0xf0064
+12-20 15:56:02.098   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun0]}) <0.06ms>
+12-20 15:56:02.098   447  6528 I resolv  : Connecting to {8.8.4.4/dns.google} with mark 0xf0064
+12-20 15:56:02.098   447  6528 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.101   447  6517 I resolv  :  SSL_connect returned 1 with mark 0xf0065
+12-20 15:56:02.102   447  6518 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:02.102   447  6529 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.104   447  6528 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.107   447  6518 I resolv  :  SSL_connect returned 1 with mark 0xf0065
+12-20 15:56:02.108   447  6528 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.108   447  6529 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.108   447  6529 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:02.109   447  6528 I resolv  :  SSL_connect returned 1 with mark 0xf0064
+12-20 15:56:02.110   447  6529 I resolv  :  SSL_connect returned 1 with mark 0xf0064
+12-20 15:56:02.124   447  6530 I resolv  : Disconnecting {8.8.4.4/dns.google}, mark 0xf0065
+12-20 15:56:02.124   447  6517 W resolv  : validateDnsTlsServer returned 1 for {8.8.4.4/dns.google}
+12-20 15:56:02.124   447  6517 W resolv  : Validation success
+12-20 15:56:02.128   447  6531 I resolv  : Disconnecting {8.8.8.8/dns.google}, mark 0xf0065
+12-20 15:56:02.128   447  6518 W resolv  : validateDnsTlsServer returned 1 for {8.8.8.8/dns.google}
+12-20 15:56:02.128   447  6518 W resolv  : Validation success
+12-20 15:56:02.131   447  6521 I resolv  : onDohStatusUpdate: 101, 1, 8.8.8.8, dns.google
+12-20 15:56:02.131   447  6533 I resolv  : Disconnecting {8.8.8.8/dns.google}, mark 0xf0064
+12-20 15:56:02.131   447  6529 W resolv  : validateDnsTlsServer returned 1 for {8.8.8.8/dns.google}
+12-20 15:56:02.132   447  6529 W resolv  : Validation success
+12-20 15:56:02.134   447  6532 I resolv  : Disconnecting {8.8.4.4/dns.google}, mark 0xf0064
+12-20 15:56:02.134   447  6528 W resolv  : validateDnsTlsServer returned 1 for {8.8.4.4/dns.google}
+12-20 15:56:02.134   447  6528 W resolv  : Validation success
+12-20 15:56:02.140   447  6521 I resolv  : onDohStatusUpdate: 100, 1, 8.8.8.8, dns.google
+12-20 15:56:02.206   447  6511 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.206   447  6511 I resolv  : doQuery: rcode=0, ancount=2, return value=468
+12-20 15:56:02.207   447  6510 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.207   447  6510 I resolv  : doQuery: rcode=0, ancount=0, return value=468
+12-20 15:56:02.207   447  6534 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:02.208   447  6535 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:02.208   447  6536 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:02.217   447  6523 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.217   447  6523 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:02.218   447  6527 I resolv  : res_doh_send: Https query result: 468, netid=101
+12-20 15:56:02.218   447  6527 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:02.219   447  6522 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.219   447  6522 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:02.224   447  6536 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.224   447  6536 I resolv  : doQuery: rcode=0, ancount=4, return value=468
+12-20 15:56:02.225   447  6526 I resolv  : res_doh_send: Https query result: 468, netid=101
+12-20 15:56:02.225   447  6526 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:02.581   447  6535 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.581   447  6535 I resolv  : doQuery: rcode=0, ancount=2, return value=468
+12-20 15:56:02.582   447  6537 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:02.582   447  6538 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:02.582   447  6539 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:02.605   447  6538 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.605   447  6538 I resolv  : doQuery: rcode=0, ancount=2, return value=468
+12-20 15:56:02.795   447  6539 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:02.796   447  6539 I resolv  : doQuery: rcode=0, ancount=4, return value=468
+12-20 15:56:02.796  4988  5359 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[23.45.12.24, 23.45.12.40, 23.62.226.118, 23.62.226.122]]
+12-20 15:56:02.801   632  2051 D VpnJni  : Address added on tun1: 10.77.0.2/32
+12-20 15:56:02.802   632  2051 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun1
+12-20 15:56:02.803  4988  5359 I Sbarramento: vpn: tunnel creato filtraNomi=false dnsPrivato=dns.google indirizzi=4+0 errore=null
+12-20 15:56:02.804   447   470 I netd    : networkAddInterface(102, tun1) <1.68ms>
+12-20 15:56:02.805   447   470 I netd    : wakeupAddInterface(tun1, 441492361229:tun1, -2147483648, -2147483648) <0.31ms>
+12-20 15:56:02.806   447   470 I netd    : wakeupDelInterface(tun0, 441492361229:tun0, -2147483648, -2147483648) <0.27ms>
+12-20 15:56:02.807   447   470 I netd    : networkRemoveInterface(102, tun0) <0.56ms>
+12-20 15:56:02.807   447   470 I netd    : interfaceSetMtu(tun1, 1500) <0.07ms>
+12-20 15:56:02.807   447   470 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.45.12.24/32, ifName: tun1, nextHop: , mtu: 0}) <0.05ms>
+12-20 15:56:02.807   447   470 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.45.12.40/32, ifName: tun1, nextHop: , mtu: 0}) <0.04ms>
+12-20 15:56:02.807   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.62.226.118/32, ifName: tun1, nextHop: , mtu: 0}) <0.03ms>
+12-20 15:56:02.807   447   470 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.62.226.122/32, ifName: tun1, nextHop: , mtu: 0}) <0.02ms>
+12-20 15:56:02.808   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 10.77.0.2/32, ifName: tun1, nextHop: , mtu: 0}) <0.03ms>
+12-20 15:56:02.808   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:02.808   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 10.77.0.2/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:02.808   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:02.808   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 10.77.0.1/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:02.808   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun1]})
+12-20 15:56:02.808   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:02.808   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: dns.google, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun1]}) <0.05ms>
+12-20 15:56:02.815   447   469 I netd    : tetherGetStats() -> {[]} <0.59ms>
+12-20 15:56:02.819   447   469 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.27ms>
+12-20 15:56:02.820   447   469 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.23ms>
+12-20 15:56:02.822   447   469 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.17ms>
+12-20 15:56:02.822   447   469 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.16ms>
+12-20 15:56:02.846   447   469 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-20 15:56:06.300   447  6525 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-20 15:56:06.300   447  6524 I resolv  : doQuery: rcode=0, ancount=0, return value=-110
+12-20 15:56:06.300  1125  5366 D NetworkMonitor/102: PROBE_PRIVDNS 23feff81-dnsotls-ds.metric.gstatic.com 4206732us - Error: Unable to resolve host "23feff81-dnsotls-ds.metric.gstatic.com": No address associated with hostname
+12-20 15:56:06.308  1319  1943 I NearbyMediums: WifiNetwork defaultNetworkCallback onCapabilitiesChanged network:102 [ WIFI VPN ] isNonBypassable:true
+12-20 15:56:06.310   632   931 D ConnectivityService: handleNetworkUnvalidated [102 WIFI|VPN] cap=[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=Sbarramento, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-10215, 10217-20215, 20217-99999}> OwnerUid: 10216 AdminUids: [10216] PrivateDnsBroken UnderlyingNetworks: [100]]
+12-20 15:56:06.328  3634  4169 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=null, bypassable=false longLivedTcpConnectionsExpensive=false}> PrivateDnsBroken UnderlyingNetworks: Null]
+12-20 15:56:06.338   447   469 I netd    : tetherGetStats() -> {[]} <0.35ms>
+12-20 15:56:07.304   447  6566 I resolv  : GetAddrInfoHandler::run: {102 983142 100 983140 1073 0}
+12-20 15:56:07.304   447  6567 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:07.305   447  6568 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:07.336   447  6567 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:07.336   447  6567 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:07.346   447  6568 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:07.346   447  6568 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:07.356  1319  1943 I NearbyMediums: WifiNetwork defaultNetworkCallback onCapabilitiesChanged network:102 [ WIFI VPN ] isNonBypassable:true
+12-20 15:56:07.521   447   469 I netd    : tetherGetStats() -> {[]} <0.80ms>
+12-20 15:56:07.683   447  6576 I resolv  : GetAddrInfoHandler::run: {100 786532 100 917604 10147 0}
+12-20 15:56:07.695   447  6577 I resolv  : GetAddrInfoHandler::run: {100 786532 100 917604 10147 0}
+12-20 15:56:07.695   447  6578 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:07.695   447  6579 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:07.711   447  6579 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:07.711   447  6579 I resolv  : doQuery: rcode=0, ancount=8, return value=468
+12-20 15:56:07.717   447  6578 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:07.717   447  6578 I resolv  : doQuery: rcode=0, ancount=8, return value=468
+12-20 15:56:08.345  3634  6570 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-20 15:56:09.234   447   469 I netd    : tetherGetStats() -> {[]} <0.36ms>
+12-20 15:56:12.354   447   469 I netd    : tetherGetStats() -> {[]} <0.25ms>
+12-20 15:56:13.662   447   469 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-20 15:56:15.346   447   469 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-20 15:56:22.097   447  6586 I resolv  : GetHostByNameHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:22.097   447  6586 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:22.113   447  6586 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:22.630   447   469 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-20 15:56:23.131   447  6589 I resolv  : GetHostByNameHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:23.131   447  6589 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:23.146   447  6589 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:24.164   447  6592 I resolv  : GetHostByNameHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:24.164   447  6592 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:24.187   447  6592 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:25.230   447  6599 I resolv  : GetAddrInfoHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:25.230   447  6600 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:25.230   447  6601 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:25.230   447  6601 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611ad5850
+12-20 15:56:25.230   447  6601 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:25.246   447  6600 I resolv  : res_doh_send: Https query result: 468, netid=100
+12-20 15:56:25.246   447  6600 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:29.270   447   469 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-20 15:56:32.081   447  6497 W resolv  : SSL_connect write error 0, mark 0xf0064: Try again
+12-20 15:56:32.081   447  6497 W resolv  : TLS Handshake failed
+12-20 15:56:32.081   447  6497 W resolv  : query failed
+12-20 15:56:32.081   447  6497 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-20 15:56:32.081   447  6497 W resolv  : Server 10.0.2.3 was removed from the configuration
+12-20 15:56:32.081   447  6497 W resolv  : Validation failed
+12-20 15:56:32.690   632   931 W DnsManager: updatePrivateDns(101, PrivateDnsConfig{strict:one.one.one.one/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:32.691   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [0], meteredNetwork: true, dohParams: null, interfaceNames: [eth0]})
+12-20 15:56:32.691   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:32.691   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0], meteredNetwork: true, dohParams: (null), interfaceNames: [eth0]}) <0.09ms>
+12-20 15:56:32.691   447  6644 I resolv  : ResNSendHandler::run: 4 / {101 983141 101 983141 1073 1}
+12-20 15:56:32.695   632   931 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{strict:one.one.one.one/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:32.695   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1], meteredNetwork: false, dohParams: null, interfaceNames: [wlan0]})
+12-20 15:56:32.695   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:32.695   447  6645 I resolv  : ResNSendHandler::run: 4 / {100 983140 100 983140 1073 1}
+12-20 15:56:32.695   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.11ms>
+12-20 15:56:32.698   632   931 W DnsManager: updatePrivateDns(102, PrivateDnsConfig{strict:one.one.one.one/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:32.698   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun1]})
+12-20 15:56:32.699   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:32.699   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun1]}) <0.04ms>
+12-20 15:56:32.699   447  6647 I resolv  : ResNSendHandler::run: 4 / {102 983142 100 983140 1073 1}
+12-20 15:56:32.702   447  6647 I resolv  : res_nsend: used send_dg 89 terrno: 0
+12-20 15:56:32.703   447  6645 I resolv  : res_nsend: used send_dg 89 terrno: 0
+12-20 15:56:32.703   447  6645 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x7e2451ad5190) ? IGNORING ADD
+12-20 15:56:32.703   447  6644 I resolv  : res_nsend: used send_dg 89 terrno: 0
+12-20 15:56:32.707   447  6649 I resolv  : ResNSendHandler::run: 4 / {102 983142 100 983140 1073 1}
+12-20 15:56:32.708   447  6650 I resolv  : ResNSendHandler::run: 4 / {100 983140 100 983140 1073 1}
+12-20 15:56:32.709   447  6651 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:32.709   447  6652 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:32.709   447  6652 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611add550
+12-20 15:56:32.709   447  6652 I resolv  : doQuery: rcode=0, ancount=0, return value=468
+12-20 15:56:32.709   447  6653 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:32.710   447  6654 I resolv  : ResNSendHandler::run: 4 / {101 983141 101 983141 1073 1}
+12-20 15:56:32.724   447  6654 I resolv  : res_nsend: used send_dg 65 terrno: 0
+12-20 15:56:32.725   447  6649 I resolv  : res_nsend: used send_dg 65 terrno: 0
+12-20 15:56:32.725   447  6650 I resolv  : res_nsend: used send_dg 65 terrno: 0
+12-20 15:56:32.725   447  6650 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x7e2451ad2330) ? IGNORING ADD
+12-20 15:56:32.727   632   931 W DnsManager: updatePrivateDns(101, PrivateDnsConfig{strict:one.one.one.one/[/2606:4700:4700::1001, /2606:4700:4700::1111, /1.0.0.1, /1.1.1.1], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:32.727   447  6658 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 0}
+12-20 15:56:32.728   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [1.0.0.1, 1.1.1.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [0], meteredNetwork: true, dohParams: null, interfaceNames: [eth0]})
+12-20 15:56:32.728   447  6659 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:32.728   447  6660 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:32.728   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:32.728   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [1.0.0.1, 1.1.1.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0], meteredNetwork: true, dohParams: (null), interfaceNames: [eth0]}) <0.13ms>
+12-20 15:56:32.728   447  6661 W resolv  : Validating DnsTlsServer {1.0.0.1/one.one.one.one} with mark 0xf0065
+12-20 15:56:32.728   447  6661 I resolv  : Connecting to {1.0.0.1/one.one.one.one} with mark 0xf0065
+12-20 15:56:32.728   447  6662 W resolv  : Validating DnsTlsServer {1.1.1.1/one.one.one.one} with mark 0xf0065
+12-20 15:56:32.728   447  6662 I resolv  : Connecting to {1.1.1.1/one.one.one.one} with mark 0xf0065
+12-20 15:56:32.729   447  6661 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:32.729   447  6662 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:32.730   632   931 W DnsManager: updatePrivateDns(102, PrivateDnsConfig{strict:one.one.one.one/[/2606:4700:4700::1001, /2606:4700:4700::1111, /1.0.0.1, /1.1.1.1], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:32.730   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun1]})
+12-20 15:56:32.730   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:32.730   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: one.one.one.one, tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun1]}) <0.04ms>
+12-20 15:56:32.730   447  6663 I resolv  : GetAddrInfoHandler::run: {102 983142 100 983140 1073 0}
+12-20 15:56:32.730   447  6664 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:32.730   447  6665 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:32.731   632   931 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{strict:one.one.one.one/[/2606:4700:4700::1001, /2606:4700:4700::1111, /1.0.0.1, /1.1.1.1], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:32.731   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [1.0.0.1, 1.1.1.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1], meteredNetwork: false, dohParams: null, interfaceNames: [wlan0]})
+12-20 15:56:32.731   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:32.731   447  6666 W resolv  : Validating DnsTlsServer {1.0.0.1/one.one.one.one} with mark 0xf0064
+12-20 15:56:32.731   447  6666 I resolv  : Connecting to {1.0.0.1/one.one.one.one} with mark 0xf0064
+12-20 15:56:32.731   447  6668 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 0}
+12-20 15:56:32.731   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: one.one.one.one, tlsServers: [1.0.0.1, 1.1.1.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.41ms>
+12-20 15:56:32.731   447  6667 W resolv  : Validating DnsTlsServer {1.1.1.1/one.one.one.one} with mark 0xf0064
+12-20 15:56:32.732   447  6667 I resolv  : Connecting to {1.1.1.1/one.one.one.one} with mark 0xf0064
+12-20 15:56:32.732   447  6669 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:32.732   447  6670 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:32.732   447  6666 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.732   447  6667 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.742   447  6661 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:32.744   447  6666 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.746   447  6662 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:32.750   447  6667 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.754   447  6666 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.756   447  6666 I resolv  :  SSL_connect returned 1 with mark 0xf0064
+12-20 15:56:32.757   447  6661 I resolv  :  SSL_connect returned 1 with mark 0xf0065
+12-20 15:56:32.758   447  6662 I resolv  :  SSL_connect returned 1 with mark 0xf0065
+12-20 15:56:32.761   447  6667 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.763   447  6667 I resolv  :  SSL_connect returned 1 with mark 0xf0064
+12-20 15:56:32.775   447  6671 I resolv  : Disconnecting {1.0.0.1/one.one.one.one}, mark 0xf0065
+12-20 15:56:32.776   447  6672 I resolv  : Disconnecting {1.0.0.1/one.one.one.one}, mark 0xf0064
+12-20 15:56:32.776   447  6661 W resolv  : validateDnsTlsServer returned 1 for {1.0.0.1/one.one.one.one}
+12-20 15:56:32.776   447  6661 W resolv  : Validation success
+12-20 15:56:32.776   447  6666 W resolv  : validateDnsTlsServer returned 1 for {1.0.0.1/one.one.one.one}
+12-20 15:56:32.776   447  6666 W resolv  : Validation success
+12-20 15:56:32.777   447  6673 I resolv  : Disconnecting {1.1.1.1/one.one.one.one}, mark 0xf0065
+12-20 15:56:32.777   447  6662 W resolv  : validateDnsTlsServer returned 1 for {1.1.1.1/one.one.one.one}
+12-20 15:56:32.777   447  6662 W resolv  : Validation success
+12-20 15:56:32.785   447  6674 I resolv  : Disconnecting {1.1.1.1/one.one.one.one}, mark 0xf0064
+12-20 15:56:32.785   447  6667 W resolv  : validateDnsTlsServer returned 1 for {1.1.1.1/one.one.one.one}
+12-20 15:56:32.785   447  6667 W resolv  : Validation success
+12-20 15:56:32.810   447  6653 I resolv  : Transport is initialized with { -1, -1, -1ms } for server {1.0.0.1/one.one.one.one}
+12-20 15:56:32.810   447  6653 I resolv  : Connecting to {1.0.0.1/one.one.one.one} with mark 0xf0064
+12-20 15:56:32.810   447  6653 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.821   447  6653 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:32.828   447  6659 I resolv  : Transport is initialized with { -1, -1, -1ms } for server {1.0.0.1/one.one.one.one}
+12-20 15:56:32.828   447  6659 I resolv  : Connecting to {1.0.0.1/one.one.one.one} with mark 0xf0065
+12-20 15:56:32.828   447  6659 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:32.838   447  6659 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:32.849   447  6659 I resolv  :  SSL_connect returned 1 with mark 0xf0065
+12-20 15:56:32.866   447  6659 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:32.866   447  6659 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:32.893   447  6660 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:32.893   447  6660 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:33.150   447  6653 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:33.152   447  6653 I resolv  :  SSL_connect returned 1 with mark 0xf0064
+12-20 15:56:33.170   447  6665 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:33.170   447  6669 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:33.170   447  6669 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:33.171   447  6665 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:33.171   447  6670 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:33.171   447  6670 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:33.171   447  6664 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:33.171   447  6664 I resolv  : doQuery: rcode=0, ancount=1, return value=468
+12-20 15:56:33.175   447  6653 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:33.175   447  6653 I resolv  : doQuery: rcode=0, ancount=2, return value=468
+12-20 15:56:33.176   447  6677 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:33.176   447  6678 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:33.176   447  6679 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:33.176   447  6678 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611ad5210
+12-20 15:56:33.176   447  6678 I resolv  : doQuery: rcode=0, ancount=2, return value=468
+12-20 15:56:33.176   447  6679 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611ad2650
+12-20 15:56:33.176   447  6679 I resolv  : doQuery: rcode=0, ancount=4, return value=468
+12-20 15:56:33.177   447  6680 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:33.177   447  6681 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:33.177   447  6682 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:33.177   447  6681 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611ad32d0
+12-20 15:56:33.177   447  6681 I resolv  : doQuery: rcode=0, ancount=2, return value=468
+12-20 15:56:33.197   447  6682 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:33.197   447  6682 I resolv  : doQuery: rcode=0, ancount=4, return value=468
+12-20 15:56:33.198  4988  5359 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[23.45.12.24, 23.45.12.40, 23.62.226.118, 23.62.226.122, 23.43.51.113, 23.43.51.100]]
+12-20 15:56:33.200   632  1341 D VpnJni  : Address added on tun0: 10.77.0.2/32
+12-20 15:56:33.202   632  1341 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun0
+12-20 15:56:33.202  4988  5359 I Sbarramento: vpn: tunnel creato filtraNomi=false dnsPrivato=one.one.one.one indirizzi=6+0 errore=null
+12-20 15:56:33.204   447   469 I netd    : networkAddInterface(102, tun0) <2.09ms>
+12-20 15:56:33.206   447   469 I netd    : wakeupAddInterface(tun0, 441492361229:tun0, -2147483648, -2147483648) <0.36ms>
+12-20 15:56:33.206   447   469 I netd    : wakeupDelInterface(tun1, 441492361229:tun1, -2147483648, -2147483648) <0.27ms>
+12-20 15:56:33.207   447   469 I netd    : networkRemoveInterface(102, tun1) <0.52ms>
+12-20 15:56:33.207   447   469 I netd    : interfaceSetMtu(tun0, 1500) <0.08ms>
+12-20 15:56:33.207   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.45.12.24/32, ifName: tun0, nextHop: , mtu: 0}) <0.04ms>
+12-20 15:56:33.208   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.45.12.40/32, ifName: tun0, nextHop: , mtu: 0}) <0.03ms>
+12-20 15:56:33.208   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.62.226.118/32, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-20 15:56:33.208   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.62.226.122/32, ifName: tun0, nextHop: , mtu: 0}) <0.09ms>
+12-20 15:56:33.208   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.43.51.113/32, ifName: tun0, nextHop: , mtu: 0}) <0.06ms>
+12-20 15:56:33.208   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 23.43.51.100/32, ifName: tun0, nextHop: , mtu: 0}) <0.03ms>
+12-20 15:56:33.208   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 10.77.0.2/32, ifName: tun0, nextHop: , mtu: 0}) <0.15ms>
+12-20 15:56:33.208   447   469 E Netd    : interface tun1 not assigned to any netId
+12-20 15:56:33.209   447   469 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.62.226.118/32, ifName: tun1, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:33.209   447   469 E Netd    : interface tun1 not assigned to any netId
+12-20 15:56:33.209   447   469 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 10.77.0.2/32, ifName: tun1, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:33.209   447   469 E Netd    : interface tun1 not assigned to any netId
+12-20 15:56:33.209   447   469 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.45.12.24/32, ifName: tun1, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.02ms>
+12-20 15:56:33.209   447   470 E Netd    : interface tun1 not assigned to any netId
+12-20 15:56:33.209   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.45.12.40/32, ifName: tun1, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:33.209   447   469 E Netd    : interface tun1 not assigned to any netId
+12-20 15:56:33.209   447   469 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.62.226.122/32, ifName: tun1, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.02ms>
+12-20 15:56:33.222   447   469 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-20 15:56:33.224   447   469 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.34ms>
+12-20 15:56:33.225   447   469 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.33ms>
+12-20 15:56:33.226   447   469 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.22ms>
+12-20 15:56:33.227   447   469 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.26ms>
+12-20 15:56:33.242   447   469 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-20 15:56:34.362   447   469 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-20 15:56:41.410   447   469 I netd    : tetherGetStats() -> {[]} <0.41ms>
+12-20 15:56:41.458   447  6693 I resolv  : GetAddrInfoHandler::run: {100 786532 100 917604 10147 0}
+12-20 15:56:41.473   447  6694 I resolv  : GetAddrInfoHandler::run: {100 786532 100 917604 10147 0}
+12-20 15:56:41.473   447  6696 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:41.473   447  6696 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611ada030
+12-20 15:56:41.473   447  6696 I resolv  : doQuery: rcode=0, ancount=8, return value=468
+12-20 15:56:41.473   447  6695 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:41.473   447  6695 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611adf490
+12-20 15:56:41.473   447  6695 I resolv  : doQuery: rcode=0, ancount=8, return value=468
+12-20 15:56:42.116  3634  6685 I BugleClearcutLogger: qosTierResolver for LOG_SPEC_LEGACY_LOGGING is null. Using DEFAULT QoS tier as there's no specific QoS configuration for this log spec.
+12-20 15:56:42.859   447  6675 I resolv  : SSL remote close or read error.
+12-20 15:56:42.859   447  6675 I resolv  : Disconnecting {1.0.0.1/one.one.one.one}, mark 0xf0065
+12-20 15:56:43.189   447  6676 I resolv  : SSL remote close or read error.
+12-20 15:56:43.189   447  6676 I resolv  : Disconnecting {1.0.0.1/one.one.one.one}, mark 0xf0064
+12-20 15:56:47.442   447   469 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-20 15:56:49.118   447   469 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-20 15:56:52.735   447  6703 I resolv  : GetHostByNameHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:52.735   447  6703 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:52.735   447  6703 I resolv  : Transport is initialized with { -1, -1, -1ms } for server {1.0.0.1/one.one.one.one}
+12-20 15:56:52.735   447  6703 I resolv  : Connecting to {1.0.0.1/one.one.one.one} with mark 0xe0064
+12-20 15:56:52.736   447  6703 I resolv  :  SSL_connect returned -1 with mark 0xe0064
+12-20 15:56:52.751   447  6703 I resolv  :  SSL_connect returned -1 with mark 0xe0064
+12-20 15:56:53.251   447  6703 I resolv  :  SSL_connect returned -1 with mark 0xe0064
+12-20 15:56:53.253   447  6703 I resolv  :  SSL_connect returned 1 with mark 0xe0064
+12-20 15:56:53.268   447  6703 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:54.286   447  6707 I resolv  : GetHostByNameHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:54.286   447  6707 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:54.299   447  6707 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:55.316   447  6713 I resolv  : GetHostByNameHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:55.316   447  6713 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:55.339   447  6713 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:56.412   447  6720 I resolv  : GetAddrInfoHandler::run: {100 786532 100 917604 2000 0}
+12-20 15:56:56.412   447  6722 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:56.412   447  6721 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:56.412   447  6722 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2611ad2fb0
+12-20 15:56:56.412   447  6722 I resolv  : doQuery: rcode=0, ancount=4, return value=468
+12-20 15:56:56.426   447  6721 I resolv  : res_tls_send: TLS query result: 0
+12-20 15:56:56.426   447  6721 I resolv  : doQuery: rcode=0, ancount=4, return value=468
+12-20 15:56:56.450   447   469 I netd    : tetherGetStats() -> {[]} <0.52ms>
+12-20 15:56:56.530   632   931 W DnsManager: updatePrivateDns(101, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:56.530   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [0], meteredNetwork: true, dohParams: null, interfaceNames: [eth0]})
+12-20 15:56:56.530   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:56.530   447  6736 W resolv  : Validating DnsTlsServer {10.0.2.3/} with mark 0xf0065
+12-20 15:56:56.530   447  6736 I resolv  : Connecting to {10.0.2.3/} with mark 0xf0065
+12-20 15:56:56.531   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 101, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [0], meteredNetwork: true, dohParams: (null), interfaceNames: [eth0]}) <0.55ms>
+12-20 15:56:56.531   447  6736 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-20 15:56:56.531   447  6736 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-20 15:56:56.531   447  6736 W resolv  : TLS Handshake failed
+12-20 15:56:56.531   447  6736 W resolv  : query failed
+12-20 15:56:56.531   447  6736 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-20 15:56:56.531   447  6736 W resolv  : Validation failed
+12-20 15:56:56.532   632   931 W DnsManager: updatePrivateDns(100, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:56.532   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1], meteredNetwork: false, dohParams: null, interfaceNames: [wlan0]})
+12-20 15:56:56.532   447   469 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:56.532   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 100, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohParams: (null), interfaceNames: [wlan0]}) <0.14ms>
+12-20 15:56:56.532   447  6737 W resolv  : Validating DnsTlsServer {10.0.2.3/} with mark 0xf0064
+12-20 15:56:56.532   447  6737 I resolv  : Connecting to {10.0.2.3/} with mark 0xf0064
+12-20 15:56:56.533   447  6737 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-20 15:56:56.534   632   931 W DnsManager: updatePrivateDns(102, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-20 15:56:56.534   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: , tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun0]})
+12-20 15:56:56.535   447   469 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [], domains: [], tlsName: , tlsServers: [], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun0]}) <0.02ms>
+12-20 15:56:56.538   447  6738 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:56.538   447  6739 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:56.538   447  6740 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:56.538   447  6739 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2621ad9490
+12-20 15:56:56.538   447  6739 I resolv  : doQuery: rcode=0, ancount=0, return value=105
+12-20 15:56:56.701   447  6740 I resolv  : res_nsend: used send_dg 65 terrno: 0
+12-20 15:56:56.701   447  6740 I resolv  : doQuery: rcode=0, ancount=2, return value=65
+12-20 15:56:56.702   447  6741 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:56.702   447  6742 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:56.702   447  6742 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2441ad2170
+12-20 15:56:56.702   447  6742 I resolv  : doQuery: rcode=0, ancount=2, return value=178
+12-20 15:56:56.702   447  6743 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:56.892   447  6743 I resolv  : res_nsend: used send_dg 149 terrno: 0
+12-20 15:56:56.892   447  6743 I resolv  : doQuery: rcode=0, ancount=4, return value=149
+12-20 15:56:56.892   447  6744 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10216 0}
+12-20 15:56:56.893   447  6745 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 15:56:56.893   447  6746 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:56:56.893   447  6745 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2441ad4c10
+12-20 15:56:56.893   447  6745 I resolv  : doQuery: rcode=0, ancount=2, return value=174
+12-20 15:56:57.084   447  6746 I resolv  : res_nsend: used send_dg 145 terrno: 0
+12-20 15:56:57.084   447  6746 I resolv  : doQuery: rcode=0, ancount=4, return value=145
+12-20 15:56:57.085  4988  5359 I Sbarramento: vpn: indirizzi dei siti bloccati: [planetwin365.it=[23.45.12.24, 23.45.12.40, 23.62.226.118, 23.62.226.122, 23.43.51.113, 23.43.51.100]]
+12-20 15:56:57.087   632  1341 D VpnJni  : Address added on tun1: 10.77.0.2/32
+12-20 15:56:57.089   632  1341 I Vpn     : Established by io.github.santoromatteo91.sbarramento on tun1
+12-20 15:56:57.089  4988  5359 I Sbarramento: vpn: tunnel creato filtraNomi=true dnsPrivato=null indirizzi=0+0 errore=null
+12-20 15:56:57.091   447   469 I netd    : networkAddInterface(102, tun1) <2.43ms>
+12-20 15:56:57.091   447   469 I netd    : wakeupAddInterface(tun1, 441492361229:tun1, -2147483648, -2147483648) <0.51ms>
+12-20 15:56:57.092   447   470 I netd    : wakeupDelInterface(tun0, 441492361229:tun0, -2147483648, -2147483648) <0.15ms>
+12-20 15:56:57.092   447   470 I netd    : networkRemoveInterface(102, tun0) <0.46ms>
+12-20 15:56:57.093   447   469 I netd    : interfaceSetMtu(tun1, 1500) <0.06ms>
+12-20 15:56:57.093   447   469 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 10.77.0.1/32, ifName: tun1, nextHop: , mtu: 0}) <0.05ms>
+12-20 15:56:57.093   447   470 I netd    : networkAddRouteParcel(102, RouteInfoParcel{destination: 10.77.0.2/32, ifName: tun1, nextHop: , mtu: 0}) <0.04ms>
+12-20 15:56:57.093   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:57.093   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.43.51.100/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.02ms>
+12-20 15:56:57.093   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:57.093   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.62.226.118/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:57.093   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:57.093   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.45.12.24/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:57.093   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:57.093   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.45.12.40/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:57.093   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:57.093   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 10.77.0.2/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:57.093   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:57.093   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.62.226.122/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:57.094   447   470 E Netd    : interface tun0 not assigned to any netId
+12-20 15:56:57.094   447   470 I netd    : networkRemoveRouteParcel(102, RouteInfoParcel{destination: 23.43.51.113/32, ifName: tun0, nextHop: , mtu: 0}) -> ServiceSpecificException(19, "No such device") <0.01ms>
+12-20 15:56:57.094   632   931 D DnsManager: sendDnsConfigurationForNetwork(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: , tlsServers: [10.77.0.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: null, transportTypes: [1, 4], meteredNetwork: false, dohParams: null, interfaceNames: [tun1]})
+12-20 15:56:57.094   447   470 I resolv  : setDoh: No suitable DoH server found
+12-20 15:56:57.094   447  6748 W resolv  : Validating DnsTlsServer {10.77.0.1/} with mark 0xf0066
+12-20 15:56:57.094   447   470 I resolv  : resolv_set_nameservers: netid = 102, addr = 10.77.0.1
+12-20 15:56:57.094   447  6748 I resolv  : Connecting to {10.77.0.1/} with mark 0xf0066
+12-20 15:56:57.094   447   470 I netd    : setResolverConfiguration(ResolverParamsParcel{netId: 102, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.77.0.1], domains: [], tlsName: , tlsServers: [10.77.0.1], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1, 4], meteredNetwork: false, dohParams: (null), interfaceNames: [tun1]}) <0.13ms>
+12-20 15:56:57.094   447  6748 I resolv  :  SSL_connect returned -1 with mark 0xf0066
+12-20 15:56:57.094   447  6748 W resolv  : SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-20 15:56:57.094   447  6748 W resolv  : TLS Handshake failed
+12-20 15:56:57.094   447  6748 W resolv  : query failed
+12-20 15:56:57.094   447  6748 W resolv  : validateDnsTlsServer returned 0 for {10.77.0.1/}
+12-20 15:56:57.094   447  6748 W resolv  : Validation failed
+12-20 15:56:57.110   447   470 I netd    : tetherGetStats() -> {[]} <0.22ms>
+12-20 15:56:57.112   447   470 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.39ms>
+12-20 15:56:57.112   447   470 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.25ms>
+12-20 15:56:57.113   447   470 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.21ms>
+12-20 15:56:57.113   447   470 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.25ms>
+12-20 15:56:57.126   447   470 I netd    : tetherGetStats() -> {[]} <0.18ms>
+12-20 15:57:06.424   447  6704 I resolv  : SSL remote close or read error.
+12-20 15:57:06.424   447  6704 I resolv  : Disconnecting {1.0.0.1/one.one.one.one}, mark 0xe0064
+12-20 15:57:07.450   447   470 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-20 15:57:11.547   447  6752 I resolv  : GetHostByNameHandler::run: {100 786532 102 917606 2000 0}
+12-20 15:57:11.547   447  6752 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:57:11.548   447  6753 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10216 0}
+12-20 15:57:11.681   447  6753 I resolv  : res_nsend: used send_dg 76 terrno: 0
+12-20 15:57:11.681   447  6752 I resolv  : res_nsend: used send_dg 76 terrno: 0
+12-20 15:57:12.699   447  6756 I resolv  : GetHostByNameHandler::run: {100 786532 102 917606 2000 0}
+12-20 15:57:12.699   447  6756 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:57:12.699   447  6756 I resolv  : res_nsend: used send_dg 33 terrno: 0
+12-20 15:57:12.699   447  6756 I resolv  : res_nquery: rcode = (NXDOMAIN), counts = an:0 ns:0 ar:0
+12-20 15:57:20.371  6791  6791 I AconfigPackage: com.android.intentresolver is mapped to system
+12-20 15:57:24.479  6808  6808 I AconfigPackage: com.android.intentresolver is mapped to system
+12-20 15:57:26.560   447  6737 W resolv  : SSL_connect write error 0, mark 0xf0064: Try again
+12-20 15:57:26.560   447  6737 W resolv  : TLS Handshake failed
+12-20 15:57:26.560   447  6737 W resolv  : query failed
+12-20 15:57:26.560   447  6737 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-20 15:57:26.560   447  6737 W resolv  : Validation failed
+12-20 15:57:28.617  6825  6825 I AconfigPackage: com.android.intentresolver is mapped to system
+12-20 15:57:33.891   447   470 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-20 15:57:35.580   447  6847 I resolv  : GetHostByNameHandler::run: {100 786532 102 917606 2000 0}
+12-20 15:57:35.580   447  6847 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 15:57:35.581   447  6847 I resolv  : res_nsend: used send_dg 33 terrno: 0
+12-20 15:57:35.581   447  6847 I resolv  : res_nquery: rcode = (NXDOMAIN), counts = an:0 ns:0 ar:0
+12-20 15:57:37.914  6857  6857 I AconfigPackage: com.android.intentresolver is mapped to system
+12-20 15:57:41.900  6874  6874 I AconfigPackage: com.android.intentresolver is mapped to system
+12-20 15:57:45.906  6891  6891 I AconfigPackage: com.android.intentresolver is mapped to system
