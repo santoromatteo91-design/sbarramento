@@ -45,6 +45,7 @@ fun SchermataImpostazioni(
     val notificheOk = NotificationManagerCompat.from(context).areNotificationsEnabled()
     val utilizzoOk = Blocchi.accessoUtilizzoConcesso(context)
     val sopraOk = Blocchi.sovrapposizioneConcessa(context)
+    val accessibilitaOk = BloccoSitiAccessibilita.attivo(context)
     var bloccaIndirizzi by remember { mutableStateOf(Impostazioni.bloccaIndirizzi(context)) }
 
     Column(
@@ -101,6 +102,15 @@ fun SchermataImpostazioni(
             RigaPermesso("Notifiche delle sveglie", notificheOk) { apriImpostazioniNotifiche(context) }
             RigaPermesso("Accesso all'utilizzo (blocco app)", utilizzoOk) { Blocchi.apriImpostazioniUtilizzo(context) }
             RigaPermesso("Mostra sopra altre app (blocco app)", sopraOk) { Blocchi.apriImpostazioniSovrapposizione(context) }
+            RigaPermesso("Accessibilità (avviso sui siti bloccati)", accessibilitaOk) {
+                BloccoSitiAccessibilita.apriImpostazioni(context)
+            }
+            Text(
+                text = "Accessibilità è facoltativa: serve a coprire con un avviso le copie dei siti bloccati che il browser " +
+                    "tiene in memoria. In Accessibilità apri \"App installate\", scegli \"Sbarramento: avviso siti bloccati\" e accendilo.",
+                color = Colori.TestoSecondario,
+                fontSize = 12.sp
+            )
             Text(
                 text = "Il permesso VPN, per bloccare i siti web, viene chiesto la prima volta che avvii un blocco.",
                 color = Colori.TestoSecondario,

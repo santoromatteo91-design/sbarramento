@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Sbarramento</string>
+    <string name="accessibilita_descrizione">Durante un blocco, Sbarramento legge l\'indirizzo aperto nel browser: se è un sito bloccato copre la pagina con un avviso e apre una scheda vuota. Non legge né salva altro e non invia nulla fuori dal telefono.</string>
 </resources>

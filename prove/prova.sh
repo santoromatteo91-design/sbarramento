@@ -286,6 +286,27 @@ case "$a$b" in NO*NO*) esito FAIL "con l'app in secondo piano i siti non bloccat
 case "$c" in NO*) esito OK "con l'app in secondo piano il sito bloccato resta bloccato" ;; *) esito FAIL "con l'app in secondo piano il sito bloccato si risolve ($c)" ;; esac
 r=$(tcp $U stackoverflow.com 443); log "in secondo piano: TCP stackoverflow.com:443 -> $r"
 case "$r" in rc=0*) esito OK "con l'app in secondo piano un sito non bloccato si apre" ;; *) esito FAIL "con l'app in secondo piano un sito non bloccato NON si apre ($r)" ;; esac
+log "--- avviso sui siti bloccati (Accessibilità)"
+SERV=$PKG/com.example.sbarramento.BloccoSitiAccessibilita
+ash "settings put secure enabled_accessibility_services $SERV"; ash "settings put secure accessibility_enabled 1"
+sleep 4
+adb logcat -c
+apri_chrome "https://www.planetwin365.it/?avviso"
+sleep 10
+foto 03e_avviso_sito_bloccato
+adb logcat -d -s Sbarramento:I | cut -c19-200 | grep "accessibilit" | tail -6 >> "$LOG"
+adb logcat -d -s Sbarramento:I | grep -q "accessibilità: sito bloccato planetwin365.it" && esito OK "Accessibilità: il sito bloccato aperto in Chrome viene riconosciuto" || esito FAIL "Accessibilità: il sito bloccato in Chrome NON viene riconosciuto"
+adb logcat -d -s Sbarramento:I | grep -q "accessibilità: avviso mostrato" && esito OK "Accessibilità: compare l'avviso 'Sito bloccato'" || esito FAIL "Accessibilità: l'avviso non compare"
+sleep 10
+adb logcat -c
+apri_chrome "https://example.com/?libero"
+sleep 10
+foto 03f_sito_libero_con_accessibilita
+adb logcat -d -s Sbarramento:I | grep -q "accessibilità: sito bloccato" && esito FAIL "Accessibilità: interviene anche su un sito non bloccato" || esito OK "Accessibilità: su un sito non bloccato non interviene"
+ash "settings delete secure enabled_accessibility_services" > /dev/null
+adb shell am start -W -n $PKG/com.example.sbarramento.MainActivity > /dev/null 2>&1
+sleep 3
+
 log "--- passato il primo minuto e mezzo"
 sleep 20
 if [ -n "$IP_APP" ]; then

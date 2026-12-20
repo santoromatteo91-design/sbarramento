@@ -81,6 +81,20 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Blocco temporaneo delle app scelte dall'utente" />
         </service>
+
+        <!-- Avviso "Sito bloccato" quando il browser mostra un sito bloccato (anche da copia in memoria) -->
+        <service
+            android:name=".BloccoSitiAccessibilita"
+            android:exported="true"
+            android:label="Sbarramento: avviso siti bloccati"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibilita" />
+        </service>
     </application>
 
 </manifest>
